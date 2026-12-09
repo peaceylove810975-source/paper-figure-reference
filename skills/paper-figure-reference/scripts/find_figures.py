@@ -7,11 +7,31 @@ import unicodedata
 
 
 LIBRARY = Path(__file__).resolve().parents[1] / "references"
+JOURNAL_ALIASES = {
+    "jacs": "Journal of the American Chemical Society",
+    "jamchemsoc": "Journal of the American Chemical Society",
+    "angewandte": "Angewandte Chemie International Edition",
+    "angew": "Angewandte Chemie International Edition",
+    "anie": "Angewandte Chemie International Edition",
+    "angewcheminted": "Angewandte Chemie International Edition",
+    "angewandtechemie": "Angewandte Chemie International Edition",
+    "am": "Advanced Materials",
+    "adma": "Advanced Materials",
+    "advmater": "Advanced Materials",
+    "cej": "Chemical Engineering Journal",
+    "chemengj": "Chemical Engineering Journal",
+    "ees": "Energy & Environmental Science",
+}
 
 
 def normalize(text):
     value = unicodedata.normalize("NFKC", text).casefold()
     return "".join(char for char in value if char.isalnum())
+
+
+def journal_key(name):
+    key = normalize(name)
+    return normalize(JOURNAL_ALIASES.get(key, name))
 
 
 def contains(text, term):
@@ -48,27 +68,40 @@ def relevance(item, terms):
 
 def main():
     parser = argparse.ArgumentParser(description="按关键词、DOI 或案例编号查找本地论文图。多个词取交集。")
-    parser.add_argument("keywords", nargs="+", help="例如 XRD 精修、Nyquist、CFD 温度、PFD-01")
+    parser.add_argument("keywords", nargs="*", help="例如 XRD 精修、Nyquist、CFD 温度、PFD-01")
+    parser.add_argument("-j", "--journal", help="期刊全名或简称，如 JACS、Angew、AM、CEJ、EES")
     parser.add_argument("--limit", type=int, default=5, help="最多显示的案例数")
     parser.add_argument("--library", type=Path, default=LIBRARY, help="参考库根目录")
     args = parser.parse_args()
+    journal = args.journal
+    if journal is None and args.keywords and normalize(args.keywords[0]) in JOURNAL_ALIASES:
+        journal = args.keywords.pop(0)
     terms = [normalize(word) for phrase in args.keywords for word in phrase.split()]
-    if not terms or not all(terms) or args.limit < 1:
-        parser.error("请给出有效关键词和正数上限。")
+    target = journal_key(journal) if journal else ""
+    if not (terms or target) or not all(terms) or args.limit < 1:
+        parser.error("请给出有效的关键词或期刊名，并设置正数上限。")
     root = args.library.resolve()
     index = root / "案例索引.jsonl"
     if not index.is_file():
         parser.error(f"没有找到 {index}，可用 --library 指定参考库目录。")
     matches = []
+    journals = set()
     for line in index.read_text(encoding="utf-8-sig").splitlines():
         if not line.strip():
             continue
         item = json.loads(line)
+        journals.add(item["journal"])
+        if target and normalize(item["journal"]) != target:
+            continue
         rank = relevance(item, terms)
         if rank is not None:
             matches.append((*rank, item))
+    if target and target not in {normalize(name) for name in journals}:
+        print("未收录该期刊或无法识别简称。可选期刊有 " + "、".join(sorted(journals)))
+        return
     if not matches:
-        print(f"未命中全部关键词。可缩短关键词或查看 {root / 'README.md'}")
+        scope = f"在 {journal} 中" if target else ""
+        print(f"{scope}未命中全部关键词。可缩短关键词或查看 {root / 'README.md'}")
         return
     # Prefer evidence in the actual figure to broad subject vocabulary.
     best = min(row[0] for row in matches)
