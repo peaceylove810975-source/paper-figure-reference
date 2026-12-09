@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img">
+<title>管式反应器 / Tubular reactor</title>
+<desc>in (8, 80) · out (152, 80)</desc>
+<g id="tube-reactor" stroke-linejoin="round" stroke-linecap="round">
+<g id="ports"><path d="M8 80H35" fill="none" stroke="#183A50" stroke-width="9" /><path d="M8 80H35" fill="none" stroke="#E4EDF2" stroke-width="4.6" /><rect x="12" y="73" width="4" height="14" rx="0.6" fill="#A9BDCB" stroke="#183A50" stroke-width="1.5"/><path d="M125 80H152" fill="none" stroke="#183A50" stroke-width="9" /><path d="M125 80H152" fill="none" stroke="#E4EDF2" stroke-width="4.6" /><rect x="144" y="73" width="4" height="14" rx="0.6" fill="#A9BDCB" stroke="#183A50" stroke-width="1.5"/></g>
+<g id="furnace"><rect x="29" y="47" width="102" height="66" rx="9" fill="#E4EDF2" stroke="#183A50" stroke-width="2.2"/><rect x="36" y="54" width="88" height="52" rx="5" fill="#FBF0DD" stroke="#183A50" stroke-width="1.5"/></g>
+<g id="tube"><rect x="20" y="74" width="120" height="12" rx="1" fill="#FFFFFF" stroke="#183A50" stroke-width="2.2"/></g>
+<g id="heater"><path d="M40 61L49 99" fill="none" stroke="#C46A25" stroke-width="3.2" /><path d="M53 61L62 99" fill="none" stroke="#C46A25" stroke-width="3.2" /><path d="M66 61L75 99" fill="none" stroke="#C46A25" stroke-width="3.2" /><path d="M79 61L88 99" fill="none" stroke="#C46A25" stroke-width="3.2" /><path d="M92 61L101 99" fill="none" stroke="#C46A25" stroke-width="3.2" /><path d="M105 61L114 99" fill="none" stroke="#C46A25" stroke-width="3.2" /></g>
+<g id="flanges"><rect x="18" y="68" width="5" height="24" rx="0" fill="#A9BDCB" stroke="#183A50" stroke-width="2.2"/><rect x="137" y="68" width="5" height="24" rx="0" fill="#A9BDCB" stroke="#183A50" stroke-width="2.2"/></g>
+</g>
+</svg>

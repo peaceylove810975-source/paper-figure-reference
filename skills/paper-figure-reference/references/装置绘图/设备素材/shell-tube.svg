@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img">
+<title>管壳式换热器 / Shell and tube</title>
+<desc>in (8, 80) · out (152, 80) · shell_in (49, 8) · shell_out (111, 152)</desc>
+<g id="shell-tube" stroke-linejoin="round" stroke-linecap="round">
+<g id="ports"><path d="M8 80H35" fill="none" stroke="#183A50" stroke-width="9" /><path d="M8 80H35" fill="none" stroke="#E4EDF2" stroke-width="4.6" /><rect x="12" y="73" width="4" height="14" rx="0.6" fill="#A9BDCB" stroke="#183A50" stroke-width="1.5"/><path d="M125 80H152" fill="none" stroke="#183A50" stroke-width="9" /><path d="M125 80H152" fill="none" stroke="#E4EDF2" stroke-width="4.6" /><rect x="144" y="73" width="4" height="14" rx="0.6" fill="#A9BDCB" stroke="#183A50" stroke-width="1.5"/><path d="M49 8V51" fill="none" stroke="#183A50" stroke-width="9" /><path d="M49 8V51" fill="none" stroke="#E4EDF2" stroke-width="4.6" /><rect x="42" y="12" width="14" height="4" rx="0.6" fill="#A9BDCB" stroke="#183A50" stroke-width="1.5"/><path d="M111 109V152" fill="none" stroke="#183A50" stroke-width="9" /><path d="M111 109V152" fill="none" stroke="#E4EDF2" stroke-width="4.6" /><rect x="104" y="144" width="14" height="4" rx="0.6" fill="#A9BDCB" stroke="#183A50" stroke-width="1.5"/></g>
+<g id="casing"><rect x="18" y="49" width="124" height="62" rx="18" fill="#E4EDF2" stroke="#183A50" stroke-width="2.2"/><rect x="35" y="49" width="90" height="62" rx="2" fill="#FFFFFF" stroke="#183A50" stroke-width="2.2"/></g>
+<g id="tubes"><path d="M35 60H125" fill="none" stroke="#007F83" stroke-width="2.6" /><path d="M35 70H125" fill="none" stroke="#007F83" stroke-width="2.6" /><path d="M35 80H125" fill="none" stroke="#007F83" stroke-width="2.6" /><path d="M35 90H125" fill="none" stroke="#007F83" stroke-width="2.6" /><path d="M35 100H125" fill="none" stroke="#007F83" stroke-width="2.6" /></g>
+<g id="baffles"><path d="M55 50V92M80 110V68M105 50V92" fill="none" stroke="#183A50" stroke-width="3.3" /></g>
+<g id="ends"><rect x="30" y="44" width="7" height="72" rx="1" fill="#A9BDCB" stroke="#183A50" stroke-width="2.2"/><rect x="123" y="44" width="7" height="72" rx="1" fill="#A9BDCB" stroke="#183A50" stroke-width="2.2"/></g>
+</g>
+</svg>

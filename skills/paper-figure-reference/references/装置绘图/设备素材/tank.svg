@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img">
+<title>立式储罐 / Storage tank</title>
+<desc>in (8, 58) · out (152, 112) · vent (80, 8)</desc>
+<g id="tank" stroke-linejoin="round" stroke-linecap="round">
+<g id="ports"><path d="M8 58H35" fill="none" stroke="#183A50" stroke-width="9" /><path d="M8 58H35" fill="none" stroke="#E4EDF2" stroke-width="4.6" /><rect x="12" y="51" width="4" height="14" rx="0.6" fill="#A9BDCB" stroke="#183A50" stroke-width="1.5"/><path d="M125 112H152" fill="none" stroke="#183A50" stroke-width="9" /><path d="M125 112H152" fill="none" stroke="#E4EDF2" stroke-width="4.6" /><rect x="144" y="105" width="4" height="14" rx="0.6" fill="#A9BDCB" stroke="#183A50" stroke-width="1.5"/><path d="M80 8V34" fill="none" stroke="#183A50" stroke-width="9" /><path d="M80 8V34" fill="none" stroke="#E4EDF2" stroke-width="4.6" /><rect x="73" y="12" width="14" height="4" rx="0.6" fill="#A9BDCB" stroke="#183A50" stroke-width="1.5"/></g>
+<g id="body"><path d="M33 45L80 26L127 45V133H33Z" fill="#FFFFFF" stroke="#183A50" stroke-width="2.2" /><path d="M33 45H127M25 134H135" fill="none" stroke="#183A50" stroke-width="3" /></g>
+<g id="contents"><path d="M34.3 74H125.7V131.5H34.3Z" fill="#72CDC4" stroke="none" stroke-width="0" /></g>
+<g id="gauge"><rect x="103" y="54" width="11" height="65" rx="3" fill="#FFFFFF" stroke="#183A50" stroke-width="1.7"/><rect x="106" y="76" width="5" height="40" rx="1" fill="#007F83" stroke="#183A50" stroke-width="0"/><path d="M97 64h6M97 78h6M97 92h6M97 106h6" fill="none" stroke="#183A50" stroke-width="1.5" /></g>
+</g>
+</svg>

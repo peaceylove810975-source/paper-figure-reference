@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img">
+<title>循环恒温槽 / Circulating bath</title>
+<desc>in (8, 57) · out (152, 102)</desc>
+<g id="chiller" stroke-linejoin="round" stroke-linecap="round">
+<g id="ports"><path d="M8 57H30" fill="none" stroke="#183A50" stroke-width="9" /><path d="M8 57H30" fill="none" stroke="#E4EDF2" stroke-width="4.6" /><rect x="12" y="50" width="4" height="14" rx="0.6" fill="#A9BDCB" stroke="#183A50" stroke-width="1.5"/><path d="M130 102H152" fill="none" stroke="#183A50" stroke-width="9" /><path d="M130 102H152" fill="none" stroke="#E4EDF2" stroke-width="4.6" /><rect x="144" y="95" width="4" height="14" rx="0.6" fill="#A9BDCB" stroke="#183A50" stroke-width="1.5"/></g>
+<g id="frame"><rect x="26" y="27" width="108" height="106" rx="7" fill="#E4EDF2" stroke="#183A50" stroke-width="2.2"/><rect x="34" y="36" width="92" height="25" rx="3" fill="#FFFFFF" stroke="#183A50" stroke-width="2.2"/><rect x="36" y="71" width="88" height="52" rx="4" fill="#E1F4F1" stroke="#183A50" stroke-width="2.2"/></g>
+<g id="controller"><rect x="41" y="41" width="40" height="15" rx="1" fill="#183A50" stroke="#183A50" stroke-width="2.2"/><circle cx="112" cy="48" r="6" fill="#007F83" stroke="#183A50" stroke-width="2.2"/><circle cx="95" cy="48" r="4" fill="#F6BA70" stroke="#183A50" stroke-width="2.2"/></g>
+<g id="bath"><path d="M45 85H107Q118 85 118 94Q118 103 107 103H55Q44 103 44 112H114" fill="none" stroke="#007F83" stroke-width="4" /></g>
+</g>
+</svg>

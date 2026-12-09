@@ -1,8 +1,22 @@
 # 顶刊论文图参考库
 
-一个面向化工、材料和能源科研绘图的 Codex Skill。按图形类型查阅 **18 本期刊、109 篇论文的 166 幅主图**。每个案例标明具体分图、可借鉴的布局、容易误读的数据定义，以及原论文与图注链接。
+一个面向化工、材料和能源科研绘图的 Codex Skill。按图形类型查阅 **18 本期刊、133 篇论文的 191 幅主图**。每个案例标明具体分图、可借鉴的布局、容易误读的数据定义，以及原论文与图注链接。
 
 [按专题选图](skills/paper-figure-reference/references/专题选图.md) · [按期刊浏览](skills/paper-figure-reference/references/期刊索引.md) · [浏览全部 23 类图形](skills/paper-figure-reference/references/README.md) · [成稿核验](skills/paper-figure-reference/references/成稿核验.md) · [技能入口](skills/paper-figure-reference/SKILL.md)
+
+## 科研装置绘图
+
+[绘图入口](skills/paper-figure-reference/references/装置绘图/README.md) · [六种画法与 38 幅文献主图](skills/paper-figure-reference/references/装置绘图/六种画法.md) · [36 件可编辑设备](skills/paper-figure-reference/references/装置绘图/设备图谱.md) · [Blender 源文件](skills/paper-figure-reference/references/装置绘图/模板/plate-cell.blend)
+
+| 二维扁平 | 2.5D 轴测 | 剖面与局部放大 |
+|---|---|---|
+| ![膜分离回路](skills/paper-figure-reference/references/装置绘图/模板/loop.png) | ![板式换热器](skills/paper-figure-reference/references/装置绘图/模板/isometric.png) | ![夹套搅拌釜](skills/paper-figure-reference/references/装置绘图/模板/cutaway.png) |
+| **三维装配渲染** | **半透明透视** | **爆炸分解** |
+| ![板式流动池装配](skills/paper-figure-reference/references/装置绘图/模板/assembled.png) | ![半透明视图](skills/paper-figure-reference/references/装置绘图/模板/transparent.png) | ![分解视图](skills/paper-figure-reference/references/装置绘图/模板/exploded.png) |
+
+六幅预览均为本库原创示意模板。三维视图共用一个 Blender 模型。文献案例、适用许可和作者署名单独保留在参考库中。
+
+> 用 $paper-figure-reference 根据我的实验草图绘制可编辑 SVG。保留设备编号、测点和回流方向，另做一张反应器剖面图。没有依据的内部结构请标成待确认。
 
 ## 安装
 
@@ -33,6 +47,8 @@
 专题可与期刊、关键词组合。专题只选取适合该任务的案例，使用 `--limit` 设置显示数量。
 
 ```text
+python -X utf8 skills/paper-figure-reference/scripts/find_figures.py --style 爆炸图
+python -X utf8 skills/paper-figure-reference/scripts/apparatus.py 换热器
 python -X utf8 skills/paper-figure-reference/scripts/find_figures.py --topic 能源系统 --journal Joule
 python -X utf8 skills/paper-figure-reference/scripts/find_figures.py --topic 过程模拟 --journal AIChE "Aspen Plus"
 python -X utf8 skills/paper-figure-reference/scripts/find_figures.py --topic 技术经济分析 --journal EES 龙卷风图

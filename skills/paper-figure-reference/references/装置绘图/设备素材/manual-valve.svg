@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img">
+<title>手动阀 / Manual valve</title>
+<desc>in (8, 80) · out (152, 80)</desc>
+<g id="manual-valve" stroke-linejoin="round" stroke-linecap="round">
+<g id="ports"><path d="M8 80H38" fill="none" stroke="#183A50" stroke-width="9" /><path d="M8 80H38" fill="none" stroke="#E4EDF2" stroke-width="4.6" /><rect x="12" y="73" width="4" height="14" rx="0.6" fill="#A9BDCB" stroke="#183A50" stroke-width="1.5"/><path d="M122 80H152" fill="none" stroke="#183A50" stroke-width="9" /><path d="M122 80H152" fill="none" stroke="#E4EDF2" stroke-width="4.6" /><rect x="144" y="73" width="4" height="14" rx="0.6" fill="#A9BDCB" stroke="#183A50" stroke-width="1.5"/></g>
+<g id="valve"><path d="M38 55L122 105V55L38 105Z" fill="#E1F4F1" stroke="#183A50" stroke-width="2.2" /></g>
+<g id="stem"><path d="M80 80V40" fill="none" stroke="#183A50" stroke-width="3" /><rect x="58" y="33" width="44" height="8" rx="3" fill="#007F83" stroke="#183A50" stroke-width="2.2"/></g>
+</g>
+</svg>

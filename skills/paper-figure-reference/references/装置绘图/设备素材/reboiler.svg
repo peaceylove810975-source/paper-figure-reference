@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img">
+<title>再沸器 / Kettle reboiler</title>
+<desc>liquid (8, 70) · vapour (80, 8) · bottom (152, 101) · heat_in (8, 96) · heat_out (8, 118)</desc>
+<g id="reboiler" stroke-linejoin="round" stroke-linecap="round">
+<g id="ports"><path d="M8 70H36" fill="none" stroke="#183A50" stroke-width="9" /><path d="M8 70H36" fill="none" stroke="#E4EDF2" stroke-width="4.6" /><rect x="12" y="63" width="4" height="14" rx="0.6" fill="#A9BDCB" stroke="#183A50" stroke-width="1.5"/><path d="M80 8V34" fill="none" stroke="#183A50" stroke-width="9" /><path d="M80 8V34" fill="none" stroke="#E4EDF2" stroke-width="4.6" /><rect x="73" y="12" width="14" height="4" rx="0.6" fill="#A9BDCB" stroke="#183A50" stroke-width="1.5"/><path d="M125 101H152" fill="none" stroke="#183A50" stroke-width="9" /><path d="M125 101H152" fill="none" stroke="#E4EDF2" stroke-width="4.6" /><rect x="144" y="94" width="4" height="14" rx="0.6" fill="#A9BDCB" stroke="#183A50" stroke-width="1.5"/><path d="M8 96H36" fill="none" stroke="#183A50" stroke-width="9" /><path d="M8 96H36" fill="none" stroke="#E4EDF2" stroke-width="4.6" /><rect x="12" y="89" width="4" height="14" rx="0.6" fill="#A9BDCB" stroke="#183A50" stroke-width="1.5"/><path d="M8 118H36" fill="none" stroke="#183A50" stroke-width="9" /><path d="M8 118H36" fill="none" stroke="#E4EDF2" stroke-width="4.6" /><rect x="12" y="111" width="4" height="14" rx="0.6" fill="#A9BDCB" stroke="#183A50" stroke-width="1.5"/></g>
+<g id="vessel"><rect x="29" y="32" width="102" height="102" rx="20" fill="#FFFFFF" stroke="#183A50" stroke-width="2.2"/></g>
+<g id="pool"><path d="M30.2 85H129.8V114Q129.8 132.8 111 132.8H49Q30.2 132.8 30.2 114Z" fill="#72CDC4" stroke="none" stroke-width="0" /></g>
+<g id="bundle"><path d="M30 96H93A11 11 0 1 1 93 118H30" fill="none" stroke="#183A50" stroke-width="8" /><path d="M30 96H93A11 11 0 1 1 93 118H30" fill="none" stroke="#F6BA70" stroke-width="4" /></g>
+<g id="vapor"><circle cx="60" cy="76" r="3" fill="#FFFFFF" stroke="#C46A25" stroke-width="1.5"/><circle cx="78" cy="63" r="4" fill="#FFFFFF" stroke="#C46A25" stroke-width="1.5"/><circle cx="91" cy="72" r="3" fill="#FFFFFF" stroke="#C46A25" stroke-width="1.5"/><circle cx="68" cy="50" r="2.6" fill="#FFFFFF" stroke="#C46A25" stroke-width="1.5"/></g>
+</g>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img">
+<title>压力表 / Pressure gauge</title>
+<desc>tap (80, 152)</desc>
+<g id="pressure-gauge" stroke-linejoin="round" stroke-linecap="round">
+<g id="stem"><path d="M80 99V152" fill="none" stroke="#183A50" stroke-width="9" /><path d="M80 99V152" fill="none" stroke="#E4EDF2" stroke-width="4.6" /><rect x="73" y="144" width="14" height="4" rx="0.6" fill="#A9BDCB" stroke="#183A50" stroke-width="1.5"/><rect x="69" y="112" width="22" height="15" rx="2" fill="#A9BDCB" stroke="#183A50" stroke-width="2.2"/></g>
+<g id="face"><circle cx="80" cy="64" r="45" fill="#E4EDF2" stroke="#183A50" stroke-width="2.2"/><circle cx="80" cy="64" r="38" fill="#FFFFFF" stroke="#183A50" stroke-width="2.2"/><path d="M54.0 85.9L58.6 82.0" fill="none" stroke="#183A50" stroke-width="2" /><path d="M46.5 69.9L52.4 68.9" fill="none" stroke="#183A50" stroke-width="2" /><path d="M48.1 52.4L53.7 54.4" fill="none" stroke="#183A50" stroke-width="2" /><path d="M58.1 38.0L62.0 42.6" fill="none" stroke="#183A50" stroke-width="2" /><path d="M74.1 30.5L75.1 36.4" fill="none" stroke="#183A50" stroke-width="2" /><path d="M91.6 32.1L89.6 37.7" fill="none" stroke="#183A50" stroke-width="2" /><path d="M106.0 42.1L101.4 46.0" fill="none" stroke="#183A50" stroke-width="2" /><path d="M113.5 58.1L107.6 59.1" fill="none" stroke="#183A50" stroke-width="2" /><path d="M111.9 75.6L106.3 73.6" fill="none" stroke="#183A50" stroke-width="2" /><path d="M101.9 90.0L98.0 85.4" fill="none" stroke="#183A50" stroke-width="2" /><path d="M72 73L98 44" fill="none" stroke="#C46A25" stroke-width="3" /><circle cx="80" cy="64" r="4" fill="#183A50" stroke="#183A50" stroke-width="2.2"/></g>
+</g>
+</svg>

@@ -2,7 +2,13 @@
 
 化工 · 材料 · 能源　｜　2026 年 12 月 9 日核对
 
-**23 类图形，166 幅主图，109 篇论文，18 本期刊。** 每类至少提供两篇不同论文的案例。打开分类页，即可离线查看完整主图、值得看的分图、可迁移的设计方法和需要核实的数据定义。
+**23 类图形，191 幅主图，133 篇论文，18 本期刊。** 每类至少提供两篇不同论文的案例。打开分类页，即可离线查看完整主图、值得看的分图、可迁移的设计方法和需要核实的数据定义。
+
+## 科研装置绘图
+
+[装置绘图模块](装置绘图/README.md) · [六种画法的 38 幅文献主图](装置绘图/六种画法.md) · [36 件可编辑设备](装置绘图/设备图谱.md) · [三维模型](装置绘图/模板/plate-cell.blend)
+
+装置专题从反应器、工艺流程和过程模拟三类中选图。设备图标与自制模板不计入论文主图数。
 
 ## 按专题选图
 
@@ -10,7 +16,7 @@
 
 ## 按期刊查找
 
-[按期刊浏览全部案例](期刊索引.md) · Energy & Environmental Science 21 幅 · Joule 12 幅 · Applied Energy 17 幅 · ACS Catalysis 11 幅 · AIChE Journal 11 幅。
+[按期刊浏览全部案例](期刊索引.md) · Energy & Environmental Science 21 幅 · Joule 12 幅 · Applied Energy 18 幅 · ACS Catalysis 11 幅 · AIChE Journal 11 幅。
 
 > 用 $paper-figure-reference 找 Angew 的 Rietveld 精修和 JACS 的 Pawley 精修，对照两种图里的实测点、参考峰与差值线，区分拟合方法。
 
@@ -26,7 +32,7 @@
 | 图形类型 | 常用检索词 | 案例数 |
 |---|---|---:|
 | [工艺流程与桑基图](图形分类/01-工艺流程与桑基图.md) | PFD、BFD、Sankey、Aspen Plus、物料衡算、能量流 | 12 |
-| [反应器与装置结构](图形分类/02-反应器与装置结构.md) | 反应器、实验装置、设备示意、P&ID、CAD、剖视图 | 9 |
+| [反应器与装置结构](图形分类/02-反应器与装置结构.md) | 反应器、实验装置、设备示意、P&ID、CAD、剖视图 | 34 |
 | [模拟云图与传递过程](图形分类/03-模拟云图与传递过程.md) | CFD、FEM、Fluent、COMSOL、温度场、浓度场 | 7 |
 | [吸附等温线与气体分离](图形分类/04-吸附等温线与气体分离.md) | 吸附脱附、等温吸附、CO2、气体吸附、isotherm、低压 | 6 |
 | [转化率与产物选择性](图形分类/05-转化率与产物选择性.md) | 催化性能、催化活性、在流时间、TOS、收率、时空产率 | 7 |
@@ -63,7 +69,7 @@
 
 本库按图形用途选择公开可查的研究论文和原创分析，优先收录包含清晰对照或有代表性读图难点的案例。图形数量按 DOI 和主图号去重。学科标签说明可借鉴的方向。同一图的不同分图可能使用不同单位、对照或统计定义。
 
-**各刊收录主图数**　Nature Communications 23 幅，Energy & Environmental Science 21 幅，Applied Energy 17 幅，Chemical Engineering Journal 12 幅，Joule 12 幅，Journal of the American Chemical Society 11 幅，Advanced Materials 11 幅，ACS Catalysis 11 幅，AIChE Journal 11 幅，Angewandte Chemie International Edition 10 幅，Nature Energy 7 幅，Nature Catalysis 6 幅，Nature 5 幅，Nature Chemical Engineering 4 幅，Nature Chemistry 2 幅，Nature Materials 1 幅，Nature Synthesis 1 幅，Nature Photonics 1 幅。
+**各刊收录主图数**　Nature Communications 46 幅，Energy & Environmental Science 21 幅，Applied Energy 18 幅，Chemical Engineering Journal 13 幅，Joule 12 幅，Journal of the American Chemical Society 11 幅，Advanced Materials 11 幅，ACS Catalysis 11 幅，AIChE Journal 11 幅，Angewandte Chemie International Edition 10 幅，Nature Energy 7 幅，Nature Catalysis 6 幅，Nature 5 幅，Nature Chemical Engineering 4 幅，Nature Chemistry 2 幅，Nature Materials 1 幅，Nature Synthesis 1 幅，Nature Photonics 1 幅。
 
 图片为出版商或其开放存档提供的网页展示文件或正式出版 PDF 内嵌图，按原字节保存，供本地学习和比较。每幅图附论文、图号、作者、许可与图注入口。各图适用的许可见对应案例，含 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)、[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) 和 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)。后者限非商业分享原作并署名。借鉴布局时使用自己的数据与画面，保留来源说明。
 

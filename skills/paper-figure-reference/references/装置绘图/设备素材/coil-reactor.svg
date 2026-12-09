@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img">
+<title>盘管反应器 / Coil reactor</title>
+<desc>in (8, 35) · out (152, 125)</desc>
+<g id="coil-reactor" stroke-linejoin="round" stroke-linecap="round">
+<g id="ports"><path d="M8 35H37" fill="none" stroke="#183A50" stroke-width="9" /><path d="M8 35H37" fill="none" stroke="#E4EDF2" stroke-width="4.6" /><rect x="12" y="28" width="4" height="14" rx="0.6" fill="#A9BDCB" stroke="#183A50" stroke-width="1.5"/><path d="M123 125H152" fill="none" stroke="#183A50" stroke-width="9" /><path d="M123 125H152" fill="none" stroke="#E4EDF2" stroke-width="4.6" /><rect x="144" y="118" width="4" height="14" rx="0.6" fill="#A9BDCB" stroke="#183A50" stroke-width="1.5"/></g>
+<g id="case"><rect x="30" y="23" width="100" height="114" rx="10" fill="#E4EDF2" stroke="#183A50" stroke-width="2.2"/></g>
+<g id="coil"><path d="M30 35H107A11.25 11.25 0 1 1 107 57.5H53A11.25 11.25 0 1 0 53 80H107A11.25 11.25 0 1 1 107 102.5H53A11.25 11.25 0 1 0 53 125H130" fill="none" stroke="#183A50" stroke-width="10" /><path d="M30 35H107A11.25 11.25 0 1 1 107 57.5H53A11.25 11.25 0 1 0 53 80H107A11.25 11.25 0 1 1 107 102.5H53A11.25 11.25 0 1 0 53 125H130" fill="none" stroke="#72CDC4" stroke-width="5.5" /></g>
+</g>
+</svg>

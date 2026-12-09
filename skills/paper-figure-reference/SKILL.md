@@ -1,11 +1,26 @@
 ---
 name: paper-figure-reference
-description: 为化工、材料、能源领域的论文图查找顶刊案例，或根据原图和图注审阅、优化、重排或重绘科研图。按期刊、图形与专题查找能源系统与调度、Aspen Plus 化工过程模拟、模型验证、技术经济分析、成本与敏感性、显微与谱图、热分析、电化学、性能、机理和统计分布等案例。
+description: 为化工、材料、能源领域的论文图查找文献案例，审阅、优化或重绘科研图。支持实验装置、反应器、设备剖面、半透明透视、轴测、爆炸图、三维渲染、可编辑 SVG 流程图与化工设备素材。也适用于能源调度、Aspen Plus 过程模拟、技术经济分析、表征谱图及统计图。
 ---
 
 # 顶刊论文图参考库
 
 以本文件所在目录为技能根目录。先按用户图形类型定位案例，再看完整原图和对应分图。资料随技能保存在 [分类目录](references/README.md)，验收依据见[成稿核验](references/成稿核验.md)。
+
+## 装置绘图
+
+遇到实验平台、设备或管路示意图，先读[装置绘图](references/装置绘图/README.md)。用[六种画法](references/装置绘图/六种画法.md)定位文献与具体分图，用[设备图谱](references/装置绘图/设备图谱.md)找独立 SVG。下列命令从技能根目录执行，输出到用户项目的新文件。
+
+~~~text
+python -X utf8 scripts/find_figures.py --topic 科研装置 --style 半透明
+python -X utf8 scripts/find_figures.py --style 爆炸图 --journal "ACS Catalysis"
+python -X utf8 scripts/apparatus.py 换热器
+python -X utf8 scripts/apparatus.py --layout references/装置绘图/模板/loop.json --out work/loop.svg
+~~~
+
+改图时先按用户证据确认结构、接口、回流、测点和可见边界。模板只示范画法，不能据此补造设备内部。按项目修改布局、零件和标注，交付可编辑源文件、预览及待确认项。三维模板用 Blender 打开，使用 1、2、3 帧切换三种静态画法。没有 Blender 时可查看预览和编辑矢量模板，说明尚未渲染的部分。
+
+## 文献检索与成稿核验
 
 1. 从图注或用户说明提取研究对象、图形类型和比较目的。调用 [检索脚本](scripts/find_figures.py) 时把脚本路径解析为技能内的绝对路径。下例以技能根目录为工作目录，使用 Python 3 标准库。多个关键词取交集，可改用 DOI、案例编号或缩短关键词。组合图逐类查找。指定来源期刊时用 `--journal` 加期刊全名或简称。支持 JACS、Angew 或 ANIE（英文国际版）、AM 或 ADMA、CEJ、EES、Joule、AE（Applied Energy）、ACSCat（ACS Catalysis）、AIChE（AIChE Journal）。多刊比较时分刊检索。只指定目标投稿期刊时，仍可借鉴其他期刊同类图。没有 Python 时直接读[期刊索引](references/期刊索引.md)或分类目录。
 

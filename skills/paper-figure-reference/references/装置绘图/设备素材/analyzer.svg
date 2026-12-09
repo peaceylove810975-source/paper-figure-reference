@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img">
+<title>在线分析仪 / Online analyzer</title>
+<desc>sample (8, 89) · out (152, 89) · signal (80, 8)</desc>
+<g id="analyzer" stroke-linejoin="round" stroke-linecap="round">
+<g id="ports"><path d="M8 89H28" fill="none" stroke="#183A50" stroke-width="9" /><path d="M8 89H28" fill="none" stroke="#E4EDF2" stroke-width="4.6" /><rect x="12" y="82" width="4" height="14" rx="0.6" fill="#A9BDCB" stroke="#183A50" stroke-width="1.5"/><path d="M132 89H152" fill="none" stroke="#183A50" stroke-width="9" /><path d="M132 89H152" fill="none" stroke="#E4EDF2" stroke-width="4.6" /><rect x="144" y="82" width="4" height="14" rx="0.6" fill="#A9BDCB" stroke="#183A50" stroke-width="1.5"/><path d="M80 8V31" fill="none" stroke="#183A50" stroke-width="2.2" /></g>
+<g id="frame"><rect x="23" y="29" width="114" height="103" rx="6" fill="#E4EDF2" stroke="#183A50" stroke-width="2.2"/><rect x="32" y="39" width="96" height="57" rx="3" fill="#FFFFFF" stroke="#183A50" stroke-width="2.2"/><rect x="34" y="105" width="43" height="15" rx="2" fill="#A9BDCB" stroke="#183A50" stroke-width="2.2"/></g>
+<g id="signal"><path d="M40 85H55L59 72L63 85H74L80 48L86 85H99L103 60L107 85H121" fill="none" stroke="#007F83" stroke-width="2.4" /></g>
+<g id="buttons"><circle cx="100" cy="112" r="6" fill="#72CDC4" stroke="#183A50" stroke-width="2.2"/><circle cx="118" cy="112" r="6" fill="#F6BA70" stroke="#183A50" stroke-width="2.2"/></g>
+</g>
+</svg>

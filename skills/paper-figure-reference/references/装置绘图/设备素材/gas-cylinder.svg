@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img">
+<title>气源钢瓶 / Gas cylinder</title>
+<desc>out (152, 25)</desc>
+<g id="gas-cylinder" stroke-linejoin="round" stroke-linecap="round">
+<g id="ports"><path d="M96 25H152" fill="none" stroke="#183A50" stroke-width="9" /><path d="M96 25H152" fill="none" stroke="#E4EDF2" stroke-width="4.6" /><rect x="144" y="18" width="4" height="14" rx="0.6" fill="#A9BDCB" stroke="#183A50" stroke-width="1.5"/></g>
+<g id="valve"><rect x="71" y="19" width="23" height="33" rx="3" fill="#A9BDCB" stroke="#183A50" stroke-width="2.2"/><path d="M82 20V10 M66 10H98" fill="none" stroke="#183A50" stroke-width="3.6" /></g>
+<g id="cylinder"><path d="M54 68Q54 49 69 45H91Q106 49 106 68V139Q106 147 98 147H62Q54 147 54 139Z" fill="#E4EDF2" stroke="#183A50" stroke-width="2.2" /><rect x="54" y="70" width="52" height="13" rx="0" fill="#007F83" stroke="#183A50" stroke-width="2.2"/><rect x="53" y="139" width="54" height="8" rx="2" fill="#A9BDCB" stroke="#183A50" stroke-width="2.2"/></g>
+<g id="plate"><rect x="65" y="96" width="30" height="22" rx="1" fill="#FFFFFF" stroke="#183A50" stroke-width="1.5"/><path d="M70 103H90 M70 110H83" fill="none" stroke="#183A50" stroke-width="1.4" /></g>
+</g>
+</svg>

@@ -82,8 +82,9 @@ def main():
     parser = argparse.ArgumentParser(description="按关键词、DOI 或案例编号查找本地论文图。多个词取交集。")
     parser.add_argument("keywords", nargs="*", help="例如 XRD 精修、Nyquist、CFD 温度、PFD-01")
     parser.add_argument("-j", "--journal", help="期刊全名或简称，如 EES、Joule、AE、ACSCat、AIChE")
-    parser.add_argument("-t", "--topic", choices=["能源系统", "过程模拟", "技术经济分析"],
+    parser.add_argument("-t", "--topic", choices=["能源系统", "过程模拟", "技术经济分析", "科研装置"],
                         help="跨图形类型筛选专题，可与期刊、关键词组合")
+    parser.add_argument("-s", "--style", help="装置画法，例如 扁平、轴测、渲染、半透明、爆炸图、剖面")
     parser.add_argument("--limit", type=int, default=5, help="最多显示的案例数")
     parser.add_argument("--library", type=Path, default=LIBRARY, help="参考库根目录")
     args = parser.parse_args()
@@ -97,19 +98,35 @@ def main():
                 break
     terms = [normalize(word) for phrase in args.keywords for word in phrase.split()]
     target = journal_key(journal) if journal else ""
-    if not (terms or target or args.topic) or not all(terms) or args.limit < 1:
+    if not (terms or target or args.topic or args.style) or not all(terms) or args.limit < 1:
         parser.error("请给出有效的关键词、期刊或专题，并设置正数上限。")
     root = args.library.resolve()
     index = root / "案例索引.jsonl"
     if not index.is_file():
         parser.error(f"没有找到 {index}，可用 --library 指定参考库目录。")
     selected = None
+    style = None
+    if args.style:
+        style_file = root / "装置绘图" / "画法索引.json"
+        if not style_file.is_file():
+            parser.error(f"该库缺少装置画法索引 {style_file}")
+        styles = json.loads(style_file.read_text(encoding="utf-8-sig"))
+        for key, entry in styles.items():
+            if normalize(args.style) in {normalize(s) for s in [key, entry["name"], *entry["aliases"]]}:
+                style = entry
+                break
+        if not style:
+            parser.error("可选画法有 " + "、".join(v["name"] for v in styles.values()))
+        selected = {uid: pos for pos, uid in enumerate(style["cases"])}
     if args.topic:
         topic_path = root / "专题索引.json"
         if not topic_path.is_file():
             parser.error(f"该参考库缺少 {topic_path}，可去掉 --topic 改用关键词。")
         topic_ids = json.loads(topic_path.read_text(encoding="utf-8-sig"))[args.topic]
-        selected = {uid: pos for pos, uid in enumerate(topic_ids)}
+        if selected is None:
+            selected = {uid: pos for pos, uid in enumerate(topic_ids)}
+        else:
+            selected = {uid: pos for uid, pos in selected.items() if uid in topic_ids}
     matches = []
     journals = set()
     for line in index.read_text(encoding="utf-8-sig").splitlines():
@@ -128,7 +145,7 @@ def main():
         print("未收录该期刊或无法识别简称。可选期刊有 " + "、".join(sorted(journals)))
         return
     if not matches:
-        scope = " / ".join(x for x in (journal, args.topic) if x)
+        scope = " / ".join(x for x in (journal, args.topic, args.style) if x)
         print(f"{scope} 未命中全部条件。可缩短关键词或查看 {root / 'README.md'}".strip())
         return
     # Prefer evidence in the actual figure to broad subject vocabulary.
@@ -138,8 +155,15 @@ def main():
     if best > 0:
         print("部分关键词仅匹配分类。以下是邻近案例，方法与实验条件须逐幅确认。")
     print(f"匹配 {len(matches)} 幅，显示 {min(len(matches), args.limit)} 幅")
+    if style:
+        print("画法", style["name"], "·", style["purpose"])
+        print("模板", root / "装置绘图" / "模板" / style["template"])
+        if "frame" in style:
+            print("Blender 帧", style["frame"], "·", root / "装置绘图" / "模板" / style["preview"])
     for _, _, item in matches[:args.limit]:
         print(f"\n{item['id']}  {item['type_name']}  {item['journal']} ({item['year']}) 图 {item['fig']} {item['panel']}")
+        if style:
+            print("重点看", style["cases"][item["id"]])
         print(item["observation"])
         print("借鉴", item["takeaway"])
         print("核对", item["caution"])
