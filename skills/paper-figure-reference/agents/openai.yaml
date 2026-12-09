@@ -1,4 +1,4 @@
 interface:
   display_name: "顶刊论文图参考库"
-  short_description: "按期刊与图形类型查找化工、材料及能源论文原图，核验图注并优化排版"
-  default_prompt: "用 $paper-figure-reference 按目标期刊和图形类型查找相近案例，核对图注并优化我的论文图。"
+  short_description: "按期刊、图形与专题检索化工、材料和能源论文原图，核对数据并优化排版"
+  default_prompt: "用 $paper-figure-reference 查找同类论文图，核对图注、数据定义和系统边界，再提出具体改图方案。"

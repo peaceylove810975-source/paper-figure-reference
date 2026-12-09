@@ -2,11 +2,15 @@
 
 化工 · 材料 · 能源　｜　2026 年 12 月 9 日核对
 
-**20 类图形，96 幅主图，80 篇论文，14 本期刊。** 每类至少提供两篇不同论文的案例。打开分类页，即可离线查看完整主图、值得看的分图、可迁移的设计方法和需要核实的数据定义。
+**23 类图形，166 幅主图，109 篇论文，18 本期刊。** 每类至少提供两篇不同论文的案例。打开分类页，即可离线查看完整主图、值得看的分图、可迁移的设计方法和需要核实的数据定义。
+
+## 按专题选图
+
+[能源系统、过程模拟与技术经济分析](专题选图.md)提供成组对照案例和核验要点。同一幅图可用于多个专题，主图总数只计算一次。
 
 ## 按期刊查找
 
-[按期刊浏览全部案例](期刊索引.md) · JACS 11 幅 · Angewandte Chemie International Edition 10 幅 · Advanced Materials 11 幅 · Chemical Engineering Journal 12 幅。
+[按期刊浏览全部案例](期刊索引.md) · Energy & Environmental Science 21 幅 · Joule 12 幅 · Applied Energy 17 幅 · ACS Catalysis 11 幅 · AIChE Journal 11 幅。
 
 > 用 $paper-figure-reference 找 Angew 的 Rietveld 精修和 JACS 的 Pawley 精修，对照两种图里的实测点、参考峰与差值线，区分拟合方法。
 
@@ -21,26 +25,29 @@
 
 | 图形类型 | 常用检索词 | 案例数 |
 |---|---|---:|
-| [工艺流程与桑基图](图形分类/01-工艺流程与桑基图.md) | PFD、BFD、Sankey、Aspen Plus、物料衡算、能量流 | 5 |
-| [反应器与装置结构](图形分类/02-反应器与装置结构.md) | 反应器、实验装置、设备示意、P&ID、CAD、剖视图 | 7 |
-| [模拟云图与传递过程](图形分类/03-模拟云图与传递过程.md) | CFD、FEM、Fluent、COMSOL、温度场、浓度场 | 6 |
+| [工艺流程与桑基图](图形分类/01-工艺流程与桑基图.md) | PFD、BFD、Sankey、Aspen Plus、物料衡算、能量流 | 12 |
+| [反应器与装置结构](图形分类/02-反应器与装置结构.md) | 反应器、实验装置、设备示意、P&ID、CAD、剖视图 | 9 |
+| [模拟云图与传递过程](图形分类/03-模拟云图与传递过程.md) | CFD、FEM、Fluent、COMSOL、温度场、浓度场 | 7 |
 | [吸附等温线与气体分离](图形分类/04-吸附等温线与气体分离.md) | 吸附脱附、等温吸附、CO2、气体吸附、isotherm、低压 | 6 |
-| [转化率与产物选择性](图形分类/05-转化率与产物选择性.md) | 催化性能、催化活性、在流时间、TOS、收率、时空产率 | 5 |
-| [反应动力学与拟合](图形分类/06-反应动力学与拟合.md) | 动力学、Arrhenius、活化能、速率常数、回归线、置信带 | 4 |
-| [技术经济与敏感性分析](图形分类/07-技术经济与敏感性分析.md) | TEA、LCOH、LCOE、经济性、成本分解、堆叠图 | 4 |
+| [转化率与产物选择性](图形分类/05-转化率与产物选择性.md) | 催化性能、催化活性、在流时间、TOS、收率、时空产率 | 7 |
+| [反应动力学与拟合](图形分类/06-反应动力学与拟合.md) | 动力学、Arrhenius、活化能、速率常数、回归线、置信带 | 5 |
+| [技术经济与敏感性分析](图形分类/07-技术经济与敏感性分析.md) | TEA、LCOH、LCOE、经济性、成本分解、堆叠图 | 14 |
 | [显微形貌与元素分布](图形分类/08-显微形貌与元素分布.md) | SEM、TEM、HRTEM、STEM、HAADF、EDS | 5 |
 | [衍射谱与物相精修](图形分类/09-衍射谱与物相精修.md) | XRD、X射线衍射、X射线粉末衍射、PXRD、Rietveld、精修 | 6 |
 | [红外与拉曼光谱](图形分类/10-红外与拉曼光谱.md) | FTIR、FT-IR、ATR-FTIR、DRIFTS、Raman、红外光谱 | 4 |
 | [光电子谱与分峰拟合](图形分类/11-光电子谱与分峰拟合.md) | XPS、高分辨谱、核能级、结合能、化学态、拟合峰 | 5 |
 | [热重与量热分析](图形分类/12-热重与量热分析.md) | TGA、TG、DTG、DSC、DMA、热稳定性 | 3 |
-| [相图与热力学稳定性](图形分类/13-相图与热力学稳定性.md) | 相图、三元相图、相平衡、凸包、相界、热力学 | 3 |
+| [相图与热力学稳定性](图形分类/13-相图与热力学稳定性.md) | 相图、三元相图、相平衡、凸包、相界、热力学 | 4 |
 | [应力应变与材料性能对标](图形分类/14-应力应变与材料性能对标.md) | 拉伸曲线、力学性能、Ashby、散点图、性能地图、文献对标 | 4 |
 | [电池循环与倍率性能](图形分类/15-电池循环与倍率性能.md) | 充放电、GCD、循环寿命、比容量、充放电曲线、容量保持率 | 4 |
 | [伏安、极化与阻抗谱](图形分类/16-伏安、极化与阻抗谱.md) | CV、LSV、EIS、Nyquist、Tafel、电化学 | 6 |
 | [运行稳定性与衰减曲线](图形分类/17-运行稳定性与衰减曲线.md) | 耐久性、长周期、稳定性、时间序列、老化、性能衰减 | 6 |
-| [统计分布与误差表达](图形分类/18-统计分布与误差表达.md) | 箱线图、小提琴图、雨云图、散点、分布、柱状图 | 4 |
+| [统计分布与误差表达](图形分类/18-统计分布与误差表达.md) | 箱线图、小提琴图、雨云图、散点、分布、柱状图 | 5 |
 | [反应机理与路径示意](图形分类/19-反应机理与路径示意.md) | 机理图、反应路径、反应机制、催化循环、化学结构、反应式 | 3 |
 | [自由能、能垒与火山图](图形分类/20-自由能、能垒与火山图.md) | DFT、Gibbs、自由能、能垒、火山图、吸附能 | 6 |
+| [能源系统与调度](图形分类/21-能源系统与调度.md) | 能源系统、电力系统、电氢耦合、逐时调度、储能、负荷曲线 | 13 |
+| [过程模拟与模型验证](图形分类/22-过程模拟与模型验证.md) | 过程模拟、工艺模拟、模型验证、Aspen Plus、代理模型、参数扫描 | 20 |
+| [敏感性与不确定性](图形分类/23-敏感性与不确定性.md) | 敏感性分析、灵敏度分析、不确定性、参数扰动、龙卷风图、情景分析 | 12 |
 
 ## 让 Codex 调用
 
@@ -56,8 +63,8 @@
 
 本库按图形用途选择公开可查的研究论文和原创分析，优先收录包含清晰对照或有代表性读图难点的案例。图形数量按 DOI 和主图号去重。学科标签说明可借鉴的方向。同一图的不同分图可能使用不同单位、对照或统计定义。
 
-**各刊收录主图数**　Nature Communications 23 幅，Chemical Engineering Journal 12 幅，Journal of the American Chemical Society 11 幅，Advanced Materials 11 幅，Angewandte Chemie International Edition 10 幅，Nature Energy 7 幅，Nature Catalysis 6 幅，Nature 5 幅，Nature Chemical Engineering 4 幅，Energy & Environmental Science 2 幅，Nature Chemistry 2 幅，Nature Materials 1 幅，Nature Synthesis 1 幅，Nature Photonics 1 幅。
+**各刊收录主图数**　Nature Communications 23 幅，Energy & Environmental Science 21 幅，Applied Energy 17 幅，Chemical Engineering Journal 12 幅，Joule 12 幅，Journal of the American Chemical Society 11 幅，Advanced Materials 11 幅，ACS Catalysis 11 幅，AIChE Journal 11 幅，Angewandte Chemie International Edition 10 幅，Nature Energy 7 幅，Nature Catalysis 6 幅，Nature 5 幅，Nature Chemical Engineering 4 幅，Nature Chemistry 2 幅，Nature Materials 1 幅，Nature Synthesis 1 幅，Nature Photonics 1 幅。
 
-图片为出版商或其开放存档提供的网页展示文件，按原字节保存，供本地学习和比较。每幅图附论文、图号、作者、许可与图注入口。各图适用的许可见对应案例，含 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)、[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) 和 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)。后者限非商业分享原作并署名。借鉴布局时使用自己的数据与画面，保留来源说明。
+图片为出版商或其开放存档提供的网页展示文件或正式出版 PDF 内嵌图，按原字节保存，供本地学习和比较。每幅图附论文、图号、作者、许可与图注入口。各图适用的许可见对应案例，含 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)、[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) 和 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)。后者限非商业分享原作并署名。借鉴布局时使用自己的数据与画面，保留来源说明。
 
-**维护方式**　每次增加案例先看完整原图、图注与勘误。按 DOI 加主图号去重，在所属分类页补充案例、来源和许可，并在 JSONL 中追加同样编号的记录。同步更新分类目录、期刊索引和仓库首页的统计数字。区分论文中的画法和各刊现行投稿要求。
+**维护方式**　每次增加案例先看完整原图、图注与勘误。按 DOI 加主图号去重，在所属分类页补充案例、来源和许可，并在 JSONL 中追加同样编号的记录。同步更新分类目录、期刊索引、专题索引和仓库首页的统计数字。区分论文中的画法和各刊现行投稿要求。

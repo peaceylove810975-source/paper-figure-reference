@@ -21,6 +21,18 @@ JOURNAL_ALIASES = {
     "cej": "Chemical Engineering Journal",
     "chemengj": "Chemical Engineering Journal",
     "ees": "Energy & Environmental Science",
+    "energyenvironsci": "Energy & Environmental Science",
+    "joule": "Joule",
+    "ae": "Applied Energy",
+    "applenergy": "Applied Energy",
+    "apenergy": "Applied Energy",
+    "appliedenergy": "Applied Energy",
+    "acscat": "ACS Catalysis",
+    "acscatal": "ACS Catalysis",
+    "acscatalysis": "ACS Catalysis",
+    "aiche": "AIChE Journal",
+    "aichej": "AIChE Journal",
+    "aichejournal": "AIChE Journal",
 }
 
 
@@ -69,21 +81,35 @@ def relevance(item, terms):
 def main():
     parser = argparse.ArgumentParser(description="按关键词、DOI 或案例编号查找本地论文图。多个词取交集。")
     parser.add_argument("keywords", nargs="*", help="例如 XRD 精修、Nyquist、CFD 温度、PFD-01")
-    parser.add_argument("-j", "--journal", help="期刊全名或简称，如 JACS、Angew、AM、CEJ、EES")
+    parser.add_argument("-j", "--journal", help="期刊全名或简称，如 EES、Joule、AE、ACSCat、AIChE")
+    parser.add_argument("-t", "--topic", choices=["能源系统", "过程模拟", "技术经济分析"],
+                        help="跨图形类型筛选专题，可与期刊、关键词组合")
     parser.add_argument("--limit", type=int, default=5, help="最多显示的案例数")
     parser.add_argument("--library", type=Path, default=LIBRARY, help="参考库根目录")
     args = parser.parse_args()
     journal = args.journal
-    if journal is None and args.keywords and normalize(args.keywords[0]) in JOURNAL_ALIASES:
-        journal = args.keywords.pop(0)
+    if journal is None:
+        for size in range(min(len(args.keywords), 2), 0, -1):
+            prefix = " ".join(args.keywords[:size])
+            if normalize(prefix) in JOURNAL_ALIASES:
+                journal = prefix
+                del args.keywords[:size]
+                break
     terms = [normalize(word) for phrase in args.keywords for word in phrase.split()]
     target = journal_key(journal) if journal else ""
-    if not (terms or target) or not all(terms) or args.limit < 1:
-        parser.error("请给出有效的关键词或期刊名，并设置正数上限。")
+    if not (terms or target or args.topic) or not all(terms) or args.limit < 1:
+        parser.error("请给出有效的关键词、期刊或专题，并设置正数上限。")
     root = args.library.resolve()
     index = root / "案例索引.jsonl"
     if not index.is_file():
         parser.error(f"没有找到 {index}，可用 --library 指定参考库目录。")
+    selected = None
+    if args.topic:
+        topic_path = root / "专题索引.json"
+        if not topic_path.is_file():
+            parser.error(f"该参考库缺少 {topic_path}，可去掉 --topic 改用关键词。")
+        topic_ids = json.loads(topic_path.read_text(encoding="utf-8-sig"))[args.topic]
+        selected = {uid: pos for pos, uid in enumerate(topic_ids)}
     matches = []
     journals = set()
     for line in index.read_text(encoding="utf-8-sig").splitlines():
@@ -93,6 +119,8 @@ def main():
         journals.add(item["journal"])
         if target and normalize(item["journal"]) != target:
             continue
+        if selected is not None and item["id"] not in selected:
+            continue
         rank = relevance(item, terms)
         if rank is not None:
             matches.append((*rank, item))
@@ -100,13 +128,13 @@ def main():
         print("未收录该期刊或无法识别简称。可选期刊有 " + "、".join(sorted(journals)))
         return
     if not matches:
-        scope = f"在 {journal} 中" if target else ""
-        print(f"{scope}未命中全部关键词。可缩短关键词或查看 {root / 'README.md'}")
+        scope = " / ".join(x for x in (journal, args.topic) if x)
+        print(f"{scope} 未命中全部条件。可缩短关键词或查看 {root / 'README.md'}".strip())
         return
     # Prefer evidence in the actual figure to broad subject vocabulary.
     best = min(row[0] for row in matches)
     matches = [row for row in matches if row[0] == best]
-    matches.sort(key=lambda row: -row[1])
+    matches.sort(key=lambda row: (-row[1], selected[row[2]["id"]] if selected else 0))
     if best > 0:
         print("部分关键词仅匹配分类。以下是邻近案例，方法与实验条件须逐幅确认。")
     print(f"匹配 {len(matches)} 幅，显示 {min(len(matches), args.limit)} 幅")
