@@ -1,0 +1,91 @@
+"""Search the local chemical engineering, materials and energy figure library."""
+import argparse
+import json
+from pathlib import Path
+import re
+import unicodedata
+
+
+LIBRARY = Path(__file__).resolve().parents[1] / "references"
+
+
+def normalize(text):
+    value = unicodedata.normalize("NFKC", text).casefold()
+    return "".join(char for char in value if char.isalnum())
+
+
+def contains(text, term):
+    if term.isascii() and term.isalpha() and len(term) <= 5:
+        return re.search(rf"(?<![a-z]){term}(?![a-z])", text.casefold()) is not None
+    return term in normalize(text)
+
+
+def relevance(item, terms):
+    exact = {normalize(item[key]) for key in ("id", "doi", "type", "type_name")}
+    if len(terms) == 1 and terms[0] in exact:
+        return -1, 12
+    tags = item["tags"]
+    category = item["keywords"] + item["fields"] + [item["type_name"]]
+    description = [item[key] for key in ("observation", "title", "journal", "first_author")]
+    score = 0
+    indirect = 0
+    for term in terms:
+        if term in exact:
+            score += 12
+        elif any(term == normalize(tag) for tag in tags):
+            score += 8
+        elif any(contains(tag, term) for tag in tags):
+            score += 6
+        elif any(contains(text, term) for text in description):
+            score += 4
+        elif any(contains(key, term) for key in category):
+            indirect += 1
+            score += 2
+        else:
+            return None
+    return indirect, score
+
+
+def main():
+    parser = argparse.ArgumentParser(description="按关键词、DOI 或案例编号查找本地论文图。多个词取交集。")
+    parser.add_argument("keywords", nargs="+", help="例如 XRD 精修、Nyquist、CFD 温度、PFD-01")
+    parser.add_argument("--limit", type=int, default=5, help="最多显示的案例数")
+    parser.add_argument("--library", type=Path, default=LIBRARY, help="参考库根目录")
+    args = parser.parse_args()
+    terms = [normalize(word) for phrase in args.keywords for word in phrase.split()]
+    if not terms or not all(terms) or args.limit < 1:
+        parser.error("请给出有效关键词和正数上限。")
+    root = args.library.resolve()
+    index = root / "案例索引.jsonl"
+    if not index.is_file():
+        parser.error(f"没有找到 {index}，可用 --library 指定参考库目录。")
+    matches = []
+    for line in index.read_text(encoding="utf-8-sig").splitlines():
+        if not line.strip():
+            continue
+        item = json.loads(line)
+        rank = relevance(item, terms)
+        if rank is not None:
+            matches.append((*rank, item))
+    if not matches:
+        print(f"未命中全部关键词。可缩短关键词或查看 {root / 'README.md'}")
+        return
+    # Prefer evidence in the actual figure to broad subject vocabulary.
+    best = min(row[0] for row in matches)
+    matches = [row for row in matches if row[0] == best]
+    matches.sort(key=lambda row: -row[1])
+    if best > 0:
+        print("部分关键词仅匹配分类。以下是邻近案例，方法与实验条件须逐幅确认。")
+    print(f"匹配 {len(matches)} 幅，显示 {min(len(matches), args.limit)} 幅")
+    for _, _, item in matches[:args.limit]:
+        print(f"\n{item['id']}  {item['type_name']}  {item['journal']} ({item['year']}) 图 {item['fig']} {item['panel']}")
+        print(item["observation"])
+        print("借鉴", item["takeaway"])
+        print("核对", item["caution"])
+        print("分类", root / item["guide"])
+        print("原图", root / item["preview"])
+        print("图注", item["figure_url"])
+
+
+if __name__ == "__main__":
+    main()
