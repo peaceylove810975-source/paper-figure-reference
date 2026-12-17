@@ -11,7 +11,7 @@
 ~~~text
 请从 https://github.com/peaceylove810975-source/paper-figure-reference 安装科研绘图技能 paper-figure-reference。
 请按当前智能体的安装方式，将仓库里的 skills/paper-figure-reference 整个文件夹放到个人技能目录，保留所有子目录，已有同名技能请勿覆盖。
-安装后试搜“XRD 精修”，返回一个案例的论文题名、图号和 DOI。
+安装后在新会话中离线验收：明确调用 paper-figure-reference，报告实际加载的 SKILL.md 路径，检索 XRD-04 并打开返回的本地原图和分类页。仅答出论文题名或 DOI 不算通过。
 若无法安装，请说明原因和可行的替代步骤。
 ~~~
 
@@ -20,7 +20,7 @@
 <details>
 <summary>手动安装、各客户端目录与离线使用</summary>
 
-[下载仓库 ZIP](https://github.com/peaceylove810975-source/paper-figure-reference/archive/refs/heads/main.zip) 后解压，打开里面的 `skills` 文件夹。将整个 `paper-figure-reference` 文件夹复制到下表中对应的目录。安装一次即可，避免在多个目录重复放置同名技能。
+[下载仓库 ZIP](https://github.com/peaceylove810975-source/paper-figure-reference/archive/refs/heads/main.zip) 后解压，打开里面的 `skills` 文件夹。将整个 `paper-figure-reference` 文件夹复制到下表中对应的目录。Codex、DeepSeek Harness 和 OpenCode 在同一主目录、且启用默认发现规则时，可以共用一份 `~/.agents/skills/` 下的副本。Claude Code 使用自己的个人目录。Windows、WSL 和远程会话的主目录可能不同；以实际运行客户端的主目录为准，避免在同一客户端可见的目录里保留多份同名技能。
 
 | 客户端 | 个人技能目录 |
 | --- | --- |
@@ -33,11 +33,33 @@
 
 Codex 用户也可以发送以下指令。
 
-> 请用 $skill-installer 安装 https://github.com/peaceylove810975-source/paper-figure-reference/tree/main/skills/paper-figure-reference 中的技能。
+> 请用 $skill-installer 安装 https://github.com/peaceylove810975-source/paper-figure-reference/tree/main/skills/paper-figure-reference 中的技能，明确指定 `~/.agents/skills/` 为目标目录，不覆盖同名副本，安装后报告实际加载的 `SKILL.md` 路径。若无法指定或验证该目录，使用上面的手动安装方法。
 
 运行检索和 SVG 脚本建议使用 Python 3.9 或更高版本。没有 Python 时可直接浏览[图形分类](skills/paper-figure-reference/references/README.md)。如果聊天工具不支持安装技能，可将 `SKILL.md`、相关分类页和所需原图作为附件提供给当前会话。
 
 </details>
+
+## 离线验收
+
+在新的会话中明确调用本技能，要求只使用本地文件，不要上网。每个客户端单独记录客户端版本、运行环境和实际加载路径。手工运行下面的命令可验证检索脚本，但不能替代客户端实际加载的记录。
+
+从实际加载的 `paper-figure-reference` 目录运行：
+
+```text
+python -X utf8 scripts/find_figures.py XRD-04 --limit 1
+python -X utf8 scripts/find_figures.py XRD-NONEXISTENT-573 --limit 1
+python -X utf8 scripts/find_figures.py MICRO-03 --limit 1
+python -X utf8 scripts/find_figures.py STABLE-02 --limit 1
+```
+
+| 用例 | 通过条件 |
+| --- | --- |
+| XRD-04 | 只命中指定案例。打开脚本列出的本地原图及分类页，确认 DOI 为 `10.1002/anie.202509209`，图 1a 是 XRD，图 1b/c 是中子衍射的 Rietveld 精修。 |
+| XRD-NONEXISTENT-573 | 明确报告未命中，不补一个相近案例。仅看到退出码 0 不算通过。 |
+| MICRO-03 | 打开本地原图与分类页。图 1b 的横轴上图为分钟、下图为小时；只有上图从小时更正为分钟。指出本地记录的勘误 DOI `10.1038/s41560-026-02041-6`。 |
+| STABLE-02 | 打开本地分类页，说明图 4 的误差棒是均值 ± 标准差（SD），不把图 1b 的时间单位套到图 4。 |
+
+没有 Python 时，可以验证客户端加载和原图/分类页阅读，检索脚本记为未测。离线能核对的是随库保存的证据，不能据此声称已查询出版商最新勘误。脚本未列出勘误只表示索引没有对应记录。
 
 ## 科研装置绘图
 
