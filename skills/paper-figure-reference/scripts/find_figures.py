@@ -164,12 +164,16 @@ def main():
         print(f"\n{item['id']}  {item['type_name']}  {item['journal']} ({item['year']}) 图 {item['fig']} {item['panel']}")
         if style:
             print("重点看", style["cases"][item["id"]])
+        print("论文", item["title"])
+        print("DOI", item["doi"])
         print(item["observation"])
         print("借鉴", item["takeaway"])
         print("核对", item["caution"])
         print("分类", root / item["guide"])
         print("原图", root / item["preview"])
         print("图注", item["figure_url"])
+        if item.get("correction"):
+            print("勘误（索引记录）", item["correction"])
 
 
 if __name__ == "__main__":
