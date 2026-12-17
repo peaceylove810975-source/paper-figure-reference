@@ -23,16 +23,12 @@ from mathutils import Vector
 
 # Scene-linear RGB for Principled BSDF. No external textures, fonts, HDRIs or files.
 # Tuple: base RGB, metallic, roughness, transmission weight, IOR, coat weight.
-PRESETS = {
-    "steel":       ((0.53, 0.61, 0.68), 0.92, 0.25, 0.0, 1.45, 0.08),
-    "graphite":    ((0.055, 0.062, 0.068), 0.12, 0.60, 0.0, 1.45, 0.0),
-    "ceramic":     ((0.85, 0.80, 0.68), 0.0, 0.39, 0.0, 1.50, 0.06),
-    "glass":       ((0.91, 0.96, 0.98), 0.0, 0.07, 1.0, 1.46, 0.0),
-    "molten_salt": ((0.72, 0.35, 0.075), 0.0, 0.22, 0.30, 1.40, 0.22),
-}
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from device_materials import SPEC, ALIASES, preset, texture, linear
+PRESETS = {k:preset(k) for k in (*SPEC,*ALIASES)}
 METERS = {"mm": 1e-3, "cm": 1e-2, "m": 1.0}
 BLENDER_UNITS = {"mm": "MILLIMETERS", "cm": "CENTIMETERS", "m": "METERS"}
-SHAPES = {"box": {"size"}, "cylinder": {"radius", "height"},
+SHAPES = {"mesh":{"vertices","faces"}, "box": {"size"}, "cylinder": {"radius", "height"},
           "sphere": {"radius"}, "tube": {"radius", "inner_radius", "height"}}
 
 
@@ -78,7 +74,7 @@ def validate(cfg):
             raise ValueError(f"{loc}: supported shapes: {sorted(SHAPES)}")
         shape = part["shape"]
         keys(part, {"id", "label", "shape", "material", "position"} | SHAPES[shape],
-             {"rotation_deg", "anchor_local", "evidence"}, loc)
+             {"rotation_deg", "anchor_local", "evidence", "role", "opacity"}, loc)
         ident = part["id"]
         if not isinstance(ident, str) or not re.fullmatch("[a-z][a-z0-9_]{0,47}", ident) or ident in ids:
             raise ValueError(f"{loc}: repeated or invalid id")
@@ -92,6 +88,17 @@ def validate(cfg):
         for k in ("position", "rotation_deg", "anchor_local"):
             if k in part:
                 vector(part[k], loc + "." + k)
+        if "role" in part and part["role"] not in {"internal","structure","shell","panel","port","control","mark"}:
+            raise ValueError(f"{loc}: unknown component role")
+        if not 0 <= number(part.get("opacity", 1),loc+".opacity") <= 1:raise ValueError("invalid opacity")
+        if shape=="mesh":
+            vs,fs=part["vertices"],part["faces"]
+            if not isinstance(vs,list) or not 3<=len(vs)<=8192 or not isinstance(fs,list) or not 1<=len(fs)<=16384:
+                raise ValueError("mesh geometry outside supported bounds")
+            for v in vs: vector(v,loc+".vertex")
+            for f in fs:
+                if not isinstance(f,list) or not 3<=len(f)<=256 or len(set(f))!=len(f) or any(type(i)!=int or not 0<=i<len(vs) for i in f):
+                    raise ValueError("invalid polygon")
         if "size" in part:
             vector(part["size"], loc + ".size", True)
         for k in ("radius", "inner_radius", "height"):
@@ -100,9 +107,11 @@ def validate(cfg):
         if shape == "tube" and part["inner_radius"] >= part["radius"]:
             raise ValueError(f"{loc}: inner_radius must be less than the outer radius")
     r = cfg.get("render", {})
-    keys(r, set(), {"width", "height", "samples"}, "render")
+    keys(r, set(), {"width", "height", "samples", "style", "device", "transparent", "material_colors"}, "render")
+    if r.get("style","material") not in ("flat","isometric","material","transparent","section","exploded") or r.get("device","cpu") not in ("auto","cpu") or type(r.get("transparent",False)) is not bool:raise ValueError("invalid studio options")
+    if not isinstance(r.get("material_colors",{}),dict) or any(k not in PRESETS or not isinstance(v,str) or not re.fullmatch("[0-9a-fA-F]{6}",v) for k,v in r.get("material_colors",{}).items()):raise ValueError("invalid material color override")
     for dimension in ("width", "height"):
-        bounded_int(r.get(dimension, 960), 128, 4096, dimension)
+        bounded_int(r.get(dimension, 960), 128, 4800, dimension)
     bounded_int(r.get("samples", 32), 1, 256, "samples")
 
 
@@ -114,8 +123,9 @@ def make_material(name, p):
     b = mat.node_tree.nodes.get("Principled BSDF")
     for key, value in (("Base Color", (*colour, 1.)), ("Metallic", metal),
                        ("Roughness", rough), ("Transmission Weight", trans),
-                       ("IOR", ior), ("Coat Weight", coat)):
+                       ("IOR", ior), ("Specular IOR Level", .50), ("Coat Weight", coat)):
         b.inputs[key].default_value = value
+    texture(mat,name,b)
     return mat
 
 
@@ -147,7 +157,16 @@ def tube(part):
 
 def make_part(p, mat):
     s = p["shape"]
-    if s == "box":
+    if s=="mesh":
+        mesh=bpy.data.meshes.new(p["id"])
+        mesh.from_pydata(p["vertices"], [], p["faces"]);mesh.update()
+        obj=bpy.data.objects.new(p["id"],mesh);bpy.context.collection.objects.link(obj)
+        for face in mesh.polygons:face.use_smooth=True
+        mesh.set_sharp_from_angle(angle=math.radians(35))
+        span=[max(v[i] for v in p["vertices"])-min(v[i] for v in p["vertices"]) for i in range(3)]
+        bevel=obj.modifiers.new("Small illustrative edge bevel", "BEVEL")
+        bevel.width=max(0,min(span)*.016);bevel.segments=2;bevel.limit_method="ANGLE";bevel.harden_normals=True
+    elif s == "box":
         bpy.ops.mesh.primitive_cube_add(size=1)
         obj = bpy.context.object
         # Apply dimensions to mesh, not object scale: anchor_local uses scene units.
@@ -168,7 +187,12 @@ def make_part(p, mat):
     obj.name = p["id"]
     obj.location = p["position"]
     obj.rotation_euler = tuple(math.radians(v) for v in p.get("rotation_deg", [0,0,0]))
+    if p.get("opacity",1.)<1.:
+        mat=mat.copy();mat.name+=" | translucent shell";b=mat.node_tree.nodes.get("Principled BSDF")
+        b.inputs["Alpha"].default_value=p["opacity"]
+        mat.diffuse_color=(*mat.diffuse_color[:3],p["opacity"])
     obj.data.materials.append(mat)
+    if "role" in p:obj["illustration_role"]=p["role"]
     obj["figure_label"] = p["label"]
     obj["material_preset"] = p["material"]
     if "evidence" in p:
@@ -188,7 +212,16 @@ def assemble(cfg):
     sc.unit_settings.length_unit = BLENDER_UNITS[cfg["unit"]]
     sc["geometry_evidence"] = cfg["evidence"]
     sc["material_disclaimer"] = "Illustrative presets; no measured optical or thermal properties."
-    mats = {k:make_material(k, p) for k,p in PRESETS.items()}
+    opts=cfg.get("render",{});mats={}
+    for k in sorted({p["material"] for p in cfg["parts"]}):
+        prop=PRESETS[k]
+        if k in opts.get("material_colors",{}):prop=(linear(opts["material_colors"][k]),*prop[1:])
+        mats[k]=make_material(k,prop)
+        if opts.get("style") in ("isometric","flat"):
+            m=mats[k];m.node_tree.nodes.clear();out=m.node_tree.nodes.new("ShaderNodeOutputMaterial")
+            node=m.node_tree.nodes.new("ShaderNodeEmission" if opts["style"]=="flat" else "ShaderNodeBsdfDiffuse")
+            node.inputs["Color"].default_value=(*prop[0],1)
+            m.node_tree.links.new(node.outputs[0],out.inputs["Surface"])
     objects = [make_part(p, mats[p["material"]]) for p in cfg["parts"]]
     bpy.context.view_layer.update()
     points = [o.matrix_world @ Vector(v) for o in objects for v in o.bound_box]
@@ -200,6 +233,16 @@ def assemble(cfg):
     w, h = r.get("width", 960), r.get("height", 600)
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"
+    if r.get("device","auto")=="auto":
+        prefs=bpy.context.preferences.addons["cycles"].preferences
+        for backend in ("OPTIX","CUDA","HIP","METAL","ONEAPI"):
+            try:
+                prefs.compute_device_type=backend;prefs.refresh_devices()
+                devices=[d for d in prefs.devices if d.type==backend]
+                if not devices:continue
+                for d in prefs.devices:d.use=(d.type==backend)
+                sc.cycles.device="GPU";sc["cycles_backend"]=backend;break
+            except (RuntimeError,TypeError,ValueError):continue
     sc.cycles.samples = r.get("samples", 32)
     sc.cycles.seed = 17
     sc.cycles.use_animated_seed = False
@@ -221,7 +264,8 @@ def assemble(cfg):
     tree.links.new(smooth.outputs["Image"], result.inputs["Image"])
     sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = w,h,100
     sc.render.image_settings.file_format = "PNG"
-    sc.render.image_settings.color_mode = "RGB"
+    sc.render.film_transparent=r.get("transparent",False)
+    sc.render.image_settings.color_mode = "RGBA" if sc.render.film_transparent else "RGB"
     sc.view_settings.view_transform = "AgX"
     world = bpy.data.worlds.new("Studio world")
     sc.world = world
@@ -233,9 +277,10 @@ def assemble(cfg):
     bpy.ops.mesh.primitive_plane_add(size=extent*200, location=(target.x,target.y,floor_z))
     floor = bpy.context.object
     floor.name = "Studio ground (presentation only)"
+    floor.hide_render=sc.render.film_transparent
     floor.data.materials.append(make_material("studio_floor", ((0.78,0.81,0.85),0,.73,0,1.45,0)))
     # One fixed orthographic studio, scaled to the explicit object bounding box.
-    direction = Vector((.43,-1.0,.60)).normalized()
+    direction = Vector((0.,-1.,0.) if r.get("style")=="flat" else ((1.,-1.,1.) if r.get("style")=="isometric" else (.43,-1.0,.60))).normalized()
     bpy.ops.object.camera_add(location=target+direction*extent*2.5)
     camera = bpy.context.object
     camera.name = "Figure camera"
@@ -274,8 +319,22 @@ def assemble(cfg):
                       "visibility":"not_tested", "anchor_world":list(anchor), "anchor_px":[round(uv.x*w,2),round((1-uv.y)*h,2)]})
     return sc, {"schema_version":1, "unit":cfg["unit"], "width":w, "height":h,
                 "evidence":cfg["evidence"], "coordinate_origin":"top-left",
-                "parts":parts}
+                "parts":parts,"render_device":sc.cycles.device,"render_style":r.get("style","material"),"alpha":sc.render.film_transparent}
 
+
+def verify_render_device(sc):
+    """Enumeration alone is not GPU validation: run a tiny real Cycles tile first."""
+    if sc.cycles.device!="GPU":
+        return "CPU"
+    width,height,samples,composite=sc.render.resolution_x,sc.render.resolution_y,sc.cycles.samples,sc.render.use_compositing
+    try:
+        sc.render.resolution_x=sc.render.resolution_y=32;sc.cycles.samples=1;sc.render.use_compositing=False
+        if "FINISHED" not in bpy.ops.render.render():raise RuntimeError("GPU probe failed")
+    except RuntimeError:
+        sc.cycles.device="CPU";return "CPU"
+    finally:
+        sc.render.resolution_x,sc.render.resolution_y,sc.cycles.samples,sc.render.use_compositing=width,height,samples,composite
+    return "GPU"
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
@@ -289,6 +348,7 @@ def main():
     if any(out.iterdir()):
         raise FileExistsError(f"output directory must be new or empty: {out}")
     sc, manifest = assemble(cfg)
+    manifest["render_device"]=verify_render_device(sc)
     with TemporaryDirectory(dir=out, prefix=".building-") as tmp:
         tmp = Path(tmp)
         # A portable output path is saved inside .blend; render to staging only afterwards.

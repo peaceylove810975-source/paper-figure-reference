@@ -9,6 +9,8 @@ description: 为化工、材料、能源领域的论文图查找文献案例，�
 
 ## 装置绘图
 
+统一入口先执行 `python -X utf8 scripts/figure.py doctor`。同画布局部保真、视觉优化分别用 `annotate --job …`（[操作指南](references/same-canvas-edit.md)），三维重建用 `render --job …`。先核对用户允许的改动和装置证据；保真区域、源材料和渲染结果未经验证不得标为通过。60 个通用装置（含 12 种剖切）和 24 种材质参考[模型和材质库](references/device-library-2.0.md)。
+
 先读[可复现科研绘图工作流](references/装置绘图/可复现工作流.md)。用本地能力检测选择原图保真标注、二维绘图或 Blender 三维重建。未经授权不重画原图；缺少几何证据不补造装置。交付前回读实际导出图，并记录材质、结构、遮挡、标注与渲染的验收结果。
 
 遇到实验平台、设备或管路示意图，先读[装置绘图](references/装置绘图/README.md)。用[六种画法](references/装置绘图/六种画法.md)定位文献与具体分图，用[设备图谱](references/装置绘图/设备图谱.md)找独立 SVG。下列命令从技能根目录执行，输出到用户项目的新文件。

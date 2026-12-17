@@ -61,6 +61,26 @@ python -X utf8 scripts/find_figures.py STABLE-02 --limit 1
 
 没有 Python 时，可以验证客户端加载和原图/分类页阅读，检索脚本记为未测。离线能核对的是随库保存的证据，不能据此声称已查询出版商最新勘误。脚本未列出勘误只表示索引没有对应记录。
 
+## 2.0 候选：离线科研绘图工具
+
+现有 **191 幅**论文图、检索与设备组装入口保留。2.0 候选新增 [设备、材质与渲染规范](skills/paper-figure-reference/references/device-library-2.0.md)、[原图保真编辑](skills/paper-figure-reference/references/same-canvas-edit.md) 和 [验收工作流](skills/paper-figure-reference/references/装置绘图/可复现工作流.md)。公开示例均为原创通用构型，不使用私人实验图、设备或参数。
+
+从技能目录执行（命令使用本地工具，不会自动安装依赖）：
+
+~~~text
+python -X utf8 scripts/figure.py doctor
+python -X utf8 scripts/figure.py annotate --job edit-job.json
+python -X utf8 scripts/figure.py render --job examples/render-job.json
+python -X utf8 scripts/figure.py check --job check-job.json
+python -X utf8 scripts/device_library.py --list
+python -X utf8 scripts/find_figures.py --topic 高温电化学 电导率
+~~~
+
+- 保真编辑同画布，只有授权区域可变；三维重建必须有尺寸、连接和结构证据。渲染用 Blender 4.5 LTS 验证路径，默认 CPU；自动 GPU 探测失败回退 CPU，不把枚举显卡当作实测。
+- 三维交付包含 `figure.png`、`figure.svg`、`model.blend`、`model.png`、`job.json`、`check.md`。SVG 的三维模型为底层位图，编号、引线、图例可矢量编辑。
+- 新增高温电化学索引标明方法相同、结构相近或仅画法相近；三项目前仅链接，未计入 191 张本地图。
+- 自动测试与示例出图不等于所有客户端通过实装验收。请按本页离线验收步骤记录客户端、安装路径、工具日志和样图。
+
 ## 科研装置绘图
 
 [可复现科研绘图工作流](skills/paper-figure-reference/references/装置绘图/可复现工作流.md)：检测本地工具，按保真编辑或三维重建选路，统一材质和渲染，并在交付前核对科学信息。
