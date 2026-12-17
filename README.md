@@ -63,6 +63,8 @@ python -X utf8 scripts/find_figures.py STABLE-02 --limit 1
 
 ## 科研装置绘图
 
+[可复现科研绘图工作流](skills/paper-figure-reference/references/装置绘图/可复现工作流.md)：检测本地工具，按保真编辑或三维重建选路，统一材质和渲染，并在交付前核对科学信息。
+
 [绘图入口](skills/paper-figure-reference/references/装置绘图/README.md) · [六种画法与 38 幅文献主图](skills/paper-figure-reference/references/装置绘图/六种画法.md) · [36 件可编辑设备](skills/paper-figure-reference/references/装置绘图/设备图谱.md) · [Blender 源文件](skills/paper-figure-reference/references/装置绘图/模板/plate-cell.blend)
 
 | 二维扁平 | 2.5D 轴测 | 剖面与局部放大 |

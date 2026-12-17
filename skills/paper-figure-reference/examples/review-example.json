@@ -1,0 +1,8 @@
+{
+  "figure_sha256": "",
+  "materials": {"status": "pending", "evidence": ""},
+  "structure": {"status": "pending", "evidence": ""},
+  "occlusion": {"status": "pending", "evidence": ""},
+  "annotation": {"status": "pending", "evidence": ""},
+  "rendering": {"status": "pending", "evidence": ""}
+}

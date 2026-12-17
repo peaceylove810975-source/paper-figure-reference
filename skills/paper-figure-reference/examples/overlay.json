@@ -1,0 +1,9 @@
+{
+  "mode": "preserve",
+  "title": "保真标注模板（示例坐标，不是实验结论）",
+  "labels": [
+    {"id": "region-a", "text": "观察区域 A（示例，请替换为核实的名称）", "xy": [0.24, 0.28], "side": "left"},
+    {"id": "region-b", "text": "观察区域 B（示例，请按原图核实位置）", "xy": [0.76, 0.64], "side": "right"}
+  ],
+  "protected_rects": []
+}
