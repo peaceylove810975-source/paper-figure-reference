@@ -78,11 +78,38 @@ def relevance(item, terms):
     return indirect, score
 
 
+def supplemental(root, terms, journal, topic):
+    path = root / "high-temperature-cases.json"
+    if (not path.is_file() or (topic and topic != "高温电化学")
+            or (not terms and topic != "高温电化学")):
+        return []
+    found = []
+    for entry in json.loads(path.read_text(encoding="utf-8")):
+        if journal and journal_key(journal) != journal_key(entry["journal"]):
+            continue
+        keys = {normalize(entry["id"]), normalize(entry["doi"])}
+        vocabulary = {normalize(w) for w in entry["terms"]}
+        if all(term in keys or term in vocabulary for term in terms):
+            found.append(entry)
+    return sorted(found, key=lambda entry: (entry["tier"], entry["id"]))
+
+def print_supplemental(entries, limit):
+    if not entries:
+        return
+    print("高温电化学补充索引（仅链接，不计入本地图像库；相似不等于同一实验）")
+    for entry in entries[:limit]:
+        print(f"{entry['id']} · {entry['rank']} · {entry['journal']} 图 {entry['fig']}")
+        print("论文", entry["title"])
+        print("DOI", entry["doi"])
+        print("图源", entry["figure_url"])
+        print("许可", entry["license"])
+        print("核对", entry["caution"])
+
 def main():
     parser = argparse.ArgumentParser(description="按关键词、DOI 或案例编号查找本地论文图。多个词取交集。")
     parser.add_argument("keywords", nargs="*", help="例如 XRD 精修、Nyquist、CFD 温度、PFD-01")
     parser.add_argument("-j", "--journal", help="期刊全名或简称，如 EES、Joule、AE、ACSCat、AIChE")
-    parser.add_argument("-t", "--topic", choices=["能源系统", "过程模拟", "技术经济分析", "科研装置"],
+    parser.add_argument("-t", "--topic", choices=["能源系统", "过程模拟", "技术经济分析", "科研装置", "高温电化学"],
                         help="跨图形类型筛选专题，可与期刊、关键词组合")
     parser.add_argument("-s", "--style", help="装置画法，例如 扁平、轴测、渲染、半透明、爆炸图、剖面")
     parser.add_argument("--limit", type=int, default=5, help="最多显示的案例数")
@@ -101,6 +128,13 @@ def main():
     if not (terms or target or args.topic or args.style) or not all(terms) or args.limit < 1:
         parser.error("请给出有效的关键词、期刊或专题，并设置正数上限。")
     root = args.library.resolve()
+    extension = supplemental(root, terms, journal, args.topic) if not args.style else []
+    if args.topic == "高温电化学":
+        if extension:
+            print_supplemental(extension, args.limit)
+        else:
+            print("高温电化学专题未命中全部条件。")
+        return
     index = root / "案例索引.jsonl"
     if not index.is_file():
         parser.error(f"没有找到 {index}，可用 --library 指定参考库目录。")
@@ -141,8 +175,11 @@ def main():
         rank = relevance(item, terms)
         if rank is not None:
             matches.append((*rank, item))
-    if target and target not in {normalize(name) for name in journals}:
+    if target and not extension and target not in {normalize(name) for name in journals}:
         print("未收录该期刊或无法识别简称。可选期刊有 " + "、".join(sorted(journals)))
+        return
+    if not matches and extension:
+        print_supplemental(extension, args.limit)
         return
     if not matches:
         scope = " / ".join(x for x in (journal, args.topic, args.style) if x)
@@ -154,6 +191,7 @@ def main():
     matches.sort(key=lambda row: (-row[1], selected[row[2]["id"]] if selected else 0))
     if best > 0:
         print("部分关键词仅匹配分类。以下是邻近案例，方法与实验条件须逐幅确认。")
+    print_supplemental(extension, args.limit)
     print(f"匹配 {len(matches)} 幅，显示 {min(len(matches), args.limit)} 幅")
     if style:
         print("画法", style["name"], "·", style["purpose"])
@@ -164,12 +202,16 @@ def main():
         print(f"\n{item['id']}  {item['type_name']}  {item['journal']} ({item['year']}) 图 {item['fig']} {item['panel']}")
         if style:
             print("重点看", style["cases"][item["id"]])
+        print("论文", item["title"])
+        print("DOI", item["doi"])
         print(item["observation"])
         print("借鉴", item["takeaway"])
         print("核对", item["caution"])
         print("分类", root / item["guide"])
         print("原图", root / item["preview"])
         print("图注", item["figure_url"])
+        if item.get("correction"):
+            print("勘误（索引记录）", item["correction"])
 
 
 if __name__ == "__main__":

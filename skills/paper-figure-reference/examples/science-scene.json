@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "unit": "mm",
+  "evidence": "Synthetic material and compositing test. Sample dimensions, colors and arrangement are illustrative, not experimental measurements, a real apparatus, or a claim about the color of any specific salt.",
+  "render": {"width": 960, "height": 540, "samples": 80},
+  "parts": [
+    {"id":"steel_sample", "label":"Steel", "shape":"cylinder", "material":"steel", "position":[-18,0,6], "radius":3.8, "height":12, "anchor_local":[0,-2.8,5]},
+    {"id":"graphite_sample", "label":"Graphite", "shape":"cylinder", "material":"graphite", "position":[-9,0,6], "radius":3.8, "height":12, "anchor_local":[0,-2.8,5]},
+    {"id":"ceramic_sample", "label":"Ceramic", "shape":"tube", "material":"ceramic", "position":[0,0,6], "radius":3.8, "inner_radius":2.5, "height":12, "anchor_local":[0,-3.4,4]},
+    {"id":"glass_sample", "label":"Glass", "shape":"tube", "material":"glass", "position":[9,0,6], "radius":3.8, "inner_radius":3.05, "height":12, "anchor_local":[0,-3.5,5]},
+    {"id":"salt_sample", "label":"Molten salt (illustrative tint)", "shape":"cylinder", "material":"molten_salt", "position":[18,0,1.5], "radius":3.8, "height":3, "anchor_local":[0,-2.8,1.4]}
+  ]
+}

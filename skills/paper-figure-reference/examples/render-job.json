@@ -1,0 +1,5 @@
+{
+  "scene": "science-scene.json",
+  "outdir": "output-materials",
+  "label_side": "top"
+}
