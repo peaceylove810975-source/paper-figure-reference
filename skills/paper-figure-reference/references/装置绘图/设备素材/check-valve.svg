@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img">
-<title>止回阀 / Check valve</title>
-<desc>in (8, 80) · out (152, 80)</desc>
-<g id="check-valve" stroke-linejoin="round" stroke-linecap="round">
-<g id="ports"><path d="M8 80H43" fill="none" stroke="#183A50" stroke-width="9" /><path d="M8 80H43" fill="none" stroke="#E4EDF2" stroke-width="4.6" /><rect x="12" y="73" width="4" height="14" rx="0.6" fill="#A9BDCB" stroke="#183A50" stroke-width="1.5"/><path d="M115 80H152" fill="none" stroke="#183A50" stroke-width="9" /><path d="M115 80H152" fill="none" stroke="#E4EDF2" stroke-width="4.6" /><rect x="144" y="73" width="4" height="14" rx="0.6" fill="#A9BDCB" stroke="#183A50" stroke-width="1.5"/></g>
-<g id="body"><rect x="36" y="46" width="88" height="68" rx="6" fill="#FFFFFF" stroke="#183A50" stroke-width="2.2"/></g>
-<g id="valve"><path d="M51 55L104 80L51 105Z" fill="#72CDC4" stroke="#183A50" stroke-width="2.2" /><path d="M105 53V107" fill="none" stroke="#183A50" stroke-width="4" /></g>
-</g>
-</svg>

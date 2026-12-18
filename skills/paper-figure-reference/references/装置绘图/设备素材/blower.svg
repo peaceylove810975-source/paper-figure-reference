@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img">
-<title>鼓风机 / Blower</title>
-<desc>in (8, 80) · out (152, 80)</desc>
-<g id="blower" stroke-linejoin="round" stroke-linecap="round">
-<g id="ports"><path d="M8 80H35" fill="none" stroke="#183A50" stroke-width="9" /><path d="M8 80H35" fill="none" stroke="#E4EDF2" stroke-width="4.6" /><rect x="12" y="73" width="4" height="14" rx="0.6" fill="#A9BDCB" stroke="#183A50" stroke-width="1.5"/><path d="M125 80H152" fill="none" stroke="#183A50" stroke-width="9" /><path d="M125 80H152" fill="none" stroke="#E4EDF2" stroke-width="4.6" /><rect x="144" y="73" width="4" height="14" rx="0.6" fill="#A9BDCB" stroke="#183A50" stroke-width="1.5"/></g>
-<g id="housing"><circle cx="80" cy="80" r="47" fill="#E4EDF2" stroke="#183A50" stroke-width="2.2"/><circle cx="80" cy="80" r="38" fill="#FFFFFF" stroke="#183A50" stroke-width="2.2"/></g>
-<g id="fan"><g transform="rotate(0 80 80)"><path d="M77 75C60 41 95 37 106 61Q86 62 86 81Z" fill="#72CDC4" stroke="#183A50" stroke-width="1.7" /></g><g transform="rotate(120 80 80)"><path d="M77 75C60 41 95 37 106 61Q86 62 86 81Z" fill="#72CDC4" stroke="#183A50" stroke-width="1.7" /></g><g transform="rotate(240 80 80)"><path d="M77 75C60 41 95 37 106 61Q86 62 86 81Z" fill="#72CDC4" stroke="#183A50" stroke-width="1.7" /></g><circle cx="80" cy="80" r="8" fill="#A9BDCB" stroke="#183A50" stroke-width="2.2"/></g>
-</g>
-</svg>
