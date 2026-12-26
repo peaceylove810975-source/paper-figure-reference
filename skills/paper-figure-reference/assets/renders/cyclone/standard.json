@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.39714205265045166,
+    -0.8273792862892151,
+    0.39714205265045166
+  ],
+  "parts": [
+    {
+      "id": "separation_barrel",
+      "label": "separation barrel",
+      "material": "stainless_steel",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          627.76,
+          493.02
+        ],
+        "right": [
+          1201.12,
+          428.58
+        ]
+      },
+      "anchor_world": [
+        0.3633881,
+        -0.7570591,
+        2.713388
+      ],
+      "anchor_px": [
+        914.44,
+        428.58
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "conical_hopper",
+      "label": "conical hopper",
+      "material": "brushed_steel",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          693.93,
+          737.39
+        ],
+        "right": [
+          1134.95,
+          737.39
+        ]
+      },
+      "anchor_world": [
+        0.3146877,
+        -0.6556005,
+        1.5392671
+      ],
+      "anchor_px": [
+        914.44,
+        800.69
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "vortex_finder",
+      "label": "vortex finder",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.129781,
+        -0.2703781,
+        3.0983176
+      ],
+      "anchor_px": [
+        914.44,
+        224.06
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "vortex_finder_lip",
+      "label": "vortex finder lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.1969872,
+        0.1367464,
+        3.2999997
+      ],
+      "anchor_px": [
+        871.78,
+        84.63
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "tangent_inlet",
+      "label": "tangent inlet",
+      "material": "brushed_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.6939993,
+        -0.6800013,
+        2.6660006
+      ],
+      "anchor_px": [
+        583.02,
+        368.84
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "dust_outlet",
+      "label": "dust outlet",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0648899,
+        -0.1351881,
+        0.2691283
+      ],
+      "anchor_px": [
+        914.44,
+        1138.06
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "dust_outlet_lip",
+      "label": "dust outlet lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0811133,
+        -0.1689873,
+        0.0821214
+      ],
+      "anchor_px": [
+        914.44,
+        1205.25
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "annular_cover",
+      "label": "annular cover",
+      "material": "brushed_steel",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.1940079,
+        -0.4131002,
+        2.9999998
+      ],
+      "anchor_px": [
+        787.03,
+        254.93
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "cover_stud_1",
+      "label": "cover stud 1",
+      "material": "aluminum",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.742276,
+        -0.0297413,
+        3.0382757
+      ],
+      "anchor_px": [
+        1150.89,
+        250.8
+      ],
+      "sampled_clearance_px": 8.0
+    },
+    {
+      "id": "cover_stud_2",
+      "label": "cover stud 2",
+      "material": "aluminum",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.5290494,
+        0.485033,
+        3.0382752
+      ],
+      "anchor_px": [
+        1161.89,
+        171.2
+      ],
+      "sampled_clearance_px": 8.0
+    },
+    {
+      "id": "cover_stud_3",
+      "label": "cover stud 3",
+      "material": "aluminum",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        0.728,
+        3.0239999
+      ],
+      "anchor_px": [
+        1027.94,
+        111.82
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "cover_stud_4",
+      "label": "cover stud 4",
+      "material": "aluminum",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.514774,
+        0.514774,
+        3.0239999
+      ],
+      "anchor_px": [
+        827.5,
+        107.45
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "cover_stud_5",
+      "label": "cover stud 5",
+      "material": "aluminum",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.7137241,
+        -0.0297413,
+        3.0382757
+      ],
+      "anchor_px": [
+        677.99,
+        160.65
+      ],
+      "sampled_clearance_px": 8.0
+    },
+    {
+      "id": "cover_stud_6",
+      "label": "cover stud 6",
+      "material": "aluminum",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.5004985,
+        -0.5445147,
+        3.0382757
+      ],
+      "anchor_px": [
+        666.99,
+        240.25
+      ],
+      "sampled_clearance_px": 8.0
+    },
+    {
+      "id": "cover_stud_7",
+      "label": "cover stud 7",
+      "material": "aluminum",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.014276,
+        -0.7577419,
+        3.0382762
+      ],
+      "anchor_px": [
+        800.94,
+        299.63
+      ],
+      "sampled_clearance_px": 8.0
+    },
+    {
+      "id": "cover_stud_8",
+      "label": "cover stud 8",
+      "material": "aluminum",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.5290501,
+        -0.5445166,
+        3.0382762
+      ],
+      "anchor_px": [
+        1001.38,
+        304.0
+      ],
+      "sampled_clearance_px": 8.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "cyclone",
+  "name": "旋风分离器",
+  "view": "standard",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "c8b8a52228a4bb1f2f1d401e1275b312b7e791ef8d3dc4bb9c286bd72f17cf18",
+  "scene_sha256": "80117ea9e2dd03bef58457969464b5481070d8723b412608f8eb2a16e77cfce9",
+  "bounds_px": [
+    383,
+    60,
+    1218,
+    1220
+  ]
+}

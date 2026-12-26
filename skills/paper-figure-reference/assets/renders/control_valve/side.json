@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.0,
+    -0.9998000264167786,
+    0.019996000453829765
+  ],
+  "parts": [
+    {
+      "id": "flow_body",
+      "label": "flow body",
+      "material": "brushed_steel",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          301.18,
+          849.36
+        ],
+        "right": [
+          1298.82,
+          849.36
+        ]
+      },
+      "anchor_world": [
+        0.0,
+        -0.3697577,
+        1.1073952
+      ],
+      "anchor_px": [
+        800.0,
+        849.36
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "inlet",
+      "label": "inlet",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.2025,
+        -0.2798166,
+        1.1055963
+      ],
+      "anchor_px": [
+        191.2,
+        849.36
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "inlet_lip",
+      "label": "inlet lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.3975,
+        -0.3497715,
+        1.1069955
+      ],
+      "anchor_px": [
+        92.47,
+        849.36
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "outlet",
+      "label": "outlet",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.2025,
+        -0.2798176,
+        1.1055964
+      ],
+      "anchor_px": [
+        1408.8,
+        849.36
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "outlet_lip",
+      "label": "outlet lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.3975,
+        -0.3497715,
+        1.1069955
+      ],
+      "anchor_px": [
+        1507.53,
+        849.36
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "control_stem",
+      "label": "control stem",
+      "material": "brushed_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.0750008,
+        1.6565
+      ],
+      "anchor_px": [
+        800.0,
+        568.43
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "diaphragm_can",
+      "label": "diaphragm can",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.4168291,
+        2.1621366
+      ],
+      "anchor_px": [
+        800.0,
+        315.94
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "yoke_1",
+      "label": "yoke 1",
+      "material": "brushed_steel",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.21,
+        -0.0550003,
+        1.7460999
+      ],
+      "anchor_px": [
+        906.32,
+        522.87
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "yoke_2",
+      "label": "yoke 2",
+      "material": "brushed_steel",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.21,
+        -0.0550003,
+        1.7460999
+      ],
+      "anchor_px": [
+        693.68,
+        522.87
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "air_signal",
+      "label": "air signal",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.5325,
+        -0.0649586,
+        2.1312993
+      ],
+      "anchor_px": [
+        1069.59,
+        327.99
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "air_signal_lip",
+      "label": "air signal lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.6775,
+        -0.0811968,
+        2.131624
+      ],
+      "anchor_px": [
+        1143.01,
+        327.99
+      ],
+      "sampled_clearance_px": 12.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "control_valve",
+  "name": "调节阀",
+  "view": "side",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "91609225722719aa8e03a618228af9cb95afca3ceb17480a87866f0c1c57cb71",
+  "scene_sha256": "dd0287f24828a18bd68dbea614d8f01d7f8196ff95a68114758f2d82b9a23819",
+  "bounds_px": [
+    75,
+    242,
+    1525,
+    1038
+  ]
+}

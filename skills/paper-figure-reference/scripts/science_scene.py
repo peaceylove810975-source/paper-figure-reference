@@ -11,108 +11,20 @@ import argparse
 import json
 import math
 import os
-import re
 import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import bpy
-from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector
 
 
 # Scene-linear RGB for Principled BSDF. No external textures, fonts, HDRIs or files.
 # Tuple: base RGB, metallic, roughness, transmission weight, IOR, coat weight.
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from device_materials import SPEC, ALIASES, preset, texture, linear
-PRESETS = {k:preset(k) for k in (*SPEC,*ALIASES)}
-METERS = {"mm": 1e-3, "cm": 1e-2, "m": 1.0}
-BLENDER_UNITS = {"mm": "MILLIMETERS", "cm": "CENTIMETERS", "m": "METERS"}
-SHAPES = {"mesh":{"vertices","faces"}, "box": {"size"}, "cylinder": {"radius", "height"},
-          "sphere": {"radius"}, "tube": {"radius", "inner_radius", "height"}}
-
-
-def keys(mapping, required, optional, where):
-    if not isinstance(mapping, dict):
-        raise ValueError(f"{where}: expected object")
-    missing, extra = required - mapping.keys(), mapping.keys() - required - optional
-    if missing or extra:
-        raise ValueError(f"{where}: missing={sorted(missing)}, unknown={sorted(extra)}")
-
-
-def number(x, where, positive=False):
-    if (type(x) not in (float, int) or not math.isfinite(x)
-            or abs(x) > 1.e6 or (positive and not x > 0.)):
-        raise ValueError(f"{where}: expected finite {'positive ' if positive else ''}number")
-    return x
-
-
-def vector(x, where, positive=False):
-    if not isinstance(x, list) or len(x) != 3:
-        raise ValueError(f"{where}: expected [x,y,z]")
-    return [number(i, where, positive) for i in x]
-
-
-def bounded_int(x, low, high, where):
-    if type(x) != int or not low <= x <= high:
-        raise ValueError(f"{where}: expected integer {low}..{high}")
-    return x
-
-
-def validate(cfg):
-    keys(cfg, {"schema_version", "unit", "parts", "evidence"}, {"render"}, "scene")
-    if type(cfg["schema_version"]) != int or cfg["schema_version"] != 1 or cfg["unit"] not in METERS:
-        raise ValueError("expected schema_version 1 and unit mm/cm/m")
-    if not isinstance(cfg["evidence"], str) or not cfg["evidence"].strip():
-        raise ValueError("scene.evidence: cite dimensions or explicitly declare synthetic")
-    if not isinstance(cfg["parts"], list) or not 1 <= len(cfg["parts"]) <= 200:
-        raise ValueError("expected 1..200 explicit parts")
-    ids = set()
-    for i, part in enumerate(cfg["parts"]):
-        loc = f"parts[{i}]"
-        if not isinstance(part, dict) or part.get("shape") not in SHAPES:
-            raise ValueError(f"{loc}: supported shapes: {sorted(SHAPES)}")
-        shape = part["shape"]
-        keys(part, {"id", "label", "shape", "material", "position"} | SHAPES[shape],
-             {"rotation_deg", "anchor_local", "evidence", "role", "opacity"}, loc)
-        ident = part["id"]
-        if not isinstance(ident, str) or not re.fullmatch("[a-z][a-z0-9_]{0,47}", ident) or ident in ids:
-            raise ValueError(f"{loc}: repeated or invalid id")
-        ids.add(ident)
-        if not isinstance(part["label"], str) or not part["label"].strip():
-            raise ValueError(f"{loc}: label required")
-        if part["material"] not in PRESETS:
-            raise ValueError(f"{loc}: supported materials: {sorted(PRESETS)}")
-        if "evidence" in part and (not isinstance(part["evidence"], str) or not part["evidence"].strip()):
-            raise ValueError(f"{loc}.evidence: expected non-empty text")
-        for k in ("position", "rotation_deg", "anchor_local"):
-            if k in part:
-                vector(part[k], loc + "." + k)
-        if "role" in part and part["role"] not in {"internal","structure","shell","panel","port","control","mark"}:
-            raise ValueError(f"{loc}: unknown component role")
-        if not 0 <= number(part.get("opacity", 1),loc+".opacity") <= 1:raise ValueError("invalid opacity")
-        if shape=="mesh":
-            vs,fs=part["vertices"],part["faces"]
-            if not isinstance(vs,list) or not 3<=len(vs)<=8192 or not isinstance(fs,list) or not 1<=len(fs)<=16384:
-                raise ValueError("mesh geometry outside supported bounds")
-            for v in vs: vector(v,loc+".vertex")
-            for f in fs:
-                if not isinstance(f,list) or not 3<=len(f)<=256 or len(set(f))!=len(f) or any(type(i)!=int or not 0<=i<len(vs) for i in f):
-                    raise ValueError("invalid polygon")
-        if "size" in part:
-            vector(part["size"], loc + ".size", True)
-        for k in ("radius", "inner_radius", "height"):
-            if k in part:
-                number(part[k], loc + "." + k, True)
-        if shape == "tube" and part["inner_radius"] >= part["radius"]:
-            raise ValueError(f"{loc}: inner_radius must be less than the outer radius")
-    r = cfg.get("render", {})
-    keys(r, set(), {"width", "height", "samples", "style", "device", "transparent", "material_colors"}, "render")
-    if r.get("style","material") not in ("flat","isometric","material","transparent","section","exploded") or r.get("device","cpu") not in ("auto","cpu") or type(r.get("transparent",False)) is not bool:raise ValueError("invalid studio options")
-    if not isinstance(r.get("material_colors",{}),dict) or any(k not in PRESETS or not isinstance(v,str) or not re.fullmatch("[0-9a-fA-F]{6}",v) for k,v in r.get("material_colors",{}).items()):raise ValueError("invalid material color override")
-    for dimension in ("width", "height"):
-        bounded_int(r.get(dimension, 960), 128, 4800, dimension)
-    bounded_int(r.get("samples", 32), 1, 256, "samples")
+from device_materials import texture, linear
+from visible_anchors import frame_camera, project_parts
+from scene_validation import validate, PRESETS, METERS, BLENDER_UNITS
 
 
 def make_material(name, p):
@@ -189,7 +101,18 @@ def make_part(p, mat):
     obj.rotation_euler = tuple(math.radians(v) for v in p.get("rotation_deg", [0,0,0]))
     if p.get("opacity",1.)<1.:
         mat=mat.copy();mat.name+=" | translucent shell";b=mat.node_tree.nodes.get("Principled BSDF")
-        b.inputs["Alpha"].default_value=p["opacity"]
+        if b:
+            b.inputs["Alpha"].default_value=p["opacity"]
+        else:
+            tree = mat.node_tree
+            output = next(n for n in tree.nodes if n.type == "OUTPUT_MATERIAL")
+            original = output.inputs["Surface"].links[0].from_socket
+            mix = tree.nodes.new("ShaderNodeMixShader")
+            mix.inputs[0].default_value = p["opacity"]
+            transparent = tree.nodes.new("ShaderNodeBsdfTransparent")
+            tree.links.new(transparent.outputs[0], mix.inputs[1])
+            tree.links.new(original, mix.inputs[2])
+            tree.links.new(mix.outputs[0], output.inputs["Surface"])
         mat.diffuse_color=(*mat.diffuse_color[:3],p["opacity"])
     obj.data.materials.append(mat)
     if "role" in p:obj["illustration_role"]=p["role"]
@@ -202,6 +125,27 @@ def make_part(p, mat):
 
 def aim(obj, at):
     obj.rotation_euler = (at - obj.location).to_track_quat("-Z", "Y").to_euler()
+
+
+def enable_bilateral(sc):
+    """Attach the fallback filter only to this in-memory render.
+
+    Reopening a saved Blender 4.5.18 scene containing a Bilateral Blur node
+    produces a 12-byte Scene allocation warning even for a factory cube.
+    Keep the reusable model independent of the chosen postprocessing backend.
+    """
+    sc.render.use_compositing = True
+    sc.use_nodes = True
+    tree = sc.node_tree
+    tree.nodes.clear()
+    raw = tree.nodes.new("CompositorNodeRLayers")
+    smooth = tree.nodes.new("CompositorNodeBilateralblur")
+    smooth.label = "Studio render noise suppression"
+    smooth.iterations, smooth.sigma_color, smooth.sigma_space = 1, .12, 2.0
+    result = tree.nodes.new("CompositorNodeComposite")
+    tree.links.new(raw.outputs["Image"], smooth.inputs["Image"])
+    tree.links.new(raw.outputs["Image"], smooth.inputs["Determinator"])
+    tree.links.new(smooth.outputs["Image"], result.inputs["Image"])
 
 
 def assemble(cfg):
@@ -224,7 +168,7 @@ def assemble(cfg):
             m.node_tree.links.new(node.outputs[0],out.inputs["Surface"])
     objects = [make_part(p, mats[p["material"]]) for p in cfg["parts"]]
     bpy.context.view_layer.update()
-    points = [o.matrix_world @ Vector(v) for o in objects for v in o.bound_box]
+    points = [o.matrix_world @ v.co for o in objects for v in o.data.vertices]
     lo = Vector([min(v[i] for v in points) for i in range(3)])
     hi = Vector([max(v[i] for v in points) for i in range(3)])
     target = (lo + hi) / 2
@@ -244,24 +188,15 @@ def assemble(cfg):
                 sc.cycles.device="GPU";sc["cycles_backend"]=backend;break
             except (RuntimeError,TypeError,ValueError):continue
     sc.cycles.samples = r.get("samples", 32)
+    if r.get("style") == "transparent":
+        sc.cycles.transparent_max_bounces = 24
+        sc.cycles.min_transparent_bounces = 16
     sc.cycles.seed = 17
     sc.cycles.use_animated_seed = False
     # Denoise backends are optional Blender build features; avoid that dependency.
     sc.cycles.use_denoising = False
     sc.cycles.sample_clamp_indirect = 2.5
-    # Editable edge-aware compositor filter for these synthetic renders only;
-    # unlike the optional OIDN backend, this is available in stock/offline builds.
-    sc.use_nodes = True
-    tree = sc.node_tree
-    tree.nodes.clear()
-    raw = tree.nodes.new("CompositorNodeRLayers")
-    smooth = tree.nodes.new("CompositorNodeBilateralblur")
-    smooth.label = "Studio render noise suppression"
-    smooth.iterations, smooth.sigma_color, smooth.sigma_space = 1, .12, 2.0
-    result = tree.nodes.new("CompositorNodeComposite")
-    tree.links.new(raw.outputs["Image"], smooth.inputs["Image"])
-    tree.links.new(raw.outputs["Image"], smooth.inputs["Determinator"])
-    tree.links.new(smooth.outputs["Image"], result.inputs["Image"])
+    sc.render.use_compositing = False
     sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = w,h,100
     sc.render.image_settings.file_format = "PNG"
     sc.render.film_transparent=r.get("transparent",False)
@@ -280,7 +215,8 @@ def assemble(cfg):
     floor.hide_render=sc.render.film_transparent
     floor.data.materials.append(make_material("studio_floor", ((0.78,0.81,0.85),0,.73,0,1.45,0)))
     # One fixed orthographic studio, scaled to the explicit object bounding box.
-    direction = Vector((0.,-1.,0.) if r.get("style")=="flat" else ((1.,-1.,1.) if r.get("style")=="isometric" else (.43,-1.0,.60))).normalized()
+    default_dir = (0.,-1.,0.) if r.get("style")=="flat" else ((1.,-1.,1.) if r.get("style")=="isometric" else (.43,-1.,.60))
+    direction = Vector(r.get("view_direction", default_dir)).normalized()
     bpy.ops.object.camera_add(location=target+direction*extent*2.5)
     camera = bpy.context.object
     camera.name = "Figure camera"
@@ -288,11 +224,7 @@ def assemble(cfg):
     aim(camera, target)
     sc.camera = camera
     bpy.context.view_layer.update()
-    inv = camera.matrix_world.inverted()
-    coords = [inv @ p for p in points]
-    u = max(abs(v.x) for v in coords)*2
-    v = max(abs(v.y) for v in coords)*2
-    camera.data.ortho_scale = max(u*max(1.,h/w), v*max(1.,w/h)) * 1.17
+    frame_camera(camera, points, w, h)
     camera.data.clip_start = max(.000001,extent*.001)
     camera.data.clip_end = extent*205
     for name, offset, power, size, colour in (
@@ -310,16 +242,11 @@ def assemble(cfg):
         o.location = target+Vector(offset)*extent
         aim(o,target)
     bpy.context.view_layer.update()
-    parts = []
-    for p,o in zip(cfg["parts"],objects):
-        anchor = o.matrix_world @ Vector(p.get("anchor_local", [0,0,0]))
-        uv = world_to_camera_view(sc, camera, anchor)
-        parts.append({"id":p["id"], "label":p["label"], "material":p["material"],
-                      "in_frame": bool(uv.z > 0 and 0 <= uv.x <= 1 and 0 <= uv.y <= 1),
-                      "visibility":"not_tested", "anchor_world":list(anchor), "anchor_px":[round(uv.x*w,2),round((1-uv.y)*h,2)]})
+    parts = project_parts(cfg, objects, camera, bpy.context.evaluated_depsgraph_get(), w, h)
     return sc, {"schema_version":1, "unit":cfg["unit"], "width":w, "height":h,
                 "evidence":cfg["evidence"], "coordinate_origin":"top-left",
-                "parts":parts,"render_device":sc.cycles.device,"render_style":r.get("style","material"),"alpha":sc.render.film_transparent}
+                "view_direction":list(direction), "parts":parts,"render_device":sc.cycles.device,
+                "render_style":r.get("style","material"),"alpha":sc.render.film_transparent}
 
 
 def verify_render_device(sc):
@@ -340,6 +267,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--scene", type=Path, required=True)
     ap.add_argument("--outdir", type=Path, required=True)
+    ap.add_argument("--denoise", choices=("auto","bounded","bilateral","off"), default="auto")
     args = ap.parse_args(sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else [])
     cfg = json.loads(args.scene.read_text(encoding="utf-8"))
     validate(cfg)
@@ -348,16 +276,30 @@ def main():
     if any(out.iterdir()):
         raise FileExistsError(f"output directory must be new or empty: {out}")
     sc, manifest = assemble(cfg)
+    sc.cycles.use_auto_tile = True
+    sc.cycles.tile_size = 384
+    from render_finish import choose_filter, output, publishable_png
     manifest["render_device"]=verify_render_device(sc)
+    manifest["denoise"]=choose_filter(args.denoise)
+    manifest["denoise_stage"] = "export_only" if manifest["denoise"] != "off" else "none"
     with TemporaryDirectory(dir=out, prefix=".building-") as tmp:
         tmp = Path(tmp)
         # A portable output path is saved inside .blend; render to staging only afterwards.
         sc.render.filepath = "//scene.png"
         if "FINISHED" not in bpy.ops.wm.save_as_mainfile(filepath=str(tmp/"scene.blend")):
             raise RuntimeError("Blender did not save the scene")
-        sc.render.filepath = str(tmp/"scene.png")
-        if "FINISHED" not in bpy.ops.render.render(write_still=True):
+        if manifest["denoise"] == "bilateral":
+            enable_bilateral(sc)
+        png = tmp/"scene.png"
+        sc.render.filepath = str(png)
+        if manifest["denoise"] == "bounded":
+            cover = manifest["render_style"] == "transparent" and sc.render.film_transparent
+            output(sc,png,coverage=cover)
+            if cover:
+                manifest["coverage"] = "Cycles primary transmission"
+        elif "FINISHED" not in bpy.ops.render.render(write_still=True):
             raise RuntimeError("Blender did not render the figure")
+        png.write_bytes(publishable_png(png.read_bytes()))
         manifest["blender_version"] = bpy.app.version_string
         (tmp/"scene.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         for fname in ("scene.blend","scene.png","scene.json"):

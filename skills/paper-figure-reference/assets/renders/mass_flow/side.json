@@ -1,0 +1,434 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.0,
+    -0.9998000264167786,
+    0.019996000453829765
+  ],
+  "parts": [
+    {
+      "id": "flow_block",
+      "label": "flow block",
+      "material": "brushed_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.3599997,
+        0.4372
+      ],
+      "anchor_px": [
+        800.0,
+        952.72
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "electronic_head",
+      "label": "electronic head",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.0563158,
+        -0.3100004,
+        1.0944102
+      ],
+      "anchor_px": [
+        771.49,
+        619.55
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "mounting_pad",
+      "label": "mounting pad",
+      "material": "graphite",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.3300009,
+        0.6915025
+      ],
+      "anchor_px": [
+        800.0,
+        823.69
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "head_cover",
+      "label": "head cover",
+      "material": "plastic",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.312501,
+        1.7362499
+      ],
+      "anchor_px": [
+        800.0,
+        294.68
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "signal_socket",
+      "label": "signal socket",
+      "material": "graphite",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.1399994,
+        1.8278
+      ],
+      "anchor_px": [
+        800.0,
+        246.6
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "display_bezel",
+      "label": "display bezel",
+      "material": "rubber",
+      "role": "control",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.3354998,
+        1.5206716
+      ],
+      "anchor_px": [
+        800.0,
+        404.04
+      ],
+      "sampled_clearance_px": 8.0
+    },
+    {
+      "id": "display_glass",
+      "label": "display glass",
+      "material": "plastic",
+      "role": "control",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.3525009,
+        1.36023
+      ],
+      "anchor_px": [
+        800.0,
+        485.42
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "key_0",
+      "label": "key 0",
+      "material": "aluminum",
+      "role": "control",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.21,
+        -0.3369999,
+        0.98037
+      ],
+      "anchor_px": [
+        693.68,
+        677.54
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "key_1",
+      "label": "key 1",
+      "material": "aluminum",
+      "role": "control",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.3369999,
+        0.98037
+      ],
+      "anchor_px": [
+        800.0,
+        677.54
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "key_2",
+      "label": "key 2",
+      "material": "aluminum",
+      "role": "control",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.21,
+        -0.3369999,
+        0.98037
+      ],
+      "anchor_px": [
+        906.32,
+        677.54
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "feed",
+      "label": "feed",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.1174999,
+        -0.1319132,
+        0.4326383
+      ],
+      "anchor_px": [
+        234.23,
+        952.72
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "feed_lip",
+      "label": "feed lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.3975,
+        -0.1648941,
+        0.4332979
+      ],
+      "anchor_px": [
+        92.47,
+        952.72
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "union_0",
+      "label": "union 0",
+      "material": "stainless_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.955,
+        -0.192874,
+        0.4338574
+      ],
+      "anchor_px": [
+        316.5,
+        952.72
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "mounting_bolt_0_0",
+      "label": "mounting bolt 0 0",
+      "material": "stainless_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.704,
+        -0.2870007,
+        0.68179
+      ],
+      "anchor_px": [
+        443.58,
+        828.17
+      ],
+      "sampled_clearance_px": 8.0
+    },
+    {
+      "id": "mounting_bolt_0_1",
+      "label": "mounting bolt 0 1",
+      "material": "stainless_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.704,
+        0.1630001,
+        0.6945401
+      ],
+      "anchor_px": [
+        443.58,
+        817.16
+      ],
+      "sampled_clearance_px": 0.0
+    },
+    {
+      "id": "outlet",
+      "label": "outlet",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.1174999,
+        -0.1319141,
+        0.4326383
+      ],
+      "anchor_px": [
+        1365.77,
+        952.72
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "outlet_lip",
+      "label": "outlet lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.3975,
+        -0.1648941,
+        0.4332979
+      ],
+      "anchor_px": [
+        1507.53,
+        952.72
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "union_1",
+      "label": "union 1",
+      "material": "stainless_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.955,
+        -0.1928749,
+        0.4338575
+      ],
+      "anchor_px": [
+        1283.5,
+        952.72
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "mounting_bolt_1_0",
+      "label": "mounting bolt 1 0",
+      "material": "stainless_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.704,
+        -0.2870007,
+        0.68179
+      ],
+      "anchor_px": [
+        1156.42,
+        828.17
+      ],
+      "sampled_clearance_px": 8.0
+    },
+    {
+      "id": "mounting_bolt_1_1",
+      "label": "mounting bolt 1 1",
+      "material": "stainless_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.704,
+        0.1630001,
+        0.6945401
+      ],
+      "anchor_px": [
+        1156.42,
+        817.16
+      ],
+      "sampled_clearance_px": 0.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "mass_flow",
+  "name": "质量流量控制器",
+  "view": "side",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "0e0ccffc007eac2e722b9b53205b113137fd875776e3c92b023a25514970c4e4",
+  "scene_sha256": "3086338cef6f072e07167c0ad44949a71bbdb807bea281bddfba2e2de2683b5e",
+  "bounds_px": [
+    75,
+    203,
+    1525,
+    1077
+  ]
+}

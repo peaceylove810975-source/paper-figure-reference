@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.5773502588272095,
+    -0.5773502588272095,
+    0.5773502588272095
+  ],
+  "parts": [
+    {
+      "id": "flow_body",
+      "label": "flow body",
+      "material": "brushed_steel",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          277.65,
+          628.52
+        ],
+        "right": [
+          1322.35,
+          805.84
+        ]
+      },
+      "anchor_world": [
+        0.2616301,
+        -0.2616301,
+        1.3616304
+      ],
+      "anchor_px": [
+        800.0,
+        717.18
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "inlet",
+      "label": "inlet",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.1655807,
+        -0.2219524,
+        1.2706814
+      ],
+      "anchor_px": [
+        254.74,
+        425.64
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "inlet_lip",
+      "label": "inlet lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.3650005,
+        -0.1932964,
+        1.3842931
+      ],
+      "anchor_px": [
+        187.63,
+        322.34
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "outlet",
+      "label": "outlet",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.1936088,
+        0.147666,
+        0.9392309
+      ],
+      "anchor_px": [
+        1327.09,
+        1027.44
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "outlet_lip",
+      "label": "outlet lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.4299994,
+        -0.2334948,
+        1.3186946
+      ],
+      "anchor_px": [
+        1270.2,
+        995.36
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "bonnet",
+      "label": "bonnet",
+      "material": "brushed_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.1331573,
+        -0.1331577,
+        1.5696177
+      ],
+      "anchor_px": [
+        800.0,
+        564.51
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "stem",
+      "label": "stem",
+      "material": "brushed_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0530334,
+        -0.0530334,
+        2.047823
+      ],
+      "anchor_px": [
+        800.0,
+        311.15
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "handwheel",
+      "label": "handwheel",
+      "material": "powder_coated_metal",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          542.02,
+          236.19
+        ],
+        "right": [
+          1057.98,
+          236.19
+        ]
+      },
+      "anchor_world": [
+        -0.3778367,
+        0.1590056,
+        2.1758838
+      ],
+      "anchor_px": [
+        714.01,
+        107.18
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "spoke_0",
+      "label": "spoke 0",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.2418199,
+        -0.0318198,
+        2.1918201
+      ],
+      "anchor_px": [
+        882.52,
+        283.83
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "spoke_1",
+      "label": "spoke 1",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.0627627,
+        0.1396279,
+        2.2022371
+      ],
+      "anchor_px": [
+        830.21,
+        171.1
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "spoke_2",
+      "label": "spoke 2",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.0784321,
+        -0.2084336,
+        2.1865687
+      ],
+      "anchor_px": [
+        687.27,
+        253.63
+      ],
+      "sampled_clearance_px": 20.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "hand_valve",
+  "name": "手动阀",
+  "view": "isometric",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "ef9f17286688fcd68898ef02c2c432637487d43d429fc8a77bbd5a3149655a05",
+  "scene_sha256": "e4696ab816467fc94960ec88e5f8de518b1695efb12c26f18798d7278b49564c",
+  "bounds_px": [
+    100,
+    60,
+    1500,
+    1220
+  ]
+}

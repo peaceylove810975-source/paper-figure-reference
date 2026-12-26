@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.0,
+    -0.9998000264167786,
+    0.019996000453829765
+  ],
+  "parts": [
+    {
+      "id": "vessel_wall",
+      "label": "vessel wall",
+      "material": "stainless_steel",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          362.64,
+          725.38
+        ],
+        "right": [
+          1106.5,
+          725.38
+        ]
+      },
+      "anchor_world": [
+        0.0,
+        -1.0500021,
+        1.3559999
+      ],
+      "anchor_px": [
+        734.57,
+        725.38
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "bottom_head",
+      "label": "bottom head",
+      "material": "stainless_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.943409,
+        0.1165531
+      ],
+      "anchor_px": [
+        734.57,
+        1187.92
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "removable_cover",
+      "label": "removable cover",
+      "material": "stainless_steel",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.5789474,
+        -0.9346275,
+        2.5474894
+      ],
+      "anchor_px": [
+        518.1,
+        279.11
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "conical_roof",
+      "label": "conical roof",
+      "material": "brushed_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.5796385,
+        2.7365394
+      ],
+      "anchor_px": [
+        734.57,
+        205.78
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "roof_vent",
+      "label": "roof vent",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.0,
+        -0.1100006,
+        2.9647002
+      ],
+      "anchor_px": [
+        734.57,
+        116.98
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "roof_vent_lip",
+      "label": "roof vent lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.1375008,
+        3.0802503
+      ],
+      "anchor_px": [
+        734.57,
+        73.99
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "drain",
+      "label": "drain",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.1675,
+        -0.1598959,
+        0.2631978
+      ],
+      "anchor_px": [
+        1171.09,
+        1127.24
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "drain_lip",
+      "label": "drain lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.4175,
+        -0.1998682,
+        0.2639972
+      ],
+      "anchor_px": [
+        1264.57,
+        1127.24
+      ],
+      "sampled_clearance_px": 12.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "vertical_tank",
+  "name": "立式储罐",
+  "view": "side",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "00aad5b35d7d847fc09566f9d58ac8c31fa746c192262ee3eaf4e8cda8597d12",
+  "scene_sha256": "89ee55100fb22449dd562bd7d77b53470ca6d40f279c9e9286983c5486c14232",
+  "bounds_px": [
+    322,
+    60,
+    1278,
+    1220
+  ]
+}

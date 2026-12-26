@@ -1,0 +1,703 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.0,
+    -0.9998000264167786,
+    0.019996000453829765
+  ],
+  "parts": [
+    {
+      "id": "gauge_case",
+      "label": "gauge case",
+      "material": "brushed_steel",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          396.09,
+          399.36
+        ],
+        "right": [
+          1203.91,
+          399.36
+        ]
+      },
+      "anchor_world": [
+        -0.0715789,
+        -0.1399999,
+        2.0505369
+      ],
+      "anchor_px": [
+        755.12,
+        83.8
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "dial_face",
+      "label": "dial face",
+      "material": "alumina",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.1221053,
+        -0.1599998,
+        1.4003
+      ],
+      "anchor_px": [
+        723.44,
+        491.65
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "pointer",
+      "label": "pointer",
+      "material": "graphite",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.155,
+        -0.2129898,
+        1.5604596
+      ],
+      "anchor_px": [
+        897.18,
+        391.92
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "process_connection",
+      "label": "process connection",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.1400008,
+        0.5353
+      ],
+      "anchor_px": [
+        800.0,
+        1033.64
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "process_connection_lip",
+      "label": "process connection lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.1750007,
+        0.2722127
+      ],
+      "anchor_px": [
+        800.0,
+        1198.99
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "dial_pivot",
+      "label": "dial pivot",
+      "material": "brushed_steel",
+      "role": "control",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.2180009,
+        1.40063
+      ],
+      "anchor_px": [
+        800.0,
+        492.17
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "bezel",
+      "label": "bezel",
+      "material": "aluminum",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.5347368,
+        -0.1810002,
+        1.6680299
+      ],
+      "anchor_px": [
+        464.73,
+        324.09
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "back_plate",
+      "label": "back plate",
+      "material": "brushed_steel",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        0.205,
+        1.4
+      ],
+      "anchor_px": [
+        800.0,
+        487.27
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "dial_division_0",
+      "label": "dial division 0",
+      "material": "graphite",
+      "role": "mark",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.32138,
+        -0.173995,
+        1.0788399
+      ],
+      "anchor_px": [
+        598.5,
+        693.34
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "dial_division_1",
+      "label": "dial division 1",
+      "material": "graphite",
+      "role": "mark",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.400768,
+        -0.1699963,
+        1.132355
+      ],
+      "anchor_px": [
+        548.73,
+        659.74
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "dial_division_2",
+      "label": "dial division 2",
+      "material": "graphite",
+      "role": "mark",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.44531,
+        -0.1699958,
+        1.2156869
+      ],
+      "anchor_px": [
+        520.8,
+        607.51
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "dial_division_3",
+      "label": "dial division 3",
+      "material": "graphite",
+      "role": "mark",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.472739,
+        -0.1699953,
+        1.306106
+      ],
+      "anchor_px": [
+        503.6,
+        550.83
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "dial_division_4",
+      "label": "dial division 4",
+      "material": "graphite",
+      "role": "mark",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.4545,
+        -0.1739926,
+        1.4002198
+      ],
+      "anchor_px": [
+        515.04,
+        491.88
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "dial_division_5",
+      "label": "dial division 5",
+      "material": "graphite",
+      "role": "mark",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.472739,
+        -0.1699958,
+        1.494174
+      ],
+      "anchor_px": [
+        503.6,
+        432.93
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "dial_division_6",
+      "label": "dial division 6",
+      "material": "graphite",
+      "role": "mark",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.44531,
+        -0.1699958,
+        1.5845929
+      ],
+      "anchor_px": [
+        520.8,
+        376.25
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "dial_division_7",
+      "label": "dial division 7",
+      "material": "graphite",
+      "role": "mark",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.400768,
+        -0.1699963,
+        1.667925
+      ],
+      "anchor_px": [
+        548.73,
+        324.02
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "dial_division_8",
+      "label": "dial division 8",
+      "material": "graphite",
+      "role": "mark",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.32138,
+        -0.173995,
+        1.7215999
+      ],
+      "anchor_px": [
+        598.5,
+        290.42
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "dial_division_9",
+      "label": "dial division 9",
+      "material": "graphite",
+      "role": "mark",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.267785,
+        -0.1699977,
+        1.800908
+      ],
+      "anchor_px": [
+        632.1,
+        240.65
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "dial_division_10",
+      "label": "dial division 10",
+      "material": "graphite",
+      "role": "mark",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.184453,
+        -0.1699986,
+        1.84545
+      ],
+      "anchor_px": [
+        684.35,
+        212.73
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "dial_division_11",
+      "label": "dial division 11",
+      "material": "graphite",
+      "role": "mark",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.094034,
+        -0.1699986,
+        1.8728789
+      ],
+      "anchor_px": [
+        741.04,
+        195.54
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "dial_division_12",
+      "label": "dial division 12",
+      "material": "graphite",
+      "role": "mark",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.1740007,
+        1.8547201
+      ],
+      "anchor_px": [
+        800.0,
+        206.97
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "dial_division_13",
+      "label": "dial division 13",
+      "material": "graphite",
+      "role": "mark",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.094034,
+        -0.1699991,
+        1.8728789
+      ],
+      "anchor_px": [
+        858.96,
+        195.54
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "dial_division_14",
+      "label": "dial division 14",
+      "material": "graphite",
+      "role": "mark",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.184453,
+        -0.1699982,
+        1.84545
+      ],
+      "anchor_px": [
+        915.65,
+        212.73
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "dial_division_15",
+      "label": "dial division 15",
+      "material": "graphite",
+      "role": "mark",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.267785,
+        -0.1699977,
+        1.800908
+      ],
+      "anchor_px": [
+        967.9,
+        240.65
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "dial_division_16",
+      "label": "dial division 16",
+      "material": "graphite",
+      "role": "mark",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.32138,
+        -0.1739955,
+        1.7216001
+      ],
+      "anchor_px": [
+        1001.5,
+        290.42
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "dial_division_17",
+      "label": "dial division 17",
+      "material": "graphite",
+      "role": "mark",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.400768,
+        -0.1699967,
+        1.667925
+      ],
+      "anchor_px": [
+        1051.27,
+        324.02
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "dial_division_18",
+      "label": "dial division 18",
+      "material": "graphite",
+      "role": "mark",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.44531,
+        -0.1699958,
+        1.5845929
+      ],
+      "anchor_px": [
+        1079.2,
+        376.25
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "dial_division_19",
+      "label": "dial division 19",
+      "material": "graphite",
+      "role": "mark",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.472739,
+        -0.1699953,
+        1.494174
+      ],
+      "anchor_px": [
+        1096.4,
+        432.93
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "dial_division_20",
+      "label": "dial division 20",
+      "material": "graphite",
+      "role": "mark",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.4545,
+        -0.1739926,
+        1.4002198
+      ],
+      "anchor_px": [
+        1084.96,
+        491.88
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "dial_division_21",
+      "label": "dial division 21",
+      "material": "graphite",
+      "role": "mark",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.472739,
+        -0.1699958,
+        1.306106
+      ],
+      "anchor_px": [
+        1096.4,
+        550.83
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "dial_division_22",
+      "label": "dial division 22",
+      "material": "graphite",
+      "role": "mark",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.44531,
+        -0.1699963,
+        1.2156869
+      ],
+      "anchor_px": [
+        1079.2,
+        607.51
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "dial_division_23",
+      "label": "dial division 23",
+      "material": "graphite",
+      "role": "mark",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.400768,
+        -0.1699963,
+        1.132355
+      ],
+      "anchor_px": [
+        1051.27,
+        659.74
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "dial_division_24",
+      "label": "dial division 24",
+      "material": "graphite",
+      "role": "mark",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.32138,
+        -0.173995,
+        1.0788399
+      ],
+      "anchor_px": [
+        1001.5,
+        693.34
+      ],
+      "sampled_clearance_px": 4.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "pressure",
+  "name": "压力表",
+  "view": "side",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "72a841ee09750bb1bf2dc9110deafeb461a11571bd2bc4a434282e1b725a2fbb",
+  "scene_sha256": "3283e1e21e1847ce6ace4548722a29270ecae4730dab4e3e53a4bdd3a2ce8e4f",
+  "bounds_px": [
+    373,
+    60,
+    1227,
+    1220
+  ]
+}

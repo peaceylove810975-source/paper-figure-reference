@@ -16,6 +16,8 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from PIL import Image, ImageChops, ImageColor, ImageDraw, ImageFont
+if __name__ == "__main__" and str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
 from figure_overlay import SVG, XLINK, check, image_size, intersects, label_text, sub
 
 
@@ -66,10 +68,50 @@ def pixel_diff(a, b):
     return ImageChops.lighter(ImageChops.lighter(bands[0],bands[1]), ImageChops.lighter(bands[2],bands[3]))
 
 
+def strips(size):
+    """Bound temporary buffers even for a large camera frame."""
+    width, height = size
+    step = max(1, min(128, 262144 // width))
+    for y in range(0, height, step):
+        yield (0, y, width, min(y+step, height))
+
+
+def change_counts(original, result, mask=None):
+    """Count every RGBA change, including color behind fully transparent pixels."""
+    check(original.size == result.size and original.mode == result.mode == "RGBA",
+          "Expected a registered RGBA pair")
+    changed = outside = 0
+    for area in strips(original.size):
+        distance = pixel_diff(original.crop(area), result.crop(area))
+        changed += count_nonzero(distance)
+        if mask is not None:
+            distance.paste(0, (0, 0, *distance.size), mask.crop(area))
+            outside += count_nonzero(distance)
+    return changed, outside
+
+
+def remap(painted, mask, palette):
+    """Match all colors against the pre-edit pixels, even for chained colors."""
+    pairs = [(ImageColor.getrgb(color(old)), ImageColor.getrgb(color(new)))
+             for old, new in palette.items()]
+    for area in strips(painted.size):
+        authorized = mask.crop(area)
+        if authorized.getbbox() is None:
+            continue
+        channels = painted.crop(area).split()
+        for before, after in pairs:
+            keep = authorized
+            for band, v in zip(channels[:3], before):
+                keep = ImageChops.multiply(keep, band.point([255 if i == v else 0 for i in range(256)]))
+            if keep.getbbox() is not None:
+                layer = Image.new("RGBA", keep.size, after+(255,))
+                layer.putalpha(channels[3])
+                painted.paste(layer, area, keep)
+
+
 def mask_for(job, root, size):
     check("regions" in job or "mask" in job, "An explicit editing mask/region is required")
     check(not ("regions" in job and "mask" in job), "Specify either regions or a binary mask")
-    mask = Image.new("L", size)
     if "mask" in job:
         with Image.open(root / job["mask"]) as m:
             check(m.size == size and m.mode in ("1","L"), "mask must be 1/L, same dimensions")
@@ -77,6 +119,7 @@ def mask_for(job, root, size):
             check(not sum(mask.histogram()[1:-1]), "mask must be binary, 0/255")
     else:
         check(isinstance(job["regions"],list) and 0 < len(job["regions"]) <= 160, "Empty or excessive region list")
+        mask = Image.new("L", size)
         for v in job["regions"]:
             mask.paste(255, rect(v, size))
     check(mask.getbbox() is not None, "Empty mask")
@@ -99,6 +142,7 @@ def select_font(cfg, directory, chars, px):
                 path, _, idx = p.stdout.rpartition("|")
                 if path and idx.isdecimal():
                     choices.append((path,int(idx)))
+        choices.insert(0, (str(Path(__file__).resolve().parents[1] / "assets/fonts/NotoSansCJKsc-Regular.otf"), 0))
         choices += [(p, 0) for p in ("NotoSansCJKsc-Regular.otf","msyh.ttc","PingFang.ttc","DejaVuSans.ttf")]
     for path, idx in choices:
         try:
@@ -233,7 +277,10 @@ def overlay_for(job, directory, size, rows, mask):
                 for a,b in zip(pts,pts[1:]):
                     check(not any(crosses_box(a,b,bx) for _,bx in boxes),"Leader crosses a label")
                     check(not any(intersects(a,b,c,d) for _,other in paths[:idx] for c,d in zip(other,other[1:])), "Leaders cross")
-            check(not ImageChops.multiply(art.getchannel("A"),ImageChops.invert(mask)).getbbox(), "New drawing extends beyond the authorized mask")
+            for area in strips(size):
+                alpha = art.crop(area).getchannel("A")
+                alpha.paste(0, (0, 0, *alpha.size), mask.crop(area))
+                check(alpha.getbbox() is None, "New drawing extends beyond the authorized mask")
             return root,art,{"layout":layout,"font_family":family,"font_px":px,"attempts":len(errors)+1,"previous_attempts":errors,"texts":len(boxes),"leaders":len(paths),"crossings":0,"overlaps":0}
         except ValueError as exc:
             errors.append(str(exc))
@@ -241,17 +288,22 @@ def overlay_for(job, directory, size, rows, mask):
 
 
 def process(path, outdir):
-    job=json.loads(path.read_text(encoding="utf-8"))
+    job=json.loads(path.read_text(encoding="utf-8-sig"))
     check(isinstance(job,dict), "Job must be an object")
     # In an integrate-and-dispatch job, renderer settings are intentionally ignored here;
     # reject unknown *editing* controls rather than silently accepting them.
     allowed={"mode","source","clean_source","restore","regions","mask","legend_panel","labels","layout","language","style","columns","legend_rect","callout_rect","palette","illustration_confirmed","apparatus_bbox","inset","type","output_dir"}
+    allowed.add("source_sha256")
     check(not set(job)-allowed,"Unknown edit job fields: "+", ".join(sorted(set(job)-allowed)))
     mode=job.get("mode","preserve")
     check(mode in ("preserve","visual_optimize"),"3D reconstruction is separate: use render with independently confirmed geometry")
     base=path.parent
     check(isinstance(job.get("source"),str),"source is required")
     source,raw,meta=load_raster(base/job["source"])
+    original_sha = source_name(raw)
+    del raw
+    if "source_sha256" in job:
+        check(job["source_sha256"] == original_sha, "Original file changed since inspection. Measure the current source again.")
     size=source.size; mask=mask_for(job,base,size); approved=count_nonzero(mask)
     check(mode != "preserve" or approved < size[0]*size[1], "A preserve job must protect at least one pixel")
     bounds=rect(job["apparatus_bbox"],size) if "apparatus_bbox" in job else None
@@ -259,15 +311,18 @@ def process(path, outdir):
     check(restore in ("none","clean","legend_panel"),"restore must be none, clean, or an explicitly confirmed lower legend_panel")
     panel=None
     check("legend_panel" not in job or restore=="legend_panel","legend_panel must use the matching restore policy")
-    painted=source.copy()
+    painted=source
     if restore=="clean":
         check(isinstance(job.get("clean_source"),str),"Flattened marking: supply a registered clean base. Without it, review the specified mask; no structures were inferred.")
-        clean,_,cleanmeta=load_raster(base/job["clean_source"])
+        clean,clean_bytes,cleanmeta=load_raster(base/job["clean_source"])
+        del clean_bytes
         check(clean.size==size,"Clean source is not on the same pixel grid")
         check(meta.get("icc_profile")==cleanmeta.get("icc_profile"),"Clean source profile differs")
-        check(not ImageChops.multiply(pixel_diff(source,clean),ImageChops.invert(mask)).getbbox(),
+        check(change_counts(source,clean,mask)[1] == 0,
               "Clean source differs outside the mask; verify registration/metadata or provide a truly registered base")
-        painted.paste(clean,(0,0),mask)
+        # Outside the mask we just proved an exact match, so no second base copy is needed.
+        painted=clean
+        del clean
     elif restore=="legend_panel":
         # This is replacement typesetting, NOT recovery of covered source pixels.
         # Never allow this option on old callouts/labels over the apparatus.
@@ -285,7 +340,7 @@ def process(path, outdir):
         check(bnd and y0-bnd[3]>=4,"Confirm apparatus bounds and leave a gap below apparatus")
         sample=source.crop(box)
         check(sample.getchannel("A").getextrema()==(255,255),"Non-opaque footer requires manual review")
-        R,G,B,_=sample.split()
+        R,G,B,opacity=sample.split()
         hi=ImageChops.lighter(ImageChops.lighter(R,G),B);lo=ImageChops.darker(ImageChops.darker(R,G),B)
         check(count_nonzero(ImageChops.subtract(hi,lo).point([255 if i>36 else 0 for i in range(256)]))<=max(4,approved//1200),
               "Chromatic source features inside candidate footer: request a clean source instead")
@@ -298,6 +353,8 @@ def process(path, outdir):
         check(len(bands)==old_rows and min(occupied)>=4 and dark.height-1-max(occupied)>=4 and count_nonzero(dark)/approved<.40,
               "Ink-pattern/spacing does not match the confirmed footer; do not infer covered content")
         check(all(2<=v[-1]-v[0]+1<=.28*dark.height for v in bands),"Possible non-text feature in footer")
+        del sample, R, G, B, opacity, hi, lo, dark
+        painted=source.copy()
         painted.paste(paper,box)
         panel={"rect":list(box),"old_rows":old_rows,"reference":reference,"background":paper,
                "status":"manual_review_footer_stock_not_recovered",
@@ -308,15 +365,9 @@ def process(path, outdir):
     check(isinstance(palette,dict) and len(palette)<=30, "Invalid palette")
     if palette:
         check(mode=="visual_optimize" and job.get("illustration_confirmed") is True,"Palette changes are for confirmed schematic illustrations only")
-        current=painted.copy()
-        for old,new in palette.items():
-            oc=ImageColor.getrgb(color(old)); nc=ImageColor.getrgb(color(new))
-            channels=current.split()
-            keep=mask
-            for band,v in zip(channels[:3],oc):
-                keep=ImageChops.multiply(keep,band.point([255 if i==v else 0 for i in range(256)]))
-            layer=Image.new("RGBA",size,nc+(255,)); layer.putalpha(channels[3])
-            painted.paste(layer,(0,0),keep)
+        if painted is source:
+            painted=source.copy()
+        remap(painted,mask,palette)
     inset=job.get("inset")
     zoom=None
     if inset is not None:
@@ -329,18 +380,24 @@ def process(path, outdir):
         check(mask.crop((l,t,r,b)).getextrema()==(255,255),"Inset lies outside the approved mask")
         crop=painted.crop((x0,y0,x1,y1))
         zoom=(crop.resize((r-l,b-t),Image.Resampling.LANCZOS),(l,t,r,b))
+        del crop
     rows=labels(job,size)
     overlay,art,qa=overlay_for(job,base,size,rows,mask)
-    composite_base=painted.copy()
     if zoom:
         im,(l,t,r,b)=zoom
-        check(art.getchannel("A").crop((l,t,r,b)).getbbox() is None,"Inset overlaps new labels/leaders; allocate its own area")
-        composite_base.paste(im,(l,t))
-    result=Image.alpha_composite(composite_base,art)
-    distance=pixel_diff(source,result)
-    outside=count_nonzero(ImageChops.multiply(distance,ImageChops.invert(mask)))
+        check(art.crop((l,t,r,b)).getchannel("A").getbbox() is None,"Inset overlaps new labels/leaders; allocate its own area")
+    # Composite in strips, reusing the overlay allocation once its coverage was verified.
+    result=art
+    for area in strips(size):
+        result.paste(Image.alpha_composite(painted.crop(area),art.crop(area)),area)
+    del art
+    if zoom:
+        result.paste(im,(l,t))
+    changed,outside=change_counts(source,result,mask)
     check(outside==0,"Protected pixel mismatch")
-    check(count_nonzero(distance)>0, "No visible or RGBA pixel changes; not a completed edit")
+    check(changed>0, "No visible or RGBA pixel changes; not a completed edit")
+    svg_base=source if panel else painted
+    del source,painted
     check(not outdir.exists(),"Use a new output directory; outputs are never overwritten")
     outdir.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=outdir.parent) as stage:
@@ -356,11 +413,12 @@ def process(path, outdir):
         (tmp/"job.json").write_text(dump(exported),encoding="utf-8")
         result.save(tmp/"figure.png",**meta); mask.save(tmp/"edit-mask.png")
         with Image.open(tmp/"figure.png") as saved:
-            check(not pixel_diff(saved.convert("RGBA"),result).getbbox(),"Output PNG roundtrip failed")
+            check(change_counts(saved,result)[0] == 0,"Output PNG roundtrip failed")
+        del result, saved, mask
         (tmp/"annotations.svg").write_bytes(ET.tostring(overlay,encoding="utf-8",xml_declaration=True))
         full=svgroot(size); sub(full,"desc",text="Illustration base (embedded bitmap); leaders, numbers and labels are separately editable SVG elements.")
         group=sub(full,"g",{"id":"apparatus-raster"})
-        sub(group,"image",{"width":str(size[0]),"height":str(size[1]),"{%s}href"%XLINK:"data:image/png;base64,"+base64.b64encode(png(source if panel else painted)).decode("ascii")})
+        sub(group,"image",{"width":str(size[0]),"height":str(size[1]),"{%s}href"%XLINK:"data:image/png;base64,"+base64.b64encode(png(svg_base)).decode("ascii")})
         if panel:
             x0,y0,x1,y1=panel["rect"]
             sub(full,"rect",{"id":"replacement-legend-panel","x":str(x0),"y":str(y0),"width":str(x1-x0),"height":str(y1-y0),"fill":panel["background"]})
@@ -371,8 +429,8 @@ def process(path, outdir):
         (tmp/"figure.svg").write_bytes(ET.tostring(full,encoding="utf-8",xml_declaration=True))
         qa.update({"status":"automatic_pass_visual_review_required","mode":mode,"size_px":list(size),
                    "approved_pixels":approved,"protected_pixels":size[0]*size[1]-approved,
-                   "outside_changed_pixels":outside,"changed_pixels":count_nonzero(distance),
-                   "source_sha256":source_name(raw),"result_sha256":source_name((tmp/"figure.png").read_bytes()),
+                   "outside_changed_pixels":outside,"changed_pixels":changed,
+                   "source_sha256":original_sha,"result_sha256":source_name((tmp/"figure.png").read_bytes()),
                    "component_map":[dict(id=v[0],text=v[1],anchor=v[2],component=v[4]) for v in rows]})
         if panel:
             qa["footer_review"]=panel
@@ -381,6 +439,8 @@ def process(path, outdir):
             qa["apparatus"]={"source":"author-supplied bounds","bbox":list(bounds),"area_fraction":(x1-x0)*(y1-y0)/(size[0]*size[1]),"margins_ltrb_px":[x0,y0,size[0]-x1,size[1]-y1]}
         if zoom:
             qa["inset"]={"source_rect":inset["source_rect"],"target_rect":inset["target_rect"],"method":"registered source crop; uniform Lanczos magnification; no generated detail"}
+        qa["files"]={p.relative_to(tmp).as_posix():source_name(p.read_bytes())
+                     for p in (*tmp.iterdir(), *inp.iterdir()) if p.is_file()}
         (tmp/"edit-check.json").write_text(dump(qa),encoding="utf-8")
         (tmp/"check.md").write_text(
           f"# Edit checks\n\n- Canvas: {size[0]} × {size[1]}; protected pixels changed: {outside}.\n"

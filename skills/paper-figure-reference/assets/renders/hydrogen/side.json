@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.0,
+    -0.9998000264167786,
+    0.019996000453829765
+  ],
+  "parts": [
+    {
+      "id": "cylinder_liner",
+      "label": "cylinder liner",
+      "material": "aluminum",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          220.6,
+          587.9
+        ],
+        "right": [
+          1271.46,
+          587.9
+        ]
+      },
+      "anchor_world": [
+        0.0,
+        -0.5496407,
+        0.9209927
+      ],
+      "anchor_px": [
+        746.03,
+        587.9
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "saddle_0",
+      "label": "saddle 0",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.82,
+        -0.500001,
+        0.3099999
+      ],
+      "anchor_px": [
+        440.8,
+        814.91
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "saddle_1",
+      "label": "saddle 1",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.82,
+        -0.500001,
+        0.3099999
+      ],
+      "anchor_px": [
+        1051.25,
+        814.91
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "end_dome_0",
+      "label": "end dome 0",
+      "material": "brushed_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.645,
+        -0.3347807,
+        0.9166957
+      ],
+      "anchor_px": [
+        133.71,
+        587.9
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "end_dome_1",
+      "label": "end dome 1",
+      "material": "brushed_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.645,
+        -0.3347816,
+        0.9166957
+      ],
+      "anchor_px": [
+        1358.34,
+        587.9
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "retaining_band_0",
+      "label": "retaining band 0",
+      "material": "rubber",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.88,
+        -0.5996084,
+        0.9219921
+      ],
+      "anchor_px": [
+        418.47,
+        587.9
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "retaining_band_1",
+      "label": "retaining band 1",
+      "material": "rubber",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.88,
+        -0.5996084,
+        0.9219921
+      ],
+      "anchor_px": [
+        1073.59,
+        587.9
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "service_valve",
+      "label": "service valve",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.8925,
+        -0.135911,
+        0.9127182
+      ],
+      "anchor_px": [
+        1450.47,
+        587.9
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "service_valve_lip",
+      "label": "service valve lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        2.0574999,
+        -0.1698885,
+        0.9133977
+      ],
+      "anchor_px": [
+        1511.88,
+        587.9
+      ],
+      "sampled_clearance_px": 12.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "hydrogen",
+  "name": "储氢罐",
+  "view": "side",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "9539933fb85d2609275d52dcb938dcd310ffdc93a28ef2f2f6903b52dd642e48",
+  "scene_sha256": "880b3671714cc762fb0ca59d065241d0d7b932e20c43420232f9eab3b4502c0d",
+  "bounds_px": [
+    75,
+    363,
+    1525,
+    917
+  ]
+}

@@ -3,7 +3,8 @@ import argparse,json,math,os,sys
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from device_catalog import INDEX,PRIORITY,build
-from device_geometry import add,sub,mul,dot,cross,unit,norm
+from device_explode import offset as explosion_offset
+from device_geometry import add,sub,mul,dot,cross,unit,norm,in_removed_arc
 from device_materials import SPEC
 STYLES=('flat','isometric','material','transparent','section','exploded')
 QUALITIES={'preview':(1600,16),'standard':(3200,48),'fine':(4800,96)}
@@ -27,23 +28,44 @@ def scene(key,style='isometric',quality='preview',scale=1,edits=None,device='aut
     stretch=edits.get('stretch',[1]*3);parts=[]
     for name,mat,geom,role in a.parts:
         edit=edits.get('parts',{}).get(name,{})
-        if edit.get('hide') or (style=='section' and role=='panel'):continue
+        if edit.get('hide'):continue
         cut=style=='section' and role=='shell'
-        if style=='section' and key in ('flow_cell','plate_hx') and geom[0]=='box' and role=='internal':
-            _,c,d=geom;geom=('box',(c[0],c[1]+d[1]*.27,c[2]),(d[0],d[1]*.46,d[2]))
+        if style=='section':
+            # A section must remove the fittings supported by the excised
+            # piece, while retaining the material carrying surviving ports.
+            if key in ('flow_cell','plate_hx'):
+                if geom[0]=='box':
+                    _,c,d=geom
+                    geom=('box',(c[0],c[1]+d[1]*.25,c[2]),(d[0],d[1]*.5,d[2]))
+                elif geom[0]=='lathe' and geom[1][1]<0:
+                    continue
+            elif key=='shell_tube' and role=='panel':
+                cut=True
+            elif role=='panel' and not name.startswith('clamp_bolt_'):
+                continue
+            if key in ('stirred','fixed_bed','bubble','distill'):
+                if name.startswith(('lid_stud_', 'wall_baffle_', 'clamp_bolt_', 'inspection_')):
+                    if in_removed_arc(*geom[1][:2]):continue
         verts,faces=a.mesh(geom,cut)
         center=[(min(v[j] for v in verts)+max(v[j] for v in verts))/2 for j in range(3)]
         mov=edit.get('translate',[0]*3);sz=edit.get('scale',[1]*3)
         disp=[0,0,0]
         if style=='exploded':
-            # Spread components along their physical position; magnify layer-by-layer separations.
-            disp=[center[0]*.50,center[1]*.50,(center[2]-.9)*.62]
-            if role=='panel':disp[2]+=.43
+            disp=explosion_offset(key,name,role,center)
         pos=arr([(center[j]+mov[j]+disp[j])*stretch[j]*scale for j in range(3)])
         vd=[arr([(v[j]-center[j])*sz[j]*stretch[j]*scale for j in range(3)]) for v in verts]
+        opacity=1.0
+        if style=='transparent' and role in ('shell','panel'):
+            # Heater rings are sectioned with the casing, but are the part a
+            # translucent furnace should reveal through its three wall layers.
+            if key in ('tube_furnace','well_furnace'):
+                if not name.startswith(('heater_loop_','heater_turn_')):
+                    opacity=.14
+            else:
+                opacity=.18
         parts.append(dict(id=name,label=name.replace('_',' '),shape='mesh',material=edit.get('material',mat),
             position=pos,vertices=vd,faces=faces,role=role,evidence=NOTE,
-            opacity=(.25 if style=='transparent' and role in ('shell','panel') else 1.0)))
+            opacity=opacity))
     if not parts:raise ValueError('cannot hide all parts')
     w,samples=QUALITIES[quality]
     return dict(schema_version=1,unit='cm',evidence=NOTE,parts=parts,render=dict(style=style,width=w,height=round(w*.8),samples=samples,device=device,transparent=True,material_colors=edits.get('colors',{})))
@@ -78,7 +100,7 @@ def export(key,style,quality,scale,edits,device,dest):
     if dest.exists() and (not dest.is_dir() or any(dest.iterdir())):raise FileExistsError('output directory must be new or empty')
     drawing=svg(cfg,key);dest.mkdir(parents=True,exist_ok=True)
     (dest/'device.svg').write_bytes(drawing)
-    (dest/'scene-input.json').write_text(json.dumps(cfg,separators=(',',':'),ensure_ascii=False)+'\n')
+    (dest/'scene-input.json').write_text(json.dumps(cfg,separators=(',',':'),ensure_ascii=False)+'\n', encoding='utf-8')
     info={'device':key,'name':INDEX[key][1],'category':INDEX[key][0],'priority_cutaway':key in PRIORITY,'quality':quality,'style':style,'editable_parts':len(cfg['parts']),'ports':[p['id'] for p in cfg['parts'] if p['role']=='port' and not p['id'].endswith('_lip')],'unit':cfg['unit'],'evidence':NOTE}
     # For apparatus without pipe ports, identify the physical sample, electrical or mechanical interface.
     # Do not invent a gas nozzle on a crucible or a pump connection on a benchtop instrument.
@@ -89,7 +111,7 @@ def export(key,style,quality,scale,edits,device,dest):
     declared=set(info['ports']+manual.get(key,[]))
     if not declared:declared={p['id'] for p in cfg['parts'] if p['role'] in ('control','port')}
     info['interfaces']=[dict(part=p['id'],anchor=p['position']) for p in cfg['parts'] if p['id'] in declared]
-    (dest/'device.json').write_text(json.dumps(info,ensure_ascii=False,indent=2)+'\n')
+    (dest/'device.json').write_text(json.dumps(info,ensure_ascii=False,indent=2)+'\n', encoding='utf-8')
 def main():
     p=argparse.ArgumentParser(description=__doc__);g=p.add_mutually_exclusive_group(required=True);g.add_argument('--list',action='store_true');g.add_argument('--id',choices=INDEX)
     p.add_argument('--style',choices=STYLES,default='isometric');p.add_argument('--quality',choices=QUALITIES,default='preview');p.add_argument('--scale',type=float,default=1);p.add_argument('--edit',type=Path,help='JSON: stretch, per-part translate/scale/material/hide, material colors');p.add_argument('--device',choices=('cpu','auto'),default='auto');p.add_argument('--outdir',type=Path)
@@ -97,5 +119,5 @@ def main():
     if a.list:
         print(json.dumps([dict(id=k,category=v[0],name=v[1],priority=k in PRIORITY) for k,v in INDEX.items()],ensure_ascii=False,indent=2));return
     if not a.outdir:p.error('--id requires --outdir')
-    export(a.id,a.style,a.quality,a.scale,json.loads(a.edit.read_text()) if a.edit else {},a.device,a.outdir)
+    export(a.id,a.style,a.quality,a.scale,json.loads(a.edit.read_text(encoding='utf-8-sig')) if a.edit else {},a.device,a.outdir)
 if __name__=='__main__':main()

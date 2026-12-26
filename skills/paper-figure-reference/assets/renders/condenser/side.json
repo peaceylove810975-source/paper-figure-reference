@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.0,
+    -0.9998000264167786,
+    0.019996000453829765
+  ],
+  "parts": [
+    {
+      "id": "jacket",
+      "label": "jacket",
+      "material": "glass",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          530.94,
+          630.28
+        ],
+        "right": [
+          1069.06,
+          630.28
+        ]
+      },
+      "anchor_world": [
+        0.0,
+        -0.7300005,
+        1.5045999
+      ],
+      "anchor_px": [
+        800.0,
+        630.28
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "condensing_coil",
+      "label": "condensing coil",
+      "material": "copper",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        0.0,
+        1.485
+      ],
+      "anchor_px": [
+        800.0,
+        632.22
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "vapour_in",
+      "label": "vapour in",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.42,
+        -0.1599998,
+        2.7693727
+      ],
+      "anchor_px": [
+        963.4,
+        133.87
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "vapour_in_lip",
+      "label": "vapour in lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.42,
+        -0.1999998,
+        2.9215
+      ],
+      "anchor_px": [
+        963.4,
+        75.01
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "condensate",
+      "label": "condensate",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.42,
+        -0.1599998,
+        0.1786062
+      ],
+      "anchor_px": [
+        963.4,
+        1141.62
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "condensate_lip",
+      "label": "condensate lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.42,
+        -0.2000017,
+        0.01266
+      ],
+      "anchor_px": [
+        963.4,
+        1206.48
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "feed",
+      "label": "feed",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.9275,
+        -0.1598949,
+        0.6831979
+      ],
+      "anchor_px": [
+        439.15,
+        945.35
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "feed_lip",
+      "label": "feed lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.1675,
+        -0.1998701,
+        0.6839974
+      ],
+      "anchor_px": [
+        345.78,
+        945.35
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "outlet",
+      "label": "outlet",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.9275,
+        -0.1598949,
+        1.0031978
+      ],
+      "anchor_px": [
+        1160.85,
+        820.87
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "outlet_lip",
+      "label": "outlet lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.1675,
+        -0.1998692,
+        1.0039974
+      ],
+      "anchor_px": [
+        1254.22,
+        820.87
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "lower_seal",
+      "label": "lower seal",
+      "material": "brushed_steel",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.7460003,
+        0.3101934
+      ],
+      "anchor_px": [
+        800.0,
+        1095.0
+      ],
+      "sampled_clearance_px": 8.0
+    },
+    {
+      "id": "upper_seal",
+      "label": "upper seal",
+      "material": "brushed_steel",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.7460003,
+        2.6949198
+      ],
+      "anchor_px": [
+        800.0,
+        167.39
+      ],
+      "sampled_clearance_px": 12.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "condenser",
+  "name": "冷凝器",
+  "view": "side",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "b5954cef8cf8ed93b0096ae1afb3dfa02aa135e2768854f02b9201f21455f024",
+  "scene_sha256": "b1ba896ede0a1694e87cefde4a456973daea6ae1e94f02d3835f49715de244c6",
+  "bounds_px": [
+    332,
+    60,
+    1268,
+    1220
+  ]
+}

@@ -1,0 +1,604 @@
+#!/usr/bin/env python3
+"""Install a local paper-figure-reference checkout or extracted release. Python 3.9+."""
+from __future__ import annotations
+
+import argparse
+import ast
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+import time
+import uuid
+import xml.etree.ElementTree as ET
+import zipfile
+
+NAME = "paper-figure-reference"
+VERSION = "2.1.0"
+FIGURE_COUNT = 191
+RENDER_COUNT = 216
+ROOT = Path(__file__).resolve().parent
+SOURCE = ROOT / "skills" / NAME
+RECEIPT = ".paper-figure-install.json"
+PNG = b"\x89PNG\r\n\x1a\n"
+# Exact historical trees from git archive, allowing only CRLF/LF differences.
+LEGACY = {
+    "f8523d41b98575ae17512ce7d4794693a3b8883db81f962bbfcbc18007f90a61": "2.0.0-c9df304",
+    "43d6f81a8a3ef8ba630debf2205a4cb3d78b1fc84c1e93fdc9d73bafcdfeb5f3": "69c44b6",
+    "7399eb3bb8ee7f3079f8d3ad46987992da84281c0c82c652d818a71a1cc5f660": "fc1a283",
+    "6e8d8a1ee3140634937a55fda05e56548a725fce980e08e54fcb27ce8d57737d": "600cc5a",
+}
+
+
+def cache_dir():
+    if sys.platform == "win32":
+        base = Path(os.getenv("LOCALAPPDATA") or Path.home() / "AppData" / "Local")
+    elif sys.platform == "darwin":
+        base = Path.home() / "Library" / "Caches"
+    else:
+        base = Path(os.getenv("XDG_CACHE_HOME") or Path.home() / ".cache")
+    return base / NAME
+
+
+def exists(path):
+    return os.path.lexists(path)
+
+
+def is_link(path):
+    return path.is_symlink() or (os.name == "nt" and exists(path) and
+                                 bool(path.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT))
+
+
+def destination(client, dest):
+    if dest is not None:
+        root = dest.expanduser().resolve()
+        if root.name == NAME or (root / "SKILL.md").exists():
+            raise ValueError("--dest 应为 skills 父目录，不要包含技能名")
+        return root / NAME
+    home = Path.home()
+    shared = home / ".agents" / "skills"
+    claude = Path(os.getenv("CLAUDE_CONFIG_DIR") or home / ".claude") / "skills"
+    roots = {
+        "claude": [claude],
+        "codex": [shared, Path(os.getenv("CODEX_HOME") or home / ".codex") / "skills"],
+        "deepseek": [Path(os.getenv("DSH_AGENTS_HOME") or home / ".agents") / "skills",
+                     Path(os.getenv("DSH_HOME") or home / ".dsh") / "skills"],
+        "opencode": [shared, Path(os.getenv("XDG_CONFIG_HOME") or home / ".config") / "opencode" / "skills", claude],
+    }
+    if client == "auto":
+        for flag, key in (("CLAUDECODE", "claude"), ("CLAUDE_CODE_ENTRYPOINT", "claude"),
+                          ("CODEX_THREAD_ID", "codex"), ("OPENCODE", "opencode"),
+                          ("DSH_HOME", "deepseek"), ("DSH_AGENTS_HOME", "deepseek")):
+            if os.getenv(flag):
+                client = key
+                break
+        else:
+            roots["auto"] = [shared, *(path for options in roots.values() for path in options)]
+    options = list(dict.fromkeys(root.expanduser().resolve() / NAME for root in roots[client]))
+    installed = [p for p in options if exists(p)]
+    if len(installed) > 1:
+        raise ValueError("发现多个同名目录，请用 --dest 指定一个技能父目录：\n" + "\n".join(map(str, installed)))
+    return installed[0] if installed else options[0]
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def save_json(path, obj):
+    with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, encoding="utf-8",
+                                     delete=False, prefix=".writing-") as f:
+        json.dump(obj, f, ensure_ascii=False, sort_keys=True, indent=2)
+        f.write("\n")
+    try:
+        os.replace(f.name, path)
+    finally:
+        Path(f.name).unlink(missing_ok=True)
+
+
+def inventory(folder):
+    """Use the same inventory for copy, local change detection and release comparison."""
+    if is_link(folder) or not folder.is_dir():
+        raise ValueError(f"需要普通目录，拒绝替换文件或链接：{folder}")
+    files = {}
+    todo = [folder]
+    while todo:
+        with os.scandir(todo.pop()) as entries:
+            for item in entries:
+                if item.is_symlink() or (os.name == "nt" and
+                        item.stat(follow_symlinks=False).st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT):
+                    raise ValueError(f"技能中不允许链接或目录联接：{item.path}")
+                if item.is_dir(follow_symlinks=False):
+                    todo.append(item.path)
+                    continue
+                if not item.is_file(follow_symlinks=False):
+                    raise ValueError(f"技能中存在非常规文件：{item.path}")
+                p = Path(item.path)
+                name = p.relative_to(folder).as_posix()
+                if name == RECEIPT or p.suffix in (".pyc", ".pyo"):
+                    continue
+                data = p.read_bytes()
+                if name.endswith((".md", ".json", ".jsonl", ".svg", ".py", ".yaml", ".yml", ".txt")):
+                    data = data.replace(b"\r\n", b"\n")
+                files[name] = digest(data)
+    return files
+
+
+def fingerprint(files):
+    return digest(json.dumps(files, sort_keys=True, separators=(",", ":")).encode())
+
+
+def check_library(folder, files):
+    if not {"SKILL.md", "scripts/find_figures.py", "references/案例索引.jsonl"} <= files.keys():
+        raise ValueError(f"目录不是完整的 {NAME} 技能：{folder}")
+    if not re.search(rf"(?m)^name:\s*{NAME}\s*$", (folder / "SKILL.md").read_text(encoding="utf-8-sig")):
+        raise ValueError(f"SKILL.md 名称不符：{folder}")
+    rows = (folder / "references/案例索引.jsonl").read_text(encoding="utf-8-sig").splitlines()
+    records = [json.loads(row) for row in rows if row.strip()]
+    if any(n != FIGURE_COUNT for n in (len(records), len({r["id"] for r in records}),
+                                        len({r["preview"] for r in records}))):
+        raise ValueError("参考库不完整，应包含 191 幅不同的论文原图")
+    for row in records:
+        if ("references/" + row["guide"] not in files or
+                files.get("references/" + row["preview"]) != row["sha256"]):
+            raise ValueError(f"分类页缺失或原图校验失败：{row['id']}")
+
+
+def current_version(folder, files, incoming=None):
+    key = fingerprint(files)
+    marker = folder / RECEIPT
+    if marker.is_file():
+        meta = read_json(marker)
+        if (isinstance(meta, dict) and meta.get("name") == NAME and
+                meta.get("fingerprint") == key and isinstance(meta.get("version"), str)):
+            return meta["version"]
+        raise ValueError(f"检测到本地修改，已保护原目录。请另行保存并核对：{folder}")
+    if key in LEGACY:
+        return LEGACY[key]
+    if key == incoming:
+        return VERSION
+    raise ValueError(f"现有目录无可核验的安装记录或含用户文件，拒绝覆盖：{folder}")
+
+
+def add_renders(archive, stage):
+    """Only unpack two bounded data formats, never scripts, links or arbitrary paths."""
+    with zipfile.ZipFile(archive) as bundle:
+        total = 0
+        seen = set()
+        for member in bundle.infolist():
+            path = member.filename
+            if stat.S_ISLNK(member.external_attr >> 16):
+                raise ValueError("素材 ZIP 不能包含链接")
+            if member.is_dir() and re.fullmatch(r"assets/(?:renders/(?:[\w-]+/)?)?", path):
+                continue
+            if not re.fullmatch(r"assets/renders/[\w-]+/[\w-]+\.(?:png|json)", path):
+                raise ValueError(f"素材 ZIP 含不支持的路径：{path}")
+            total += member.file_size
+            if member.flag_bits & 1 or len(seen) >= 2 * RENDER_COUNT:
+                raise ValueError("素材 ZIP 不应加密或含额外文件")
+            if path.casefold() in seen or member.file_size > 64 * 1024**2 or total > 2 * 1024**3:
+                raise ValueError(f"素材 ZIP 含重复或过大的文件：{path}")
+            seen.add(path.casefold())
+            output = stage / path
+            output.parent.mkdir(parents=True, exist_ok=True)
+            with bundle.open(member) as src, output.open("xb") as out:
+                shutil.copyfileobj(src, out)
+
+
+def expected_renders(folder):
+    """Read catalogue constants without importing or running any package code."""
+    source = (folder / "scripts/device_catalog.py").read_text(encoding="utf-8-sig")
+    values = {}
+    for node in ast.parse(source).body:
+        if isinstance(node, ast.Assign) and len(node.targets) == 1:
+            name = getattr(node.targets[0], "id", None)
+            if name in ("GROUPS", "PRIORITY"):
+                values[name] = ast.literal_eval(node.value)
+    devices = {s.split(":")[0] for _, row in values["GROUPS"] for s in row.split()}
+    base = ("standard", "isometric", "side")
+    extra = ("section", "transparent", "exploded")
+    return {(key, view) for key in devices
+            for view in (base + extra if key in values["PRIORITY"] else base)}
+
+
+def check_renders(folder, files):
+    prefix = "assets/renders/"
+    actual = {p for p in files if p.startswith(prefix)}
+    if not actual:
+        return 0
+    pairs = expected_renders(folder)
+    expected = {f"{prefix}{key}/{view}.{ext}" for key, view in pairs for ext in ("png", "json")}
+    if len(pairs) != RENDER_COUNT or actual != expected:
+        raise ValueError("预渲染资源应与设备目录的 216 组 PNG 与 JSON 一一对应")
+    for key, view in pairs:
+        stem = f"{prefix}{key}/{view}"
+        path = stem + ".png"
+        with (folder / path).open("rb") as f:
+            head = f.read(26)
+        meta = read_json(folder / (stem + ".json"))
+        if not isinstance(meta, dict) or len(head) != 26 or head[:8] != PNG or head[12:16] != b"IHDR":
+            raise ValueError(f"预渲染文件头或元数据无效：{stem}")
+        width, height = int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+        ids = [meta[k] for k in ("device", "device_id") if k in meta]
+        hashes = [meta[k] for k in ("sha256", "png_sha256") if k in meta]
+        if not ids or any(device != key for device in ids) or meta.get("view") != view:
+            raise ValueError(f"预渲染设备或视图不符：{stem}")
+        if not hashes or any(h != files[path] for h in hashes):
+            raise ValueError(f"预渲染 PNG 摘要不符：{stem}")
+        if not 0 < width * height <= 48_000_000 or (width, height) != (meta.get("width"), meta.get("height")):
+            raise ValueError(f"预渲染 PNG 尺寸不符：{stem}")
+        if not isinstance(meta.get("parts"), list) or not meta["parts"]:
+            raise ValueError(f"预渲染文件缺少部件：{stem}")
+    return len(pairs)
+
+
+def prepare(stage, files, archive):
+    stage.mkdir()
+    for parent in {(stage / name).parent for name in files}:
+        parent.mkdir(parents=True, exist_ok=True)
+
+    def copy_file(name):
+        # Do not carry read-only flags or other checkout metadata into a user install.
+        shutil.copyfile(SOURCE / name, stage / name)
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        list(pool.map(copy_file, files))
+    if archive:
+        if check_renders(stage, files):
+            raise ValueError("安装包已带预渲染资源，请省略 --renders-zip")
+        add_renders(archive, stage)
+    copied = inventory(stage)
+    if any(copied.get(k) != v for k, v in files.items()):
+        raise ValueError("复制到暂存目录时文件发生变化，请重试")
+    count = check_renders(stage, copied)
+    if archive and not count:
+        raise ValueError("素材 ZIP 为空")
+    key = fingerprint(copied)
+    save_json(stage / RECEIPT, {"name": NAME, "version": VERSION, "fingerprint": key})
+    return key, count
+
+
+def execute(cmd, timeout, *, cwd, env=None):
+    proc = subprocess.run([str(x) for x in cmd], cwd=cwd, env=env, timeout=timeout,
+                          text=True, encoding="utf-8", errors="replace",
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    if proc.returncode:
+        detail = (proc.stderr.strip() or proc.stdout.strip())[-1500:]
+        raise ValueError(f"命令退出 {proc.returncode}：{detail}")
+    return proc.stdout
+
+
+def usable(python, cache):
+    if not python.is_file():
+        return False
+    try:
+        execute([python, "-B", "-X", "utf8", "-c", "from PIL import Image; from resvg_py import svg_to_bytes"],
+                30, cwd=cache)
+        return True
+    except (ValueError, OSError, subprocess.TimeoutExpired):
+        return False
+
+
+def runtime(args, cache):
+    current = Path(sys.executable).absolute()  # resolving symlinks can bypass an active venv
+    tag = f"py{sys.version_info.major}{sys.version_info.minor}-{VERSION}"
+    venv = cache / "venvs" / tag
+    python = venv / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    if is_link(venv.parent) or is_link(venv):
+        raise ValueError(f"拒绝使用链接作为专用环境目录：{venv}")
+    if usable(python, cache):
+        return python
+    if usable(current, cache):
+        return current
+    if not (args.wheel_dir or args.online):
+        print("未安装可选依赖。可用 --offline --wheel-dir <目录> 或经授权后用 --online。")
+        return current
+    wheels = args.wheel_dir.expanduser().resolve() if args.wheel_dir else None
+    if wheels and not wheels.is_dir():
+        raise ValueError(f"离线 wheel 目录不存在：{wheels}")
+    if exists(venv) and not (venv / "pyvenv.cfg").is_file():
+        raise ValueError(f"缓存环境异常，拒绝写入：{venv}")
+    try:
+        print(f"正在准备独立 Python 环境 {venv}", flush=True)
+        execute([current, "-I", "-m", "venv", venv], 120, cwd=cache)
+        # Suppress user/system pip sources and optional pip version checks in offline mode.
+        env = {k: v for k, v in os.environ.items() if not k.upper().startswith("PIP_")}
+        env["PIP_CONFIG_FILE"] = os.devnull
+        cmd = [python, "-I", "-m", "pip", "--require-virtualenv", "--no-cache-dir",
+               "--disable-pip-version-check", "--no-input",
+               "install", "--only-binary=:all:", "--no-deps", "--retries", "1", "--timeout", "20"]
+        if not args.online:
+            cmd += ["--no-index"]
+        if wheels:
+            cmd += ["--find-links", wheels]
+        execute(cmd + ["-r", ROOT / "requirements.txt"], 180, cwd=cache, env=env)
+        if not usable(python, cache):
+            raise ValueError("安装后无法导入 Pillow 或 resvg-py")
+        return python
+    except (ValueError, OSError, subprocess.TimeoutExpired) as exc:
+        print(f"可选环境未就绪，继续测试现有 Python 的 SVG 能力。{exc}", file=sys.stderr)
+        return current
+
+
+def share_check(doctor, proofs, route, edit):
+    """Only public demo measurements. Never copy paths, runtime notes or client input."""
+    def package_version(value):
+        return value if isinstance(value, str) and re.fullmatch(r"\d{1,3}(?:\.\d{1,3}){1,3}", value) else None
+
+    def numbers(data, keys):
+        return {key: data[key] for key in keys if type(data.get(key)) is int and data[key] >= 0}
+
+    out = {"skill": NAME, "version": VERSION, "scope": "public_examples_only",
+           "platform": sys.platform, "python": package_version(doctor.get("python")),
+           "packages": {key: package_version(doctor.get("packages", {}).get(key))
+                        for key in ("Pillow", "resvg-py")},
+           "cell_source": route if route in ("prerender", "vector_fallback") else "unknown",
+           "bundled_cjk": doctor.get("bundled_cjk") is True,
+           "client_skill_activation": "unverified", "samples": {}}
+    out.update(numbers(doctor, ("render_asset_pairs",)))
+    for key in ("cell", "annotate"):
+        proof = proofs.get(key, {})
+        status = proof.get("status")
+        row = numbers(proof, ("changed_pixels", "compared_pixels", "max_channel_delta"))
+        row["status"] = status if status in ("identical", "different") else "not_compared"
+        out["samples"][key] = row
+    out["samples"]["annotate"].update(numbers(edit, ("protected_pixels", "outside_changed_pixels", "texts")))
+    return out
+
+
+def verify_demo(folder, version, python, cache):
+    """The real installed entry point must work, independently of skill discovery."""
+    runs = cache / "runs"
+    runs.mkdir(parents=True, exist_ok=True)
+    run_dir = Path(tempfile.mkdtemp(prefix="test-", dir=runs))
+    env = dict(os.environ, PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1")
+    entry = [python, "-B", "-X", "utf8", folder / "scripts/figure.py"]
+    result = {"python": str(python), "skill": str(folder), "version": version,
+              "client_skill_activation": "unverified"}
+    if version in LEGACY.values():
+        search = [*entry[:4], folder / "scripts/find_figures.py", "XRD-04"]
+        output = execute(search, 60, cwd=folder, env=env)
+        if "XRD-04" not in output:
+            raise ValueError("旧版离线检索未命中 XRD-04")
+        result["legacy_search"] = "XRD-04"
+        print("已恢复旧版，离线检索命中 XRD-04。此版本没有新版 demo。")
+    else:
+        doctor = json.loads(execute(entry + ["doctor", "--workspace", run_dir], 90, cwd=folder, env=env))
+        if not isinstance(doctor, dict) or doctor.get("write_readback") is not True:
+            raise ValueError("doctor 的读写检查未通过")
+        if not doctor.get("blender", {}).get("supports_workflow"):
+            print("当前无可用 Blender，仍可组合随包三维视图。只有新建三维场景才需要 Blender。")
+        report = run_dir / "doctor.json"
+        save_json(report, doctor)
+        demo = run_dir / "demo"
+        execute(entry + ["demo", "--outdir", demo], 120, cwd=folder, env=env)
+        svg = demo / "figure.svg"
+        root = ET.parse(svg).getroot()
+        if root.tag.split("}")[-1] != "svg" or not len(root):
+            raise ValueError("demo 缺少可用的 SVG 内容")
+        for node in root.iter():
+            for k, v in node.attrib.items():
+                if k.split("}")[-1] == "href" and not v.startswith(("#", "data:")):
+                    raise ValueError(f"样图包含外部资源引用：{v[:120]}")
+        png = demo / "figure.png"
+        available = doctor.get("available", {})
+        if available.get("compose_png", doctor.get("image_decode") == "verified"
+                         and doctor.get("svg_render", {}).get("engine") == "resvg-py"):
+            if not png.is_file() or not (demo / "check.md").is_file():
+                raise ValueError("图像依赖可用，但 demo 未生成 PNG 或验收记录")
+            if read_json(demo / "check.json").get("status") == "fail":
+                raise ValueError("demo 验收结果为 fail")
+        if png.is_file():
+            with png.open("rb") as f:
+                if f.read(8) != PNG:
+                    raise ValueError("demo PNG 文件头损坏")
+        result.update(doctor=str(report), demo=str(demo), png=png.is_file(),
+                      render_asset_pairs=doctor.get("render_asset_pairs",0))
+        if (demo/"check.json").is_file():
+            stats = read_json(demo/"check.json")
+            if stats.get("status") == "fail":
+                raise ValueError("demo 验收未通过")
+            if result["render_asset_pairs"] == RENDER_COUNT and not any(
+                    v.get("data-source") == "prerender" and v.get("data-device") == "conductivity"
+                    for v in root.iter()):
+                raise ValueError("完整版的样图没有使用预渲染电导池")
+        qa = {}
+        exercise=folder/"examples"/"annotate-job.json"
+        if exercise.is_file() and available.get("annotate_raster"):
+            edit=run_dir/"annotation"
+            execute(entry+["annotate","--job",exercise,"--outdir",edit],120,cwd=folder,env=env)
+            qa=read_json(edit/"edit-check.json")
+            if (qa.get("outside_changed_pixels") != 0 or qa.get("protected_pixels",0) <= 0 or
+                    qa.get("texts") != 11 or qa.get("changed_pixels",0) <= 0 or
+                    not (edit/"figure.svg").is_file() or not (edit/"figure.png").is_file()):
+                raise ValueError("保真标注样例未通过，检查原图保护区和 11 项图例")
+            result.update(annotation=str(edit),outside_changed_pixels=0)
+            print(f"保真样图：{edit / 'figure.png'}，11 项图例，保护区变化 0 像素。")
+        print(f"环境检测：{report}\n离线样图：{svg}")
+        print(f"PNG：{png}" if png.is_file() else "本次仅生成 SVG，未验证 PNG 输出。")
+        # A different renderer or font engine can change a PNG. Keep useful
+        # installations and report every difference, including small ones.
+        proofs = {}
+        for sample, field in (("cell", "demo"), ("annotate", "annotation")):
+            baseline = folder / "assets" / "gallery" / (sample + ".png")
+            if (field not in result or not baseline.is_file() or
+                    not (Path(result[field]) / "figure.png").is_file() or
+                    doctor.get("image_decode") != "verified"):
+                proofs[sample] = {"status": "not_compared"}
+                continue
+            proc = subprocess.run([str(i) for i in entry] + ["compare", "--example", sample,
+                                  "--bundle", result[field]], cwd=folder, env=env,
+                                  capture_output=True, encoding="utf-8", timeout=150)
+            if proc.returncode not in (0, 2) or not proc.stdout.strip():
+                raise ValueError(f"内置样例像素核对无法完成 {sample}。{proc.stderr[:250]}")
+            comparison = json.loads(proc.stdout)
+            if comparison.get("sample") != sample or comparison.get("exact") is not (proc.returncode == 0):
+                raise ValueError("样例的逐像素复核记录异常")
+            proofs[sample] = comparison
+            if comparison["exact"]:
+                print(f"{sample} 样例与发布基准像素完全一致。")
+            else:
+                difference = comparison.get("changed_pixels", comparison.get("reason"))
+                print(f"{sample} 样例存在差异，请打开图像复核。变化像素或原因 {difference}")
+        result["sample_comparison"] = proofs
+        route = next((v.get("data-source") for v in root.iter()
+                      if v.get("data-device") == "conductivity" and v.get("data-source")), None)
+        summary = run_dir / "share-check.json"
+        save_json(summary, share_check(doctor, proofs, route, qa))
+        result["share_check"] = str(summary)
+        print(f"可转发的公开样例验收摘要：{summary}")
+    save_json(cache / "runtime.json", result)
+
+
+@contextmanager
+def lock(state):
+    if is_link(state):
+        raise ValueError(f"拒绝使用符号链接作为安装记录目录：{state}")
+    state.mkdir(parents=True, exist_ok=True)
+    path = state / "install.lock"
+    try:
+        path.mkdir()
+    except FileExistsError:
+        raise ValueError(f"安装锁已存在，请检查是否有安装进程正在运行：{path}") from None
+    try:
+        yield
+    finally:
+        path.rmdir()
+
+
+def activate(candidate, target, old_files, backup, version, python, cache):
+    """Same-volume rename. Retain the old tree if verification or activation fails."""
+    if old_files is not None:
+        if inventory(target) != old_files:
+            raise ValueError("安装期间已有文件变化，请先核对")
+        backup.parent.mkdir(exist_ok=True)
+        if is_link(backup.parent):
+            raise ValueError(f"备份目录不能是链接：{backup.parent}")
+        target.rename(backup)
+    try:
+        if exists(target):
+            raise ValueError(f"安装期间目标位置被占用：{target}")
+        candidate.rename(target)
+        try:
+            verify_demo(target, version, python, cache)
+        except BaseException:
+            target.rename(candidate)
+            raise
+    except BaseException:
+        if old_files is not None and not exists(target):
+            backup.rename(target)
+        raise
+    if old_files is not None:
+        print(f"已保留前一份副本：{backup}")
+
+
+def install(args):
+    target = destination(args.client, args.dest)
+    cache = (args.cache_dir or cache_dir()).expanduser().resolve()
+    if (target == SOURCE or SOURCE in target.parents or target in SOURCE.parents or
+            target == cache or target in cache.parents or SOURCE == cache or SOURCE in cache.parents):
+        raise ValueError("技能源、缓存和安装目标不可相互覆盖")
+    if is_link(target):
+        raise ValueError(f"目标是链接，请核对实际目录：{target}")
+    # A sibling of the skills root keeps backups outside all client discovery paths.
+    state = target.parent.parent / f".{target.parent.name}-{NAME}"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    cache.mkdir(parents=True, exist_ok=True)
+    serial = f"{time.time_ns()}-{uuid.uuid4().hex[:8]}"
+    with lock(state), tempfile.TemporaryDirectory(dir=state, prefix="staging-") as stage:
+        old_files = inventory(target) if exists(target) else None
+        backup = state / "backups" / serial
+        if args.rollback:
+            if old_files is None:
+                raise ValueError("找不到当前安装")
+            current_version(target, old_files)
+            choices = sorted((state / "backups").glob("[0-9]*-*"))
+            if not choices or is_link(state / "backups"):
+                raise ValueError("没有可回滚的备份")
+            candidate = choices[-1]
+            files = inventory(candidate)
+            version = current_version(candidate, files)
+            check_library(candidate, files)
+            backup = state / "replaced" / serial
+            count = check_renders(candidate, files)
+            action = "已回滚"
+        else:
+            candidate = Path(stage) / NAME
+            version = VERSION
+            files = inventory(SOURCE)
+            check_library(SOURCE, files)
+            if "scripts/figure.py" not in files:
+                raise ValueError("安装包缺少 scripts/figure.py")
+            if args.renders_zip:
+                key, count = prepare(candidate, files, args.renders_zip)
+            else:
+                key, count = fingerprint(files), check_renders(SOURCE, files)
+            action = "已安装"
+            if old_files is not None:
+                core = {p: h for p, h in old_files.items() if not p.startswith("assets/renders/")}
+                same = fingerprint(old_files) == key or (not count and fingerprint(core) == key)
+                current = current_version(target, old_files, fingerprint(old_files) if same else key)
+                if same and current == VERSION:
+                    candidate = None
+                    count = check_renders(target, old_files)
+                    action = "已安装相同版本，复用现有文件"
+                elif not args.upgrade:
+                    raise ValueError(f"已安装 {current}，内容与安装包不同。保留原目录，确认更新时加 --upgrade")
+                elif not count and old_files != core:
+                    raise ValueError("已安装完整预渲染资源，请使用完整发布包或 --renders-zip 升级")
+                else:
+                    action = f"已从 {current} 更新"
+            if candidate is not None and not args.renders_zip:
+                prepare(candidate, files, None)
+        python = runtime(args, cache)
+        if candidate is None:
+            verify_demo(target, version, python, cache)
+        else:
+            activate(candidate, target, old_files, backup, version, python, cache)
+    print(f"{action} {version}：{target}\n参考库已核验 191 幅原图。")
+    print(f"已核验 {count} 组预渲染资源。" if count else "未附高清预渲染资源，本次使用基础包。")
+    print(f"Python：{python}\n运行记录：{cache / 'runtime.json'}")
+    print("客户端加载状态未核验。请在当前客户端显式调用 paper-figure-reference 并核对实际路径。")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="安装本地目录或已解压的科研绘图技能包，默认不联网。")
+    parser.add_argument("--client", choices=("auto", "codex", "deepseek", "claude", "opencode"), default="auto")
+    parser.add_argument("--dest", type=Path, help="指定技能父目录，例如 ~/.agents/skills")
+    parser.add_argument("--cache-dir", type=Path, help="独立 Python 环境、检测记录和样图存放目录")
+    parser.add_argument("--renders-zip", type=Path, help="本地素材包，ZIP 内以 assets/renders/ 开头")
+    net = parser.add_mutually_exclusive_group()
+    net.add_argument("--online", action="store_true", help="授权从 PyPI 下载可选的 Pillow 和 resvg-py 二进制包")
+    net.add_argument("--offline", action="store_true", help="禁止联网，默认行为")
+    parser.add_argument("--wheel-dir", type=Path, help="本地依赖 wheel 文件目录")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--upgrade", action="store_true", help="仅更新可验证且未被修改的副本，保留旧版本")
+    mode.add_argument("--rollback", action="store_true", help="恢复最近一次升级前的备份")
+    args = parser.parse_args(argv)
+    if args.rollback and args.renders_zip:
+        parser.error("--rollback 不接受 --renders-zip")
+    try:
+        if sys.version_info < (3, 9):
+            raise ValueError("需要 Python 3.9 或更高版本")
+        install(args)
+    except (OSError, ValueError, KeyError, TypeError, SyntaxError, ET.ParseError, zipfile.BadZipFile,
+            subprocess.TimeoutExpired) as exc:
+        print(f"安装未完成：{exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

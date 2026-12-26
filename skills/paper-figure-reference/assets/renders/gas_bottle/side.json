@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.0,
+    -0.9998000264167786,
+    0.019996000453829765
+  ],
+  "parts": [
+    {
+      "id": "cylinder_body",
+      "label": "cylinder body",
+      "material": "stainless_steel",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          629.99,
+          752.74
+        ],
+        "right": [
+          970.01,
+          752.74
+        ]
+      },
+      "anchor_world": [
+        0.0,
+        -0.5500002,
+        1.3609999
+      ],
+      "anchor_px": [
+        800.0,
+        752.74
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "shoulder",
+      "label": "shoulder",
+      "material": "brushed_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.3655481,
+        2.6737108
+      ],
+      "anchor_px": [
+        800.0,
+        269.63
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "valve_body",
+      "label": "valve body",
+      "material": "copper",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.1599998,
+        2.9732001
+      ],
+      "anchor_px": [
+        800.0,
+        158.21
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "wheel_hub",
+      "label": "wheel hub",
+      "material": "brushed_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.1000004,
+        3.1282377
+      ],
+      "anchor_px": [
+        800.0,
+        100.88
+      ],
+      "sampled_clearance_px": 2.0
+    },
+    {
+      "id": "wheel_spoke_0",
+      "label": "wheel spoke 0",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.11,
+        0.0,
+        3.1849999
+      ],
+      "anchor_px": [
+        840.38,
+        79.31
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "wheel_spoke_1",
+      "label": "wheel spoke 1",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.055,
+        0.095263,
+        3.1849999
+      ],
+      "anchor_px": [
+        779.81,
+        78.61
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "wheel_spoke_2",
+      "label": "wheel spoke 2",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.055,
+        -0.095263,
+        3.1849999
+      ],
+      "anchor_px": [
+        779.81,
+        80.01
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "valve_wheel",
+      "label": "valve wheel",
+      "material": "powder_coated_metal",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          716.54,
+          79.31
+        ],
+        "right": [
+          883.46,
+          79.31
+        ]
+      },
+      "anchor_world": [
+        0.0,
+        -0.2700005,
+        3.1903999
+      ],
+      "anchor_px": [
+        800.0,
+        79.31
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "gas_out",
+      "label": "gas out",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.2325,
+        -0.0859442,
+        3.001719
+      ],
+      "anchor_px": [
+        885.34,
+        147.2
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "gas_out_lip",
+      "label": "gas out lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.3675,
+        -0.1074305,
+        3.0021489
+      ],
+      "anchor_px": [
+        934.9,
+        147.2
+      ],
+      "sampled_clearance_px": 8.0
+    },
+    {
+      "id": "base_cap",
+      "label": "base cap",
+      "material": "brushed_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.5500002,
+        0.1559999
+      ],
+      "anchor_px": [
+        800.0,
+        1194.96
+      ],
+      "sampled_clearance_px": 12.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "gas_bottle",
+  "name": "气瓶",
+  "view": "side",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "5938bbc513dc8f034974ca3bd525a977ab57e29fb1d10d4139d0108e69a23ce5",
+  "scene_sha256": "795a4711b02e7d6e95b4658e139b3bda6da40c4dc9ea9601d27a24209959d38b",
+  "bounds_px": [
+    597,
+    59,
+    1003,
+    1220
+  ]
+}

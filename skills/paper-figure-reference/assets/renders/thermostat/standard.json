@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.39714205265045166,
+    -0.8273792862892151,
+    0.39714205265045166
+  ],
+  "parts": [
+    {
+      "id": "bath_floor",
+      "label": "bath floor",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.031074,
+        -0.7150002,
+        0.0464869
+      ],
+      "anchor_px": [
+        663.17,
+        1106.35
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "bath_back",
+      "label": "bath back",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.3456144,
+        0.6285505,
+        1.1980391
+      ],
+      "anchor_px": [
+        780.15,
+        331.01
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "bath_l",
+      "label": "bath l",
+      "material": "powder_coated_metal",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          241.9,
+          390.6
+        ],
+        "right": [
+          447.41,
+          349.74
+        ]
+      },
+      "anchor_world": [
+        -1.0535498,
+        -0.0900521,
+        1.2115965
+      ],
+      "anchor_px": [
+        320.94,
+        390.6
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "bath_r",
+      "label": "bath r",
+      "material": "powder_coated_metal",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          1182.81,
+          777.29
+        ],
+        "right": [
+          1404.13,
+          777.29
+        ]
+      },
+      "anchor_world": [
+        1.1400003,
+        -0.0900526,
+        0.7514501
+      ],
+      "anchor_px": [
+        1277.66,
+        777.29
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "bath_front",
+      "label": "bath front",
+      "material": "powder_coated_metal",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0207477,
+        -0.7149992,
+        0.7289727
+      ],
+      "anchor_px": [
+        658.66,
+        802.46
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "fluid_surface",
+      "label": "fluid surface",
+      "material": "water",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.0125709,
+        0.0261893,
+        1.1199999
+      ],
+      "anchor_px": [
+        799.3,
+        497.69
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "bath_mount",
+      "label": "bath mount",
+      "material": "brushed_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.0538216,
+        0.0626154,
+        1.4099998
+      ],
+      "anchor_px": [
+        1272.04,
+        451.28
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "circulator_head",
+      "label": "circulator head",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.7628,
+        -0.2099996,
+        1.7927995
+      ],
+      "anchor_px": [
+        1088.03,
+        304.34
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "immersion_probe",
+      "label": "immersion probe",
+      "material": "brushed_steel",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.5228138,
+        0.0372052,
+        1.1659589
+      ],
+      "anchor_px": [
+        1035.12,
+        519.89
+      ],
+      "sampled_clearance_px": 2.0
+    },
+    {
+      "id": "return_line",
+      "label": "return line",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.1614349,
+        0.0488863,
+        1.6389349
+      ],
+      "anchor_px": [
+        1316.1,
+        360.96
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "return_line_lip",
+      "label": "return line lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.3700004,
+        0.0622916,
+        1.6325002
+      ],
+      "anchor_px": [
+        1409.87,
+        378.83
+      ],
+      "sampled_clearance_px": 32.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "thermostat",
+  "name": "恒温槽",
+  "view": "standard",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "b4ba9ec52af8ce40cbb73ab1189cca4a8be6c7b4e4ce511133258e9bf8e3595a",
+  "scene_sha256": "0470415d81bb6b11664c798629eeb2b13fe57f4b5b5bc1e81b83813c5e4f540b",
+  "bounds_px": [
+    151,
+    63,
+    1448,
+    1219
+  ]
+}

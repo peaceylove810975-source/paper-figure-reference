@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.5773502588272095,
+    -0.5773502588272095,
+    0.5773502588272095
+  ],
+  "parts": [
+    {
+      "id": "base",
+      "label": "base",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.512435,
+        -0.5924354,
+        0.0800004
+      ],
+      "anchor_px": [
+        544.57,
+        928.2
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "stand",
+      "label": "stand",
+      "material": "brushed_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.9101191,
+        -0.0601201,
+        1.7351198
+      ],
+      "anchor_px": [
+        996.51,
+        605.19
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "clamp",
+      "label": "clamp",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.5149994,
+        -0.0950003,
+        3.0050001
+      ],
+      "anchor_px": [
+        897.1,
+        218.11
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "spindle_motor",
+      "label": "spindle motor",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.1947994,
+        -0.2409487,
+        3.046504
+      ],
+      "anchor_px": [
+        789.33,
+        183.77
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "drive_shaft",
+      "label": "drive shaft",
+      "material": "brushed_steel",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0636415,
+        -0.063642,
+        1.6636424
+      ],
+      "anchor_px": [
+        800.0,
+        511.76
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "rotating_disk",
+      "label": "rotating disk",
+      "material": "platinum",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        0.0,
+        0.685
+      ],
+      "anchor_px": [
+        800.0,
+        756.02
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "cell",
+      "label": "cell",
+      "material": "glass",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          612.78,
+          729.32
+        ],
+        "right": [
+          940.42,
+          729.32
+        ]
+      },
+      "anchor_world": [
+        0.4808335,
+        -0.4808331,
+        1.2658334
+      ],
+      "anchor_px": [
+        800.0,
+        729.32
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "cell_floor",
+      "label": "cell floor",
+      "material": "glass",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.2334161,
+        -0.6383286,
+        0.1152449
+      ],
+      "anchor_px": [
+        706.39,
+        1024.48
+      ],
+      "sampled_clearance_px": 4.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "rde",
+  "name": "旋转圆盘电极",
+  "view": "isometric",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "7d61939f24fabe0f7f201e5d74fe97064412a5bff66edabf21e7961f4fead06e",
+  "scene_sha256": "881af76730ad3f73b57fff2fffb7dbf4eed170b5ce3229acc65a737d78816646",
+  "bounds_px": [
+    314,
+    61,
+    1286,
+    1219
+  ]
+}

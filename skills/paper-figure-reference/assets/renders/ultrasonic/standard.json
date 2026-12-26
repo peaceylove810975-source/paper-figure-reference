@@ -1,0 +1,352 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.39714205265045166,
+    -0.8273792862892151,
+    0.39714205265045166
+  ],
+  "parts": [
+    {
+      "id": "cleaning_bath_floor",
+      "label": "cleaning bath floor",
+      "material": "brushed_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0443356,
+        -0.749999,
+        0.0552804
+      ],
+      "anchor_px": [
+        632.62,
+        1073.27
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "cleaning_bath_back",
+      "label": "cleaning bath back",
+      "material": "brushed_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0205917,
+        0.6641998,
+        0.8125987
+      ],
+      "anchor_px": [
+        940.48,
+        444.87
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "cleaning_bath_l",
+      "label": "cleaning bath l",
+      "material": "brushed_steel",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          122.45,
+          343.22
+        ],
+        "right": [
+          408.28,
+          387.71
+        ]
+      },
+      "anchor_world": [
+        -1.0542002,
+        -0.089375,
+        1.1177819
+      ],
+      "anchor_px": [
+        265.37,
+        343.22
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "cleaning_bath_r",
+      "label": "cleaning bath r",
+      "material": "brushed_steel",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          1189.38,
+          717.76
+        ],
+        "right": [
+          1439.48,
+          717.76
+        ]
+      },
+      "anchor_world": [
+        1.1399996,
+        -0.0893741,
+        0.7457995
+      ],
+      "anchor_px": [
+        1296.57,
+        717.76
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "cleaning_bath_front",
+      "label": "cleaning bath front",
+      "material": "brushed_steel",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0205922,
+        -0.75,
+        0.9908128
+      ],
+      "anchor_px": [
+        621.46,
+        623.56
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "perforated_basket",
+      "label": "perforated basket",
+      "material": "aluminum",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        0.0,
+        0.56
+      ],
+      "anchor_px": [
+        780.97,
+        687.84
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "basket_foot_l",
+      "label": "basket foot l",
+      "material": "brushed_steel",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.84,
+        0.0,
+        0.30375
+      ],
+      "anchor_px": [
+        386.2,
+        735.19
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "basket_foot_r",
+      "label": "basket foot r",
+      "material": "brushed_steel",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.84,
+        0.0,
+        0.30375
+      ],
+      "anchor_px": [
+        1175.74,
+        885.69
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "transducer_0",
+      "label": "transducer 0",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.66,
+        0.0,
+        0.24375
+      ],
+      "anchor_px": [
+        470.79,
+        780.02
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "transducer_1",
+      "label": "transducer 1",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        0.0,
+        0.24375
+      ],
+      "anchor_px": [
+        780.97,
+        839.15
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "transducer_2",
+      "label": "transducer 2",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.66,
+        0.0,
+        0.24375
+      ],
+      "anchor_px": [
+        1091.14,
+        898.27
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "display_bezel",
+      "label": "display bezel",
+      "material": "rubber",
+      "role": "control",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0722289,
+        -0.8450003,
+        0.8715343
+      ],
+      "anchor_px": [
+        624.29,
+        702.98
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "readout",
+      "label": "readout",
+      "material": "acrylic",
+      "role": "control",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0095994,
+        -0.8730001,
+        0.6695998
+      ],
+      "anchor_px": [
+        588.54,
+        799.21
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "drain",
+      "label": "drain",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.329272,
+        -0.0766077,
+        0.2967718
+      ],
+      "anchor_px": [
+        1388.4,
+        947.16
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "drain_lip",
+      "label": "drain lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.53,
+        -0.067709,
+        0.2925003
+      ],
+      "anchor_px": [
+        1484.74,
+        965.53
+      ],
+      "sampled_clearance_px": 32.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "ultrasonic",
+  "name": "超声清洗器",
+  "view": "standard",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "5ad21cf4b12ed31e2d8efe70825bfd875d019a55be7da26879ead38b62ff984a",
+  "scene_sha256": "44b79561f61d423d46828d0b812a8d0e96bd7fd979f3cfb6d4f40a1665c96def",
+  "bounds_px": [
+    75,
+    82,
+    1525,
+    1198
+  ]
+}

@@ -1,0 +1,603 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.5773502588272095,
+    -0.5773502588272095,
+    0.5773502588272095
+  ],
+  "parts": [
+    {
+      "id": "base",
+      "label": "base",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.0820661,
+        -0.1620665,
+        0.0799999
+      ],
+      "anchor_px": [
+        723.82,
+        785.16
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "drive_motor",
+      "label": "drive motor",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.1118803,
+        -0.2472425,
+        1.1858802
+      ],
+      "anchor_px": [
+        1069.82,
+        617.13
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "coupling",
+      "label": "coupling",
+      "material": "brushed_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.0446844,
+        -0.0978909,
+        0.9013996
+      ],
+      "anchor_px": [
+        755.51,
+        484.36
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "motor_foot_0",
+      "label": "motor foot 0",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.5250006,
+        -0.2360764,
+        0.2446642
+      ],
+      "anchor_px": [
+        890.16,
+        848.54
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "motor_foot_1",
+      "label": "motor foot 1",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.1750011,
+        -0.085001,
+        0.2130947
+      ],
+      "anchor_px": [
+        1140.15,
+        949.8
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "pump_foot",
+      "label": "pump foot",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.5685873,
+        -0.3399997,
+        0.1748824
+      ],
+      "anchor_px": [
+        516.47,
+        695.38
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "volute_housing",
+      "label": "volute housing",
+      "material": "brushed_steel",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          321.75,
+          427.83
+        ],
+        "right": [
+          737.6,
+          192.4
+        ]
+      },
+      "anchor_world": [
+        -0.3877406,
+        -0.5297794,
+        1.1960192
+      ],
+      "anchor_px": [
+        513.68,
+        394.2
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "impeller_hub",
+      "label": "impeller hub",
+      "material": "copper",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.65,
+        0.0,
+        0.82
+      ],
+      "anchor_px": [
+        597.16,
+        386.99
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "vane_0",
+      "label": "vane 0",
+      "material": "brushed_steel",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.68,
+        0.195,
+        0.82
+      ],
+      "anchor_px": [
+        648.65,
+        346.45
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "vane_1",
+      "label": "vane 1",
+      "material": "brushed_steel",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.68,
+        0.060258,
+        1.005456
+      ],
+      "anchor_px": [
+        606.6,
+        303.9
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "vane_2",
+      "label": "vane 2",
+      "material": "brushed_steel",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.68,
+        -0.157758,
+        0.934618
+      ],
+      "anchor_px": [
+        538.57,
+        368.71
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "vane_3",
+      "label": "vane 3",
+      "material": "brushed_steel",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.68,
+        -0.157758,
+        0.705382
+      ],
+      "anchor_px": [
+        538.57,
+        451.31
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "vane_4",
+      "label": "vane 4",
+      "material": "brushed_steel",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.68,
+        0.060258,
+        0.634544
+      ],
+      "anchor_px": [
+        606.6,
+        437.56
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "axial_suction",
+      "label": "axial suction",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.3474174,
+        -0.2118735,
+        0.8790183
+      ],
+      "anchor_px": [
+        313.41,
+        278.24
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "axial_suction_lip",
+      "label": "axial suction lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.4149995,
+        -0.1940217,
+        1.0013056
+      ],
+      "anchor_px": [
+        297.89,
+        218.79
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "tangent_discharge",
+      "label": "tangent discharge",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.5097919,
+        -0.5202084,
+        1.4879723
+      ],
+      "anchor_px": [
+        478.58,
+        265.28
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "tangent_discharge_lip",
+      "label": "tangent discharge lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.7498569,
+        -0.343411,
+        1.6743765
+      ],
+      "anchor_px": [
+        458.83,
+        123.01
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "cooling_fin_0",
+      "label": "cooling fin 0",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.4249897,
+        -0.3346515,
+        1.1599832
+      ],
+      "anchor_px": [
+        828.19,
+        518.46
+      ],
+      "sampled_clearance_px": 8.0
+    },
+    {
+      "id": "cooling_fin_1",
+      "label": "cooling fin 1",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.5549893,
+        -0.334651,
+        1.1599827
+      ],
+      "anchor_px": [
+        868.76,
+        541.88
+      ],
+      "sampled_clearance_px": 8.0
+    },
+    {
+      "id": "cooling_fin_2",
+      "label": "cooling fin 2",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.6849904,
+        -0.3346519,
+        1.1599832
+      ],
+      "anchor_px": [
+        909.33,
+        565.3
+      ],
+      "sampled_clearance_px": 8.0
+    },
+    {
+      "id": "cooling_fin_3",
+      "label": "cooling fin 3",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.81499,
+        -0.3346515,
+        1.1599832
+      ],
+      "anchor_px": [
+        949.9,
+        588.72
+      ],
+      "sampled_clearance_px": 8.0
+    },
+    {
+      "id": "cooling_fin_4",
+      "label": "cooling fin 4",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.9449902,
+        -0.3346515,
+        1.1599832
+      ],
+      "anchor_px": [
+        990.46,
+        612.14
+      ],
+      "sampled_clearance_px": 8.0
+    },
+    {
+      "id": "cooling_fin_5",
+      "label": "cooling fin 5",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.0749898,
+        -0.334651,
+        1.1599827
+      ],
+      "anchor_px": [
+        1031.03,
+        635.57
+      ],
+      "sampled_clearance_px": 8.0
+    },
+    {
+      "id": "cooling_fin_6",
+      "label": "cooling fin 6",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.2049894,
+        -0.3346505,
+        1.1599822
+      ],
+      "anchor_px": [
+        1071.6,
+        658.99
+      ],
+      "sampled_clearance_px": 8.0
+    },
+    {
+      "id": "motor_end",
+      "label": "motor end",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.3699999,
+        -0.083652,
+        0.9014916
+      ],
+      "anchor_px": [
+        1201.42,
+        736.64
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "terminal_box",
+      "label": "terminal box",
+      "material": "powder_coated_metal",
+      "role": "control",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.8919997,
+        -0.0920005,
+        1.395
+      ],
+      "anchor_px": [
+        1049.65,
+        474.19
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "rear_cover",
+      "label": "rear cover",
+      "material": "brushed_steel",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.21,
+        -0.1790729,
+        1.083601
+      ],
+      "anchor_px": [
+        678.59,
+        403.54
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "suction_cover",
+      "label": "suction cover",
+      "material": "aluminum",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.9649453,
+        -0.5039697,
+        1.2299643
+      ],
+      "anchor_px": [
+        341.61,
+        273.32
+      ],
+      "sampled_clearance_px": 8.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "centrifugal_pump",
+  "name": "离心泵",
+  "view": "isometric",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "b47ffc3e2988950f98f7164704b24875ca2180a898cce60edeeb3a8c2d117085",
+  "scene_sha256": "212966d2129061db407fafeebac2b95d191cf0ce8e63a1cc285e4fad71d3c790",
+  "bounds_px": [
+    75,
+    62,
+    1525,
+    1218
+  ]
+}

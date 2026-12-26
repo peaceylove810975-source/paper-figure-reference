@@ -1,0 +1,120 @@
+{
+  "size": [
+    3200,
+    1920
+  ],
+  "language": "bilingual",
+  "font_size": 70,
+  "evidence": "通用高温电导池剖面排版示例，部件、介质与尺寸均为示意，未经实物核对。",
+  "devices": [
+    {
+      "id": "cell",
+      "device": "conductivity",
+      "view": "section",
+      "box": [
+        400,
+        0,
+        2400,
+        1920
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "target": "cell.lead_0",
+      "side": "left",
+      "zh": "电极引线",
+      "en": "Electrode lead",
+      "at": [
+        710,
+        315
+      ],
+      "via": [
+        [
+          945,
+          315
+        ]
+      ]
+    },
+    {
+      "target": "cell.electrode_0",
+      "side": "left",
+      "zh": "铂电极",
+      "en": "Pt electrode",
+      "at": [
+        710,
+        860
+      ],
+      "via": [
+        [
+          945,
+          860
+        ]
+      ]
+    },
+    {
+      "target": "cell.cell_vessel",
+      "side": "left",
+      "zh": "池体",
+      "en": "Cell vessel",
+      "at": [
+        710,
+        1405
+      ],
+      "via": [
+        [
+          945,
+          1405
+        ]
+      ]
+    },
+    {
+      "target": "cell.support_bridge",
+      "side": "right",
+      "zh": "支架",
+      "en": "Support bridge",
+      "at": [
+        2490,
+        315
+      ],
+      "via": [
+        [
+          2255,
+          315
+        ]
+      ]
+    },
+    {
+      "target": "cell.feedthrough_1",
+      "side": "right",
+      "zh": "绝缘套管",
+      "en": "Insulating sleeve",
+      "at": [
+        2490,
+        860
+      ],
+      "via": [
+        [
+          2255,
+          860
+        ]
+      ]
+    },
+    {
+      "target": "cell.schematic_electrolyte",
+      "side": "right",
+      "zh": "电解质",
+      "en": "Electrolyte",
+      "at": [
+        2490,
+        1405
+      ],
+      "via": [
+        [
+          2255,
+          1405
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.0,
+    -0.9998000264167786,
+    0.019996000453829765
+  ],
+  "parts": [
+    {
+      "id": "bath_floor",
+      "label": "bath floor",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.7150011,
+        0.0514725
+      ],
+      "anchor_px": [
+        733.66,
+        1181.16
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "bath_back",
+      "label": "bath back",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        0.671775,
+        0.708225
+      ],
+      "anchor_px": [
+        733.66,
+        786.38
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "bath_l",
+      "label": "bath l",
+      "material": "powder_coated_metal",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.0967751,
+        0.0,
+        0.708225
+      ],
+      "anchor_px": [
+        100.95,
+        794.13
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "bath_r",
+      "label": "bath r",
+      "material": "powder_coated_metal",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.0967751,
+        0.0,
+        0.708225
+      ],
+      "anchor_px": [
+        1366.36,
+        794.13
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "bath_front",
+      "label": "bath front",
+      "material": "powder_coated_metal",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.7149992,
+        0.7090895
+      ],
+      "anchor_px": [
+        733.66,
+        801.87
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "fluid_surface",
+      "label": "fluid surface",
+      "material": "water",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        0.0,
+        1.09
+      ],
+      "anchor_px": [
+        733.66,
+        573.93
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "bath_mount",
+      "label": "bath mount",
+      "material": "brushed_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.62,
+        -0.2699986,
+        1.3743815
+      ],
+      "anchor_px": [
+        1091.32,
+        413.03
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "circulator_head",
+      "label": "circulator head",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.59,
+        -0.21,
+        1.6272001
+      ],
+      "anchor_px": [
+        1074.02,
+        266.52
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "immersion_probe",
+      "label": "immersion probe",
+      "material": "brushed_steel",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.56,
+        0.13,
+        1.01
+      ],
+      "anchor_px": [
+        1056.71,
+        618.57
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "return_line",
+      "label": "return line",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.1224999,
+        0.0400581,
+        1.6017988
+      ],
+      "anchor_px": [
+        1381.2,
+        278.28
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "return_line_lip",
+      "label": "return line lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.3375,
+        0.0175734,
+        1.6022485
+      ],
+      "anchor_px": [
+        1505.23,
+        278.28
+      ],
+      "sampled_clearance_px": 12.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "thermostat",
+  "name": "恒温槽",
+  "view": "side",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "41f400a3a0faa344739b66dda15287f7f95d505887efa199e519ef2ddd28e549",
+  "scene_sha256": "05e4b9f35c2d7605aea6d515ba6ca9cd7e6e6b15df8171ab2aeeeb1903ff9157",
+  "bounds_px": [
+    75,
+    68,
+    1525,
+    1212
+  ]
+}

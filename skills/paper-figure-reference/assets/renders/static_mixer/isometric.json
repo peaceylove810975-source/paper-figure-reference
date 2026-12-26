@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.5773502588272095,
+    -0.5773502588272095,
+    0.5773502588272095
+  ],
+  "parts": [
+    {
+      "id": "flow_body",
+      "label": "flow body",
+      "material": "brushed_steel",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          259.37,
+          548.24
+        ],
+        "right": [
+          1340.63,
+          731.76
+        ]
+      },
+      "anchor_world": [
+        0.2616301,
+        -0.2616301,
+        1.36163
+      ],
+      "anchor_px": [
+        800.0,
+        640.0
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "inlet",
+      "label": "inlet",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.1655807,
+        -0.221952,
+        1.2706809
+      ],
+      "anchor_px": [
+        235.65,
+        338.25
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "inlet_lip",
+      "label": "inlet lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.3650005,
+        -0.193295,
+        1.3842921
+      ],
+      "anchor_px": [
+        166.19,
+        231.33
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "outlet",
+      "label": "outlet",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.1936083,
+        0.1476665,
+        0.9392304
+      ],
+      "anchor_px": [
+        1345.54,
+        961.12
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "outlet_lip",
+      "label": "outlet lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.4300005,
+        -0.2334955,
+        1.3186948
+      ],
+      "anchor_px": [
+        1286.66,
+        927.92
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "helical_insert",
+      "label": "helical insert",
+      "material": "ptfe",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.015,
+        0.0,
+        1.1
+      ],
+      "anchor_px": [
+        793.9,
+        636.48
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "service_boss",
+      "label": "service boss",
+      "material": "brushed_steel",
+      "role": "control",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0989952,
+        -0.0989952,
+        1.5939951
+      ],
+      "anchor_px": [
+        800.0,
+        454.49
+      ],
+      "sampled_clearance_px": 32.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "static_mixer",
+  "name": "静态混合器",
+  "view": "isometric",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "dbf52407b9a6fcc3b9f6ac03f54aadb567549da7bd27671dbfe5b335afb594f3",
+  "scene_sha256": "2e8c813dc067d802562436548b628d120d158f715c0f16e3962aaa0ba09f8ca9",
+  "bounds_px": [
+    75,
+    120,
+    1524,
+    1160
+  ]
+}

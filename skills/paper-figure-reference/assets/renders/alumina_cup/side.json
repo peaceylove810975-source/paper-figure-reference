@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.0,
+    -0.9998000264167786,
+    0.019996000453829765
+  ],
+  "parts": [
+    {
+      "id": "tapered_wall",
+      "label": "tapered wall",
+      "material": "alumina",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          287.07,
+          178.1
+        ],
+        "right": [
+          1312.93,
+          178.1
+        ]
+      },
+      "anchor_world": [
+        -0.0,
+        -0.6549044,
+        0.9524979
+      ],
+      "anchor_px": [
+        800.0,
+        599.24
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "solid_floor",
+      "label": "solid floor",
+      "material": "alumina",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.4300008,
+        0.1135999
+      ],
+      "anchor_px": [
+        800.0,
+        1122.49
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "rim",
+      "label": "rim",
+      "material": "alumina",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          265.21,
+          109.73
+        ],
+        "right": [
+          1334.79,
+          109.73
+        ]
+      },
+      "anchor_world": [
+        0.0,
+        -0.8999991,
+        1.7379999
+      ],
+      "anchor_px": [
+        800.0,
+        109.73
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "rest",
+      "label": "rest",
+      "material": "boron_nitride",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.460001,
+        0.0040237
+      ],
+      "anchor_px": [
+        800.0,
+        1191.58
+      ],
+      "sampled_clearance_px": 20.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "alumina_cup",
+  "name": "刚玉坩埚",
+  "view": "side",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "132214bc9bb2b4e1b2da3f52d6b74c9e31117d18e3e76997e07e8f58aea55932",
+  "scene_sha256": "1af0d40a4a62c1321f25703f7f715f712f21d2bba069ec043beeec950f98c712",
+  "bounds_px": [
+    234,
+    59,
+    1366,
+    1221
+  ]
+}

@@ -1,0 +1,539 @@
+#!/usr/bin/env python3
+"""Read-only, offline verifier for a Figure Skill directory or release ZIP.
+
+Use a trusted copy of this script. Never import code from the package under test.
+Python 3.9+, standard library only.
+"""
+import argparse
+import ast
+import hashlib
+import json
+import math
+import os
+import posixpath
+import re
+import stat
+import struct
+import sys
+import zipfile
+import zlib
+from collections import Counter
+from pathlib import Path, PurePosixPath
+from urllib.parse import unquote, urlsplit
+
+NAME = "paper-figure-reference"
+RECEIPT = ".paper-figure-install.json"
+LIBRARY = "references/案例索引.jsonl"
+RENDERS = "assets/renders/"
+BASE_VIEWS = ("standard", "side", "isometric")
+EXTRA_VIEWS = ("section", "transparent", "exploded")
+# A change in a published image, attribution, source or licence needs explicit review.
+EVIDENCE = "id sha256 licence license_label authors rights doi guide preview url figure_url img".split()
+EVIDENCE_SHA = "ce011079d6d5ad6ff9c3026115830fb0902b2662a03badfc7180ef2ffd74aa45"
+CATALOG_SHA = "2bc246c7d641042cc8c131582a40526b77b64061a7b63acf94eaa8a921165c39"
+PUBLIC_BINARIES = {
+    "references/装置绘图/模板/plate-cell.blend": "06a25c3a03b9ded06d0eeca600dde6b7264c09cf50f09e8d4d6710b35bd5efac",
+    "assets/fonts/NotoSansCJKsc-Regular.otf": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+}
+LICENCES = {
+    "https://creativecommons.org/licenses/by/4.0/": "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/3.0/": "CC BY 3.0",
+    "https://creativecommons.org/licenses/by-nc-nd/4.0/": "CC BY-NC-ND 4.0",
+}
+REQUIRED = {
+    "SKILL.md", "agents/openai.yaml", LIBRARY, "references/README.md",
+    "references/成稿核验.md", "references/专题索引.json", "references/期刊索引.md",
+    "references/装置绘图/README.md", "assets/fonts/LICENSE", "examples/compose-job.json",
+} | set(PUBLIC_BINARIES)
+REQUIRED.update({
+    "scripts/figure.py", "scripts/find_figures.py", "scripts/device_catalog.py",
+    "scripts/device_geometry.py", "scripts/device_library.py", "scripts/device_materials.py",
+    "scripts/figure_edit.py", "scripts/figure_overlay.py", "scripts/science_scene.py",
+    "scripts/figure_compose.py", "scripts/compose_type.py", "scripts/compose_assets.py",
+    "scripts/visible_anchors.py", "scripts/setup_blender.py", "scripts/figure_inspect.py",
+    "scripts/figure_compare.py", "scripts/scene_validation.py", "scripts/render_finish.py",
+    "scripts/figure_replay.py", "scripts/figure_bundle.py", "scripts/device_explode.py",
+})
+REFERENCE_ART = {"references/装置绘图/设备图谱.png", "references/装置绘图/设备图谱.svg"} | {
+    "references/装置绘图/模板/" + name for name in (
+        "assembled.png", "cutaway.png", "exploded.png", "isometric.png", "loop.png",
+        "transparent.png", "cutaway.svg", "isometric.svg", "loop.svg",
+    )
+}
+EXAMPLES = {"examples/" + name for name in (
+    "compose-job.json", "detail-panel.json", "make_edit_example.py", "overlay.json",
+    "render-job.json", "review-example.json", "science-scene.json", "device-library/atlas-60.png",
+    "annotate-job.json", "annotate-source.png", "compose-cell.json",
+)} | {"assets/gallery/" + name for name in (
+    "cell.png", "workflow.png", "annotate.png", "devices.jpg", "views.jpg", "compare.png",
+)}
+TEXT = {".md", ".txt", ".json", ".jsonl", ".py", ".yaml", ".yml", ".svg", ".csv", ".tsv"}
+ALLOWED = {
+    "agents": {".yaml"},
+    "tests": {".py", ".json"},
+    "references": {".md", ".json", ".jsonl"},
+    "assets/fonts": {".txt", ".md", ".json"},
+    "assets/renders": {".png", ".json"},
+}
+PACKAGE_FILES = {"README.md", "CHANGELOG.md", "VERSION", "install.py", "get_skill.py", "requirements.txt",
+                 "SHA256SUMS.txt", "LICENSE", "LICENSE.md", "LICENSE.txt"}
+PRIVATE = re.compile(
+    r"(?i)(?:\b[a-z]:[\\/]+(?:users|documents and settings|[^\\/\s<>]{2,})[\\/]"
+    r"|/(?:users|home|mnt/[a-z])/[^\s/]+/|file:/{2,3}[^/\s]+"
+    r"|-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:gh[pousr]_|github_pat_|sk-)[A-Za-z0-9_-]{25,}"
+    r"|(?:api[_-]?key|access[_-]?token|password)[\"']?\s*[:=]\s*[\"'][A-Za-z0-9_./+=-]{12,}"
+    r"|(?:仅限内部|禁止对外|不得对外)(?:使用|发布|公开)|confidential\s*[-:]\s*internal)"
+)
+DISALLOWED = re.compile(
+    r"(?i)(?:^|/)(?:\.|__pycache__(?:/|$)|node_modules(?:/|$)|"
+    r"(?:private|confidential|secrets?|credentials?|backup|tmp|私密|机密)(?:[-_. /]|$))"
+    r"|(?:[.~]bak|~|\.orig|\.tmp|\.log|\.pyc|\.blend[0-9]+)$"
+)
+LINK = re.compile(r"\]\(\s*<?([^)\s>]+)>?(?:\s+[\"'][^)\n]+[\"'])?\s*\)")
+HEX = re.compile(r"[0-9a-f]{64}")
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def safe_name(name):
+    """Reject traversal and Windows aliases before examining an archive member."""
+    return (isinstance(name, str) and bool(name)
+            and not re.search(r'[\\:<>"|?*\x00-\x1f]', name)
+            and all(s and s not in (".", "..") and not s.endswith((" ", "."))
+                    and not re.fullmatch(r"(?i)(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\..*)?", s)
+                    for s in name.split("/")))
+
+
+def is_link(path):
+    # Windows junctions also redirect outside the verified tree.
+    info = path.lstat()
+    return stat.S_ISLNK(info.st_mode) or bool(getattr(info, "st_file_attributes", 0) & 0x400)
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def parse_json(data):
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            require(key not in result, "duplicate JSON field")
+            result[key] = value
+        return result
+    return json.loads(data, object_pairs_hook=unique)
+
+
+def raise_walk_error(error):
+    raise error
+
+
+def check_png(data, width, height):
+    """Validate chunk CRCs and bounded decompression for the 8-bit render format."""
+    require(data.startswith(b"\x89PNG\r\n\x1a\n"), "invalid PNG signature")
+    require(0 < width <= 8192 and 0 < height <= 8192 and width * height <= 24_000_000,
+            "unsupported image size")
+    offset, payload, stride = 8, bytearray(), None
+    while offset + 12 <= len(data):
+        size, tag = struct.unpack_from(">I4s", data, offset)
+        end = offset + 8 + size
+        require(end + 4 <= len(data), "truncated PNG")
+        require(zlib.crc32(data[offset + 4:end]) == struct.unpack_from(">I", data, end)[0],
+                "PNG chunk checksum mismatch")
+        chunk = data[offset + 8:end]
+        if tag == b"IHDR":
+            require(offset == 8 and size == 13, "bad PNG header")
+            w, h, depth, color, compression, filtering, interlace = struct.unpack(">IIBBBBB", chunk)
+            require((w, h) == (width, height), "PNG dimensions differ from JSON")
+            require(depth == 8 and color == 6 and not (compression or filtering or interlace),
+                    "expected non-interlaced RGBA PNG")
+            stride = width * 4 + 1
+        elif tag in (b"tEXt", b"iTXt"):
+            require(not PRIVATE.search(chunk.decode("utf-8", "replace")), "private PNG metadata")
+        elif tag == b"IDAT":
+            require(stride, "missing PNG header")
+            payload.extend(chunk)
+        elif tag == b"IEND":
+            require(size == 0 and end + 4 == len(data) and payload, "invalid PNG ending")
+            decoder = zlib.decompressobj()
+            pixels = decoder.decompress(payload, stride * height + 1)
+            require(decoder.eof and not decoder.unused_data and len(pixels) == stride * height,
+                    "invalid PNG pixel stream")
+            require(max(pixels[::stride]) <= 4, "invalid PNG row filter")
+            return
+        offset = end + 4
+    raise ValueError("missing PNG end")
+
+
+def catalog(code):
+    # Read only literals. Executing the downloaded device_catalog.py would be unsafe.
+    values = {}
+    for n in ast.parse(code).body:
+        if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name):
+            key = n.targets[0].id
+            if key in ("GROUPS", "PRIORITY"):
+                require(key not in values, "repeated catalog declaration")
+                values[key] = ast.literal_eval(n.value)
+    groups, priority = values["GROUPS"], set(values["PRIORITY"])
+    require(len(groups) == 10 and all(len(row.split()) == 6 for _, row in groups),
+            "expected ten groups of six devices")
+    ids = [item.split(":")[0] for _, row in groups for item in row.split()]
+    require(len(set(ids)) == 60 and len(priority) == 12 and priority <= set(ids),
+            "incorrect device or priority count")
+    identity = "\n".join(sorted(ids)) + "\n\n" + "\n".join(sorted(priority))
+    require(sha(identity.encode()) == CATALOG_SHA, "catalog differs from reviewed device list")
+    return ids, priority
+
+
+class Audit:
+    def __init__(self, source_only=False):
+        self.source_only = source_only
+        self.archive = None
+        self.members = {}
+        self.errors = []
+        self.digests = {}
+        self.normalized = {}
+        self.texts = {}
+        self.counts = Counter(images=0, devices=0, renders=0, links=0, manifest=0)
+        self.licences = Counter()
+
+    def problem(self, name, message):
+        # Report the failing relative file only, never excerpts, credentials or home paths.
+        self.errors.append(f"{'[redacted]' if PRIVATE.search(name) else name}: {message}")
+
+    def index(self, root):
+        names = set()
+
+        def add(name, item, size):
+            require(safe_name(name) and name.casefold() not in names, "unsafe or duplicate path")
+            names.add(name.casefold())
+            require(size <= 128 * 1024**2 and len(names) <= 5000, "package limits exceeded")
+            self.members[name] = item
+            return size
+
+        total = 0
+        if root.is_file():
+            self.archive = zipfile.ZipFile(root)
+            for info in self.archive.infolist():
+                require(info.orig_filename == info.filename, "unsafe ZIP filename normalization")
+                mode = info.external_attr >> 16
+                require(not stat.S_ISLNK(mode) and not info.flag_bits & 1, "linked or encrypted ZIP member")
+                if info.is_dir():
+                    require(safe_name(info.filename[:-1]), "unsafe ZIP directory")
+                    continue
+                total += add(info.filename, info, info.file_size)
+        else:
+            require(root.is_dir(), "directory or ZIP not found")
+            # Detect an installation parent or the release wrapper without scanning other skills.
+            for prefix in ("", f"skills/{NAME}", NAME, f"{NAME}/skills/{NAME}"):
+                candidate = root / prefix
+                if (candidate / "SKILL.md").is_file():
+                    break
+            else:
+                raise ValueError("cannot locate SKILL.md")
+            for ancestor in (candidate, *candidate.parents):
+                require(not is_link(ancestor), "linked skill root")
+                if ancestor == root:
+                    break
+            if prefix.startswith(NAME + "/") and (root / NAME / "SHA256SUMS.txt").is_file():
+                root = root / NAME
+            elif not (root / "SHA256SUMS.txt").is_file():
+                root = candidate
+            staged = (root / "SHA256SUMS.txt").is_file()
+            for directory, dirs, files in os.walk(root, onerror=raise_walk_error):
+                for child in dirs + files:
+                    file = Path(directory) / child
+                    require(not is_link(file), "symbolic links and junctions are not allowed")
+                if not staged and "__pycache__" in dirs:
+                    dirs.remove("__pycache__")
+                for child in files:
+                    file = Path(directory) / child
+                    require(file.is_file(), "non-regular package file")
+                    total += add(file.relative_to(root).as_posix(), file, file.stat().st_size)
+        require(total <= 1024**3, "package larger than 1 GiB")
+        roots = [s[:-len("SKILL.md")] for s in self.members if s.split("/")[-1] == "SKILL.md"]
+        require(len(roots) == 1, "expected one SKILL.md")
+        prefix = roots[0]
+        if prefix.endswith(f"skills/{NAME}/"):
+            wrapper = prefix[:-len(f"skills/{NAME}/")]
+        else:
+            wrapper = prefix
+        require(wrapper.count("/") <= 1 and all(s.startswith(wrapper) for s in self.members),
+                "files outside release root")
+        self.members = {n[len(wrapper):]: item for n, item in self.members.items()}
+        self.prefix = prefix[len(wrapper):]
+        self.files = {n[len(self.prefix):] for n in self.members if n.startswith(self.prefix)}
+        self.staged = bool(self.archive) or "SHA256SUMS.txt" in self.members
+        self.counts["files"] = len(self.members)
+
+    def read(self, name):
+        item = self.members[name]
+        return self.archive.read(item) if self.archive else item.read_bytes()
+
+    def digest(self, name):
+        if name not in self.digests:
+            self.digests[name] = sha(self.read(name))
+        return self.digests[name]
+
+    def skill_text(self, name):
+        return self.texts[self.prefix + name]
+
+    def inspect(self):
+        for rel in sorted((REQUIRED | REFERENCE_ART) - self.files):
+            self.problem(rel, "missing required file")
+        for rel, digest in PUBLIC_BINARIES.items():
+            if rel in self.files and self.digest(self.prefix + rel) != digest:
+                self.problem(rel, "unexpected font or 3D template checksum")
+        for name in sorted(self.members):
+            ext = PurePosixPath(name).suffix.lower()
+            rel = name[len(self.prefix):] if name.startswith(self.prefix) else None
+            if rel == RECEIPT and not self.staged:
+                allowed = True
+            elif rel is not None:
+                group = "/".join(rel.split("/")[:2]) if rel.startswith("assets/") else rel.split("/")[0]
+                allowed = (rel in PUBLIC_BINARIES or rel in REFERENCE_ART or rel in EXAMPLES
+                           or re.fullmatch(r"scripts/[A-Za-z0-9_]+\.py", rel)
+                           or re.fullmatch(r"references/原图/[A-Z0-9]+-\d+\.(?:jpg|png)", rel)
+                           or re.fullmatch(r"references/装置绘图/设备素材/[a-z0-9-]+\.svg", rel)
+                           or rel in ("SKILL.md", "README.md", "LICENSE", "LICENSE.md", "VERSION",
+                                   "requirements.txt", "assets/fonts/LICENSE")
+                           or ext in ALLOWED.get(group, set()))
+            else:
+                folder = name.split("/")[0]
+                allowed = (name in PACKAGE_FILES or ext in {"docs": {".md", ".png", ".svg", ".json"},
+                           "tools": {".py", ".md"}, "tests": {".py", ".json"}}.get(folder, set()))
+            if (not allowed or (rel != RECEIPT and DISALLOWED.search(name)) or PRIVATE.search(name)):
+                self.problem(name, "unexpected file or private filename")
+                continue
+            if ext not in TEXT and not name.endswith(("LICENSE", "VERSION")):
+                continue
+            try:
+                data = self.read(name)
+                text = data.decode("utf-8-sig")
+                if not text.strip() or "\x00" in text:
+                    self.problem(name, "empty or non-text file")
+                if rel == "assets/fonts/LICENSE" and "SIL OPEN FONT LICENSE" not in text.upper():
+                    self.problem(name, "missing font licence text")
+                if PRIVATE.search(text) or ("%" in text and PRIVATE.search(unquote(text))):
+                    self.problem(name, "possible secret, private marker or personal path")
+                self.texts[name] = text
+                self.digests[name] = sha(data)
+                if ext in TEXT - {".csv", ".tsv"} and b"\r\n" in data:
+                    self.normalized[name] = sha(data.replace(b"\r\n", b"\n"))
+                if ext == ".json":
+                    entry = parse_json(text)
+                    if rel == RECEIPT:
+                        require(isinstance(entry, dict) and set(entry) == {"name", "version", "fingerprint"}
+                                and entry["name"] == NAME and isinstance(entry["version"], str)
+                                and entry["version"].strip() and HEX.fullmatch(entry["fingerprint"]),
+                                "invalid install receipt")
+            except (ValueError, TypeError):
+                self.problem(name, "invalid UTF-8, JSON or installation receipt")
+        if not re.search(r"(?m)^name:\s*['\"]?paper-figure-reference['\"]?\s*$",
+                         self.texts.get(self.prefix + "SKILL.md", "")):
+            self.problem("SKILL.md", "incorrect skill name")
+        for name, text in self.texts.items():
+            if not name.endswith(".md"):
+                continue
+            for target in LINK.findall(text):
+                if target.startswith(("https://", "http://", "mailto:", "#")):
+                    continue
+                path = unquote(target.split("#", 1)[0].split("?", 1)[0])
+                dest = posixpath.normpath(posixpath.join(posixpath.dirname(name), path))
+                if self.source_only and dest.startswith(self.prefix + RENDERS):
+                    continue
+                if dest not in self.members and not any(n.startswith(dest + "/") for n in self.members):
+                    self.problem(name, "broken local link" + (f" -> {path}" if safe_name(path) and not PRIVATE.search(path) else ""))
+                self.counts["links"] += 1
+
+    def manifest(self):
+        if RECEIPT in self.files and not self.staged:
+            # Independently reproduce install.py's inventory, including Windows newline rules.
+            files = {}
+            for path in self.files - {RECEIPT}:
+                member = self.prefix + path
+                files[path] = self.normalized.get(member) or self.digest(member)
+            value = sha(json.dumps(files, sort_keys=True, separators=(",", ":")).encode())
+            receipt = parse_json(self.skill_text(RECEIPT))
+            require(value == receipt["fingerprint"], "installed files differ from receipt")
+            self.counts["receipt"] = len(files)
+        name = "SHA256SUMS.txt"
+        if name not in self.members:
+            require(not (self.archive and self.prefix), "full release ZIP is missing SHA256SUMS.txt")
+            return
+        entries = {}
+        for line in self.texts[name].splitlines():
+            match = re.fullmatch(r"([0-9a-f]{64})  (.+)", line)
+            require(match, "malformed SHA256SUMS.txt")
+            digest, path = match.groups()
+            require(safe_name(path) and path not in entries, "unsafe or duplicate entry in manifest")
+            entries[path] = digest
+        for path in sorted((set(self.members) - {name}) ^ set(entries)):
+            self.problem(path, "manifest and actual files differ")
+        for path in sorted(set(entries) & set(self.members)):
+            if entries[path] != self.digest(path):
+                self.problem(path, "release checksum mismatch")
+            else:
+                self.counts["manifest"] += 1
+
+    def references(self):
+        evidence, ids, previews = [], set(), set()
+        for i, line in enumerate(self.skill_text(LIBRARY).splitlines(), 1):
+            try:
+                r = parse_json(line)
+                require(all(r[k] for k in EVIDENCE), "missing reference field")
+                ident = r["id"]
+                require(re.fullmatch(r"[A-Z0-9]+-\d+", ident) and ident not in ids,
+                        "invalid or duplicate reference ID")
+                ids.add(ident)
+                require(r["preview"] in (f"原图/{ident}.png", f"原图/{ident}.jpg")
+                        and r["guide"].startswith("图形分类/") and safe_name(r["guide"]),
+                        "unexpected local reference path")
+                preview = "references/" + r["preview"]
+                previews.add(preview)
+                require(preview in self.files and self.digest(self.prefix + preview) == r["sha256"],
+                        "missing image or SHA-256 mismatch")
+                guide = self.skill_text("references/" + r["guide"])
+                require(ident in guide and r["preview"] in guide, "missing case in classification guide")
+                require(LICENCES.get(r["licence"]) == r["license_label"]
+                        and isinstance(r["authors"], list) and all(isinstance(s, str) and s.strip() for s in r["authors"]),
+                        "invalid licence or attribution")
+                for key in ("url", "figure_url", "img"):
+                    url = urlsplit(r[key])
+                    require(url.scheme == "https" and url.hostname, "invalid reference URL")
+                evidence.append([r[k] for k in EVIDENCE])
+                self.licences[r["license_label"]] += 1
+                self.counts["images"] += 1
+            except (KeyError, TypeError, ValueError, AttributeError) as exc:
+                detail = str(exc) if type(exc) is ValueError and len(str(exc)) < 80 else "invalid record or missing file"
+                self.problem(f"{LIBRARY}:{i}", detail)
+        if previews != {n for n in self.files if n.startswith("references/原图/")}:
+            self.problem(LIBRARY, "unindexed or missing image files")
+        raw = json.dumps(sorted(evidence), ensure_ascii=False, separators=(",", ":")).encode()
+        require(len(evidence) == 191 and sha(raw) == EVIDENCE_SHA,
+                "expected 191 reviewed image, attribution and licence records")
+
+
+    def render(self, stem, device, view):
+        item = parse_json(self.skill_text(stem + ".json"))
+        devices = [item[k] for k in ("device", "device_id") if k in item]
+        require(devices and all(key == device for key in devices) and item["view"] == view,
+                "wrong render device or view")
+        w, h = item["width"], item["height"]
+        require(type(w) is int and type(h) is int, "invalid width or height")
+        limits = item.get("bounds_px", [0, 0, w, h])
+        require(isinstance(limits, list) and len(limits) == 4 and all(type(n) is int for n in limits)
+                and 0 <= limits[0] < limits[2] <= w and 0 <= limits[1] < limits[3] <= h,
+                "invalid render bounds")
+        l, t, r, b = limits
+        parts, ids, visible = item["parts"], set(), 0
+        require(isinstance(parts, list) and parts, "missing parts")
+        for part in parts:
+            ident = part["id"]
+            require(isinstance(ident, str) and ident.strip() and ident not in ids,
+                    "invalid or duplicate part id")
+            ids.add(ident)
+            require(all(isinstance(part[k], str) and part[k].strip() for k in ("label", "visibility")),
+                    "missing part label or visibility")
+            point = part.get("anchor_px")
+            if part["visibility"] == "visible":
+                visible += 1
+                require(point is not None, "visible part without anchor")
+            if point is not None:
+                sides = part.get("side_anchors_px", {})
+                require(isinstance(sides, dict) and set(sides) <= {"left", "right"},
+                        "invalid side anchor keys")
+                for coords in sides.values():
+                    require(isinstance(coords, list) and len(coords) == 2
+                            and all(type(v) in (int, float) and math.isfinite(v) for v in coords)
+                            and l <= coords[0] < r and t <= coords[1] < b, "invalid side anchor")
+                require(isinstance(point, list) and len(point) == 2
+                        and all(type(v) in (int, float) and math.isfinite(v) for v in point),
+                        "invalid pixel anchor")
+                if part["visibility"] == "visible":
+                    require(l <= point[0] < r and t <= point[1] < b
+                            and part.get("in_frame", True) is True, "visible anchor outside frame")
+        require(visible, "render has no visible anchor")
+        png = self.prefix + stem + ".png"
+        data = self.read(png)
+        self.digests[png] = sha(data)
+        hashes = [item[k] for k in ("sha256", "png_sha256") if k in item]
+        require(hashes and all(h == self.digests[png] for h in hashes), "render SHA-256 mismatch")
+        check_png(data, w, h)
+        self.counts["renders"] += 1
+
+    def renders(self):
+        ids, priority = catalog(self.skill_text("scripts/device_catalog.py"))
+        self.counts["devices"] = len(ids)
+        self.counts["priority"] = len(priority)
+        expected = set()
+        missing = []
+        for device in ids:
+            for view in BASE_VIEWS + (EXTRA_VIEWS if device in priority else ()):
+                stem = f"{RENDERS}{device}/{view}"
+                pair = {stem + ".json", stem + ".png"}
+                expected.update(pair)
+                if self.source_only and not pair & self.files:
+                    continue
+                if not pair <= self.files:
+                    missing.append(stem)
+                    continue
+                try:
+                    self.render(stem, device, view)
+                except (ValueError, TypeError, KeyError, AttributeError, OverflowError, zlib.error) as exc:
+                    detail = str(exc) if type(exc) is ValueError else "bad metadata or PNG"
+                    self.problem(stem, detail)
+        if missing:
+            self.problem(RENDERS, f"missing {len(missing)} PNG/JSON pairs, first {missing[0]}")
+        for name in sorted(n for n in self.files if n.startswith(RENDERS) and n not in expected):
+            self.problem(name, "unexpected render device, view or file")
+        if not self.source_only and self.counts["renders"] != 216:
+            self.problem(RENDERS, "expected 216 verified render pairs")
+
+    def run(self, root):
+        try:
+            self.index(root)
+            self.inspect()
+            for action in (self.references, self.renders, self.manifest):
+                try:
+                    action()
+                except (ValueError, KeyError, TypeError, SyntaxError, AttributeError) as exc:
+                    detail = str(exc) if type(exc) is ValueError else "invalid structure or missing file"
+                    self.problem(action.__name__, detail)
+        except (OSError, ValueError, RuntimeError, OverflowError, zipfile.BadZipFile, zlib.error,
+                TypeError, KeyError, AttributeError, EOFError) as exc:
+            self.problem("package", str(exc) if type(exc) is ValueError else type(exc).__name__)
+        finally:
+            if self.archive:
+                self.archive.close()
+        return {
+            "ok": not self.errors, "mode": "source-only" if self.source_only else "release",
+            "counts": dict(self.counts), "licences": dict(self.licences), "errors": self.errors,
+        }
+
+
+def main(argv=None):
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("root", type=Path, help="installed skill, repository, release directory or ZIP")
+    cli.add_argument("--source-only", action="store_true",
+                     help="allow absent generated assets in source, still check any included render pairs")
+    cli.add_argument("--json", action="store_true", help="machine-readable result on stdout")
+    args = cli.parse_args(argv)
+    result = Audit(args.source_only).run(args.root)
+    if args.json:
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+    else:
+        print(("PASS" if result["ok"] else "FAIL"), result["mode"],
+              *[f"{k}={v}" for k, v in result["counts"].items()])
+        for err in result["errors"][:30]:
+            print("-", err)
+        if len(result["errors"]) > 30:
+            print("Use --json for all errors.")
+    return 0 if result["ok"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,5 +1,21 @@
 # Same-canvas figure editing
 
+## 先测量原图
+
+在技能根目录运行，路径替换成当前任务的原图和新目录。仅在确认底部旧图例有几行时添加 `--footer-lines`，参数是旧行数，和图例条数无关。以下用两行旧图例举例。
+
+```sh
+python -B -X utf8 scripts/figure.py inspect --source "source.png" --footer-lines 2 --outdir measurement
+```
+
+读 `inspect.json` 和 `rulers.png`。标尺标的是原图像素，预览图可能缩小。没有指定行数或候选区域检查未通过时，只做测量。通过时还可查看原尺寸的 `footer-preview.png` 和 `draft.json`。橙框标出候选范围，深色像素行和留白无法证明这块区域仅有旧文字。工具不做 OCR，不将图片发往网络。
+
+1. 对照原图和经作者确认的名称表核对每一个编号。确认候选框完全包含旧图例、背景为白色，且不含装置、图线、数据和比例尺。没有证据时保留测量结果，说明缺少哪些资料。
+2. 有证据后，在草稿中填写 `apparatus_bbox`、`labels`、`language` 和 `legend_panel.reference`，再将 `confirmed_text_only` 改为 `true`。按[公开样例](../examples/annotate-job.json)的字段填写，按实际像素调整 `regions` 和 `legend_rect`。保留 `source_sha256`，运行前会复核原文件。换原图后重新测量。
+3. 运行 `python -B -X utf8 scripts/figure.py annotate --job measurement/draft.json --outdir corrected`。核对成图及保护区像素，再用 `python -B -X utf8 scripts/figure.py check --bundle corrected` 独立复核。复核的退出码 2 表示仍需人工确认。不要把测量预览或草稿作为成品交付。
+
+## Editing contract
+
 Use this workflow for a real uploaded, oriented PNG/JPEG. Do not redraw an apparatus to change a legend. The older `figure_overlay.py` deliberately grows the canvas; it is not the same as local same-canvas editing.
 
 ```sh

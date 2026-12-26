@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 3200,
+  "height": 2560,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.41047680377960205,
+    -0.8377077579498291,
+    0.36021435260772705
+  ],
+  "parts": [
+    {
+      "id": "tapered_wall",
+      "label": "tapered wall",
+      "material": "graphite",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          757.32,
+          1240.6
+        ],
+        "right": [
+          2314.34,
+          1240.6
+        ]
+      },
+      "anchor_world": [
+        -0.2611477,
+        0.5327473,
+        0.7745299
+      ],
+      "anchor_px": [
+        1535.83,
+        1240.6
+      ],
+      "sampled_clearance_px": 64.0
+    },
+    {
+      "id": "solid_floor",
+      "label": "solid floor",
+      "material": "graphite",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0740702,
+        -0.1511636,
+        0.1700001
+      ],
+      "anchor_px": [
+        1535.93,
+        2135.3
+      ],
+      "sampled_clearance_px": 64.0
+    },
+    {
+      "id": "rim",
+      "label": "rim",
+      "material": "graphite",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          629.29,
+          457.02
+        ],
+        "right": [
+          2461.7,
+          457.02
+        ]
+      },
+      "anchor_world": [
+        -0.0698297,
+        0.7366834,
+        1.7356279
+      ],
+      "anchor_px": [
+        1814.96,
+        245.66
+      ],
+      "sampled_clearance_px": 64.0
+    },
+    {
+      "id": "foot_ring",
+      "label": "foot ring",
+      "material": "graphite",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -4.2e-05,
+        0.032611,
+        0.05
+      ],
+      "anchor_px": [
+        1551.2,
+        2178.79
+      ],
+      "sampled_clearance_px": null
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "section",
+  "alpha": true,
+  "device": "graphite_cup",
+  "name": "石墨坩埚",
+  "view": "section",
+  "samples": 12,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "d5d0c3ebf56cb9f358840954b52612832cbc54a34c5796a1488ed2461bed53d2",
+  "scene_sha256": "1a9359c0c8c81f5c829d4c446ca0b59a079ddb79819e8dc5a73eb4410245382d",
+  "bounds_px": [
+    574,
+    121,
+    2624,
+    2439
+  ]
+}

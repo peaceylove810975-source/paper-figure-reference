@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.5773502588272095,
+    -0.5773502588272095,
+    0.5773502588272095
+  ],
+  "parts": [
+    {
+      "id": "base",
+      "label": "base",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.04,
+        -0.04,
+        0.0799999
+      ],
+      "anchor_px": [
+        800.0,
+        819.56
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "saddle_0",
+      "label": "saddle 0",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.6499996,
+        -0.3103819,
+        0.4158964
+      ],
+      "anchor_px": [
+        534.63,
+        645.44
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "saddle_1",
+      "label": "saddle 1",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.9900007,
+        -0.1700001,
+        0.2835574
+      ],
+      "anchor_px": [
+        1026.58,
+        926.9
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "mill_jar",
+      "label": "mill jar",
+      "material": "stainless_steel",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          363.36,
+          465.4
+        ],
+        "right": [
+          1091.09,
+          383.06
+        ]
+      },
+      "anchor_world": [
+        0.452548,
+        -0.452548,
+        1.6025481
+      ],
+      "anchor_px": [
+        800.0,
+        465.4
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "drive_belt",
+      "label": "drive belt",
+      "material": "rubber",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.1757426,
+        -0.4472728,
+        1.6485705
+      ],
+      "anchor_px": [
+        1001.29,
+        565.24
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "grinding_media_0",
+      "label": "grinding media 0",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.47,
+        0.27,
+        0.98
+      ],
+      "anchor_px": [
+        744.74,
+        401.58
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "grinding_media_1",
+      "label": "grinding media 1",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.23,
+        0.083435,
+        1.2367851
+      ],
+      "anchor_px": [
+        759.5,
+        387.7
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "grinding_media_2",
+      "label": "grinding media 2",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.01,
+        -0.218435,
+        1.138702
+      ],
+      "anchor_px": [
+        742.41,
+        505.45
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "grinding_media_3",
+      "label": "grinding media 3",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.25,
+        -0.218435,
+        0.821298
+      ],
+      "anchor_px": [
+        808.72,
+        645.0
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "grinding_media_4",
+      "label": "grinding media 4",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.49,
+        0.083435,
+        0.723215
+      ],
+      "anchor_px": [
+        958.45,
+        666.43
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "jar_lid",
+      "label": "jar lid",
+      "material": "aluminum",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.2749996,
+        -0.241518,
+        1.3628092
+      ],
+      "anchor_px": [
+        1085.57,
+        639.43
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "jar_end",
+      "label": "jar end",
+      "material": "aluminum",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.067102,
+        -0.5712008,
+        1.4382997
+      ],
+      "anchor_px": [
+        347.31,
+        294.3
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "clasp_0",
+      "label": "clasp 0",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.1599998,
+        -0.691,
+        1.1804199
+      ],
+      "anchor_px": [
+        929.59,
+        750.99
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "clasp_1",
+      "label": "clasp 1",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.29,
+        0.6270823,
+        1.2223783
+      ],
+      "anchor_px": [
+        1329.72,
+        548.06
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "lid_grip",
+      "label": "lid grip",
+      "material": "powder_coated_metal",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.3750005,
+        -0.0500002,
+        1.1999998
+      ],
+      "anchor_px": [
+        1166.12,
+        676.78
+      ],
+      "sampled_clearance_px": 32.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "ball_mill",
+  "name": "球磨机",
+  "view": "isometric",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "94316bb33d19ea88ac470ca7968ffbab8c52b7de2b342e869ec69cc9761e89c0",
+  "scene_sha256": "12982817bc9b67175f06a63a809b03174d70ca4e20f7d0a257e14fcccd6f144f",
+  "bounds_px": [
+    129,
+    60,
+    1471,
+    1219
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "source": "annotate-source.png",
+  "mode": "preserve",
+  "restore": "legend_panel",
+  "regions": [
+    [
+      75,
+      1536,
+      2325,
+      1900
+    ]
+  ],
+  "apparatus_bbox": [
+    320,
+    60,
+    2080,
+    1470
+  ],
+  "legend_panel": {
+    "confirmed_text_only": true,
+    "old_row_count": 2,
+    "color": "#ffffff",
+    "reference": "Original public illustration. Only two rows of English names appear below the pale rule."
+  },
+  "legend_rect": [
+    95,
+    1550,
+    2305,
+    1885
+  ],
+  "layout": "two_rows",
+  "language": "zh",
+  "style": {
+    "font_size": 55,
+    "minimum_font_size": 48,
+    "color": "#173b49"
+  },
+  "labels": [
+    {
+      "id": 1,
+      "component": "motor",
+      "zh": "驱动电机",
+      "en": "Drive",
+      "anchor": [
+        1114,
+        192
+      ]
+    },
+    {
+      "id": 2,
+      "component": "inlet",
+      "zh": "进料口",
+      "en": "Feed",
+      "anchor": [
+        869,
+        326
+      ]
+    },
+    {
+      "id": 3,
+      "component": "flange",
+      "zh": "法兰",
+      "en": "Flange",
+      "anchor": [
+        785,
+        538
+      ]
+    },
+    {
+      "id": 4,
+      "component": "probe",
+      "zh": "测温探头",
+      "en": "Probe",
+      "anchor": [
+        958,
+        826
+      ]
+    },
+    {
+      "id": 5,
+      "component": "jacket",
+      "zh": "换热夹套",
+      "en": "Jacket",
+      "anchor": [
+        792,
+        979
+      ]
+    },
+    {
+      "id": 6,
+      "component": "impeller",
+      "zh": "搅拌桨",
+      "en": "Impeller",
+      "anchor": [
+        1066,
+        1147
+      ]
+    },
+    {
+      "id": 7,
+      "component": "vent",
+      "zh": "排气口",
+      "en": "Vent",
+      "anchor": [
+        1529,
+        286
+      ]
+    },
+    {
+      "id": 8,
+      "component": "cover",
+      "zh": "釜盖",
+      "en": "Lid",
+      "anchor": [
+        1421,
+        439
+      ]
+    },
+    {
+      "id": 9,
+      "component": "shaft",
+      "zh": "转轴",
+      "en": "Shaft",
+      "anchor": [
+        1200,
+        706
+      ]
+    },
+    {
+      "id": 10,
+      "component": "liquid",
+      "zh": "液相",
+      "en": "Liquid",
+      "anchor": [
+        1409,
+        946
+      ]
+    },
+    {
+      "id": 11,
+      "component": "drain",
+      "zh": "排液口",
+      "en": "Drain",
+      "anchor": [
+        1200,
+        1394
+      ]
+    }
+  ]
+}

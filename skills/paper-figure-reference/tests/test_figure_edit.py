@@ -1,4 +1,6 @@
 import hashlib
+import importlib.util
+import math
 import json
 from pathlib import Path
 import shutil
@@ -7,7 +9,7 @@ import sys
 import tempfile
 import unittest
 from xml.etree import ElementTree as ET
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageFont
 
 SKILL=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(SKILL/"examples"))
@@ -111,11 +113,17 @@ class SameCanvasTests(unittest.TestCase):
         self.assertEqual(q["apparatus"]["margins_ltrb_px"],[480,90,450,230])
         self.assertTrue(any(n.get("id")=="detail-inset" for n in ET.parse(d/"figure.svg").findall(".//{*}image")))
 
-    @unittest.skipUnless(shutil.which("inkscape"),"Independent SVG renderer not installed")
+    @unittest.skipUnless(shutil.which("inkscape") or importlib.util.find_spec("resvg_py"),"Independent SVG renderer not installed")
     def test_12_independent_svg_render_protected_pixels(self):
         r,d=self.run_job(); self.assertEqual(r.returncode,0,r.stderr)
-        p=subprocess.run(["inkscape",str(d/"figure.svg"),"--export-filename="+str(d/"svg-test.png")],capture_output=True,text=True)
-        self.assertEqual(p.returncode,0,p.stderr)
+        if shutil.which("inkscape"):
+            p=subprocess.run(["inkscape",str(d/"figure.svg"),"--export-filename="+str(d/"svg-test.png")],capture_output=True,text=True)
+            self.assertEqual(p.returncode,0,p.stderr)
+        else:
+            from resvg_py import svg_to_bytes
+            font = SKILL/"assets/fonts/NotoSansCJKsc-Regular.otf"
+            (d/"svg-test.png").write_bytes(bytes(svg_to_bytes(svg_path=str(d/"figure.svg"),
+                font_files=[str(font)], skip_system_fonts=True, font_family="Noto Sans CJK SC")))
         im=Image.open(d/"svg-test.png").convert("RGB"); orig=Image.open(self.d/"flat.png").convert("RGB")
         self.assertEqual(im.crop((0,0,1500,660)).tobytes(),orig.crop((0,0,1500,660)).tobytes())
         self.assertNotEqual(im.crop((0,660,1500,830)).tobytes(),orig.crop((0,660,1500,830)).tobytes())
@@ -128,7 +136,18 @@ class SameCanvasTests(unittest.TestCase):
         q=json.loads((d/"edit-check.json").read_text());self.assertIn("not_recovered",q["footer_review"]["status"])
         self.assertEqual(q["outside_changed_pixels"],0)
         self.assertIn("MANUAL FOOTER REVIEW",(d/"check.md").read_text())
-        s=ET.parse(d/"annotations.svg");tx=s.findall(".//{*}text");self.assertEqual(tx[0].get("x"),tx[6].get("x"));self.assertNotEqual(tx[1].get("x"),tx[7].get("x"))
+        tx=ET.parse(d/"annotations.svg").findall(".//{*}text")
+        self.assertEqual(len(tx),11)
+        self.assertEqual(tx[0].get("x"),tx[6].get("x"))
+        self.assertLess(int(tx[0].get("y")),int(tx[6].get("y")))
+        # Measure every gap, since two different labels can have the same advance.
+        font=ImageFont.truetype(str(SKILL/"assets/fonts/NotoSansCJKsc-Regular.otf"),q["font_px"])
+        self.assertEqual(font.getname()[0],q["font_family"])
+        for row in [tx[:6],tx[6:]]:
+            self.assertEqual(len({t.get("y") for t in row}),1)
+            for a,b in zip(row,row[1:]):
+                self.assertEqual(int(b.get("x"))-int(a.get("x")),
+                                 math.ceil(font.getlength(a.text))+max(8,q["font_px"]))
         r,d=self.run_job("footer",legend_panel={**spec,"old_row_count":4});self.assertNotEqual(r.returncode,0);self.assertFalse(d.exists())
 
     def test_14_missing_font_is_not_passed(self):

@@ -1,0 +1,33 @@
+{
+  "size": [3600, 1380],
+  "font_size": 68,
+  "language": "bilingual",
+  "evidence": "合成的气路排版示例。仅示意流量控制器出口至管式炉入口、管式炉出口至分析仪采样口的关系，实际装置需按实验记录重设。",
+  "devices": [
+    {
+      "id": "controller",
+      "device": "mass_flow",
+      "view": "standard",
+      "box": [40, 40, 940, 990],
+      "caption": {"zh": "质量流量控制器", "en": "Mass flow controller", "at": [510, 1160]}
+    },
+    {
+      "id": "furnace",
+      "device": "tube_furnace",
+      "view": "section",
+      "box": [1000, 0, 1600, 1050],
+      "caption": {"zh": "管式炉", "en": "Tube furnace", "at": [1800, 1160]}
+    },
+    {
+      "id": "detector",
+      "device": "analyzer",
+      "view": "standard",
+      "box": [2620, 40, 940, 990],
+      "caption": {"zh": "在线分析仪", "en": "Online analyzer", "at": [3090, 1160]}
+    }
+  ],
+  "links": [
+    {"from": "controller.outlet", "to": "furnace.gas_in", "kind": "flow"},
+    {"from": "furnace.gas_out", "to": "detector.sample_in", "kind": "flow"}
+  ]
+}

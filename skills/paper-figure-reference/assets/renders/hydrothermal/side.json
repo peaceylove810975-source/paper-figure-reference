@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.0,
+    -0.9998000264167786,
+    0.019996000453829765
+  ],
+  "parts": [
+    {
+      "id": "vessel_wall",
+      "label": "vessel wall",
+      "material": "stainless_steel",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          465.5,
+          730.24
+        ],
+        "right": [
+          1134.5,
+          730.24
+        ]
+      },
+      "anchor_world": [
+        0.0,
+        -0.7299995,
+        1.0445998
+      ],
+      "anchor_px": [
+        800.0,
+        730.24
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "bottom_head",
+      "label": "bottom head",
+      "material": "stainless_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.6488085,
+        0.1104859
+      ],
+      "anchor_px": [
+        800.0,
+        1181.17
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "removable_cover",
+      "label": "removable cover",
+      "material": "stainless_steel",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.7800007,
+        1.9431721
+      ],
+      "anchor_px": [
+        800.0,
+        296.19
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "liner",
+      "label": "liner",
+      "material": "ptfe",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        0.0,
+        0.98
+      ],
+      "anchor_px": [
+        800.0,
+        754.42
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "compression_cap",
+      "label": "compression cap",
+      "material": "brushed_steel",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.8100004,
+        2.1662002
+      ],
+      "anchor_px": [
+        800.0,
+        188.63
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "cap_bolt_0",
+      "label": "cap bolt 0",
+      "material": "stainless_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.63,
+        -0.085,
+        2.3599346
+      ],
+      "anchor_px": [
+        1104.72,
+        87.93
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "cap_bolt_1",
+      "label": "cap bolt 1",
+      "material": "stainless_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        0.5450001,
+        2.3888752
+      ],
+      "anchor_px": [
+        800.0,
+        67.84
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "cap_bolt_2",
+      "label": "cap bolt 2",
+      "material": "stainless_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.63,
+        -0.085,
+        2.3599346
+      ],
+      "anchor_px": [
+        495.28,
+        87.93
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "cap_bolt_3",
+      "label": "cap bolt 3",
+      "material": "stainless_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.7150006,
+        2.3599343
+      ],
+      "anchor_px": [
+        800.0,
+        94.02
+      ],
+      "sampled_clearance_px": 20.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "hydrothermal",
+  "name": "水热反应釜",
+  "view": "side",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "95602f2b970eb20f2d3ae3739ea3648f88940391a97d73d5c9ce0d05366c6d35",
+  "scene_sha256": "d19da2fe72be3324a4c88c3927380b4b91bda0c1d561326c10ba9f17fb391236",
+  "bounds_px": [
+    407,
+    60,
+    1193,
+    1220
+  ]
+}

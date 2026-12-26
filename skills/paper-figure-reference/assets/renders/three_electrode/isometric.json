@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.5773502588272095,
+    -0.5773502588272095,
+    0.5773502588272095
+  ],
+  "parts": [
+    {
+      "id": "vessel_wall",
+      "label": "vessel wall",
+      "material": "glass",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          409.66,
+          721.04
+        ],
+        "right": [
+          1170.5,
+          721.04
+        ]
+      },
+      "anchor_world": [
+        0.5868988,
+        -0.5868993,
+        1.30124
+      ],
+      "anchor_px": [
+        790.08,
+        772.66
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "bottom_head",
+      "label": "bottom head",
+      "material": "glass",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.4414921,
+        -0.6882319,
+        0.1800003
+      ],
+      "anchor_px": [
+        705.67,
+        1206.87
+      ],
+      "sampled_clearance_px": 0.0
+    },
+    {
+      "id": "removable_cover",
+      "label": "removable cover",
+      "material": "glass",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.1973934,
+        -0.1973939,
+        1.6199994
+      ],
+      "anchor_px": [
+        790.08,
+        492.88
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "electrode_0",
+      "label": "electrode 0",
+      "material": "graphite",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.3492913,
+        -0.0707092,
+        1.9109364
+      ],
+      "anchor_px": [
+        646.4,
+        244.95
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "electrode_1",
+      "label": "electrode 1",
+      "material": "platinum",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0707111,
+        -0.0707116,
+        1.9109392
+      ],
+      "anchor_px": [
+        790.08,
+        327.91
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "electrode_2",
+      "label": "electrode 2",
+      "material": "quartz",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.4907141,
+        -0.0707145,
+        1.9109421
+      ],
+      "anchor_px": [
+        933.76,
+        410.86
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "purge",
+      "label": "purge",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.0221858,
+        -0.0695086,
+        0.517097
+      ],
+      "anchor_px": [
+        1115.99,
+        1066.2
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "purge_lip",
+      "label": "purge lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.1900001,
+        -0.0780969,
+        0.4408069
+      ],
+      "anchor_px": [
+        1170.46,
+        1131.17
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "insulator_0",
+      "label": "insulator 0",
+      "material": "ptfe",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.3089838,
+        -0.1110158,
+        1.7340555
+      ],
+      "anchor_px": [
+        646.4,
+        330.75
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "wire_terminal_0",
+      "label": "wire terminal 0",
+      "material": "copper",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.3436332,
+        -0.0763679,
+        2.2163677
+      ],
+      "anchor_px": [
+        646.4,
+        126.53
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "insulator_1",
+      "label": "insulator 1",
+      "material": "ptfe",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.1110153,
+        -0.1110158,
+        1.734055
+      ],
+      "anchor_px": [
+        790.08,
+        413.7
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "wire_terminal_1",
+      "label": "wire terminal 1",
+      "material": "copper",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0763674,
+        -0.0763679,
+        2.2163677
+      ],
+      "anchor_px": [
+        790.08,
+        209.49
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "insulator_2",
+      "label": "insulator 2",
+      "material": "ptfe",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.5310149,
+        -0.1110153,
+        1.734055
+      ],
+      "anchor_px": [
+        933.76,
+        496.66
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "wire_terminal_2",
+      "label": "wire terminal 2",
+      "material": "copper",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.4963679,
+        -0.0763683,
+        2.2163687
+      ],
+      "anchor_px": [
+        933.76,
+        292.44
+      ],
+      "sampled_clearance_px": 32.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "three_electrode",
+  "name": "三电极电解池",
+  "view": "isometric",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "0ae926ef5e2e9a34cf5dbff13776fdfa6a57838415bfd5adbe8c2ff07f22f49b",
+  "scene_sha256": "43e0da58e9a24d2b42a30fb22739a7f5cf1b890aa97cc20740fd7b91f5f87b32",
+  "bounds_px": [
+    363,
+    61,
+    1236,
+    1220
+  ]
+}

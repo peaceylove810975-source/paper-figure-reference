@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.0,
+    -0.9998000264167786,
+    0.019996000453829765
+  ],
+  "parts": [
+    {
+      "id": "base_unit_floor",
+      "label": "base unit floor",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.0,
+        -0.77,
+        0.024995
+      ],
+      "anchor_px": [
+        800.0,
+        967.46
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "base_unit_back",
+      "label": "base unit back",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        0.748875,
+        0.346125
+      ],
+      "anchor_px": [
+        800.0,
+        719.23
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "base_unit_l",
+      "label": "base unit l",
+      "material": "powder_coated_metal",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.003875,
+        0.0,
+        0.346125
+      ],
+      "anchor_px": [
+        90.94,
+        729.81
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "base_unit_r",
+      "label": "base unit r",
+      "material": "powder_coated_metal",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.003875,
+        0.0,
+        0.346125
+      ],
+      "anchor_px": [
+        1509.06,
+        729.81
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "base_unit_front",
+      "label": "base unit front",
+      "material": "powder_coated_metal",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.1078947,
+        -0.7700005,
+        0.3465475
+      ],
+      "anchor_px": [
+        876.21,
+        740.39
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "ceramic_top",
+      "label": "ceramic top",
+      "material": "alumina",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.7799997,
+        0.7805999
+      ],
+      "anchor_px": [
+        800.0,
+        434.01
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "stir_bar",
+      "label": "stir bar",
+      "material": "ptfe",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.0719538,
+        0.891439
+      ],
+      "anchor_px": [
+        800.0,
+        345.73
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "speed_knob",
+      "label": "speed knob",
+      "material": "plastic",
+      "role": "control",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.5542105,
+        -0.9200001,
+        0.2899339
+      ],
+      "anchor_px": [
+        1191.45,
+        782.48
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "spindle",
+      "label": "spindle",
+      "material": "brushed_steel",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        0.0,
+        0.203625
+      ],
+      "anchor_px": [
+        800.0,
+        830.44
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "motor_magnet",
+      "label": "motor magnet",
+      "material": "graphite",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        0.0,
+        0.43
+      ],
+      "anchor_px": [
+        800.0,
+        670.58
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "deck",
+      "label": "deck",
+      "material": "powder_coated_metal",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.8631579,
+        -0.7700005,
+        0.6953999
+      ],
+      "anchor_px": [
+        190.33,
+        494.03
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "readout",
+      "label": "readout",
+      "material": "graphite",
+      "role": "control",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.32,
+        -0.8035002,
+        0.31041
+      ],
+      "anchor_px": [
+        573.98,
+        766.38
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "index_mark",
+      "label": "index mark",
+      "material": "alumina",
+      "role": "mark",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.6,
+        -0.9359951,
+        0.3662399
+      ],
+      "anchor_px": [
+        1223.79,
+        728.82
+      ],
+      "sampled_clearance_px": 8.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "stir_plate",
+  "name": "磁力搅拌器",
+  "view": "side",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "27f8ca8155a26b8063875faa72b8afe5fc160e36a26a6a4a9435c1c1fc9ae112",
+  "scene_sha256": "ca7bd52f02157734b34b067f5f7318f80114f3a68a6fb5baa0dc7f78e709ea36",
+  "bounds_px": [
+    75,
+    294,
+    1525,
+    987
+  ]
+}

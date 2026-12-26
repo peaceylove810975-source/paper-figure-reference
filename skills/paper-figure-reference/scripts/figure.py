@@ -1,18 +1,25 @@
 #!/usr/bin/env python3
 """Local entry point for a scientific drawing job; no model or service calls."""
 import argparse
+import hashlib
 import importlib.util
 import io
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-from figure_workflow import labels_from_scene, probe, review
-
+# Also work under isolated Python (-I), which omits the script's own directory.
 HERE = Path(__file__).resolve().parent
+if __name__ == "__main__" and str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+from figure_workflow import labels_from_scene, probe, review
+ASSETS = HERE.parent / "assets"
+CJK = ASSETS / "fonts" / "NotoSansCJKsc-Regular.otf"
 
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
@@ -26,7 +33,8 @@ def render_svg(svg, png):
         raise FileExistsError(png)
     if importlib.util.find_spec("resvg_py") is not None:
         from resvg_py import svg_to_bytes
-        encoded = svg_to_bytes(svg_path=str(svg))
+        options = {"font_files": [str(CJK)], "font_family": "Noto Sans CJK SC"} if CJK.is_file() else {}
+        encoded = svg_to_bytes(svg_path=str(svg), **options)
         if not bytes(encoded).startswith(b"\x89PNG\r\n\x1a\n"):
             raise ValueError("resvg 没有返回 PNG")
         png.write_bytes(bytes(encoded))
@@ -40,13 +48,93 @@ def render_svg(svg, png):
         return "Inkscape"
     raise ValueError("未找到 resvg-py 或 Inkscape；不能声称已导出高清 PNG")
 
-def doctor(folder):
-    caps = probe("rebuild", "scene")
+def windows_memory():
+    """Read a local snapshot. Never change paging, application or system settings."""
+    if sys.platform != "win32":
+        return None
+    import ctypes as ct
+
+    class Status(ct.Structure):
+        _fields_ = [("length", ct.c_uint32), ("load", ct.c_uint32)] + [
+            (name, ct.c_uint64) for name in
+            ("total", "available", "limit", "commit_free", "virtual", "address_free", "extended")]
+
+    status = Status()
+    status.length = ct.sizeof(status)
+    if not ct.windll.kernel32.GlobalMemoryStatusEx(ct.byref(status)):
+        return None
+    return {"physical_total_mib": status.total // 2**20,
+            "physical_available_mib": status.available // 2**20,
+            "commit_available_mib": status.commit_free // 2**20,
+            "note": "当前进程可用的提交额度受系统负载影响。此数值与空闲物理内存、可用磁盘空间分别计量。"}
+
+
+def check_atlas(root, verify=False):
+    """Check published pairs by device and view. Optional digest check needs no Pillow."""
+    from device_catalog import INDEX, PRIORITY
+    base = ("standard", "side", "isometric")
+    detail = ("section", "transparent", "exploded")
+    expected = {key + "/" + view for key in INDEX
+                for view in (base + detail if key in PRIORITY else base)}
+    found = {f.relative_to(root).as_posix() for f in root.glob("*/*") if f.is_file()}
+    paired = {stem for stem in expected if stem+".json" in found and stem+".png" in found}
+    unexpected = sorted(found - {stem+ext for stem in expected for ext in (".json",".png")})
+    missing = sorted(expected - paired)
+    broken = []
+    partial = sorted(x for x in missing if x+".json" in found or x+".png" in found)
+    if verify:
+        for stem in sorted(paired):
+            try:
+                key, view = stem.split("/")
+                path, sidecar = root / (stem+".png"), root / (stem+".json")
+                if (path.is_symlink() or sidecar.is_symlink() or path.parent.is_symlink() or
+                        sidecar.stat().st_size > 4*1024**2 or path.stat().st_size > 64*1024**2):
+                    raise ValueError("unexpected asset path or size")
+                item = read_json(sidecar)
+                w, h = (3200,2560) if view == "section" else (1600,1280)
+                if (item["device"],item["view"],item["width"],item["height"]) != (key,view,w,h):
+                    raise ValueError("metadata mismatch")
+                if not item["parts"] or item["renderer"] != "Cycles":
+                    raise ValueError("incomplete Blender metadata")
+                data = path.read_bytes()
+                if (data[:8] != b"\x89PNG\r\n\x1a\n" or data[16:24] != w.to_bytes(4,"big")+h.to_bytes(4,"big")
+                        or hashlib.sha256(data).hexdigest() != item["sha256"]):
+                    raise ValueError("PNG or checksum mismatch")
+            except (OSError, TypeError, KeyError, ValueError, RecursionError):
+                broken.append(stem)
+    if broken or unexpected or partial:
+        status = "invalid"
+    elif missing:
+        status = "partial" if paired else "missing"
+    else:
+        status = "verified" if verify else "present"
+    return {"status":status, "expected":len(expected), "paired":len(paired),
+            "verified":len(paired)-len(broken) if verify else None,
+            "missing_pairs":missing, "incomplete_pairs":partial, "invalid_pairs":broken,
+            "unexpected":unexpected,
+            "next":("预渲染 PNG 与记录匹配。请核对实验结构。"
+                    if status == "verified" else "可用 doctor --verify-assets 复核 PNG 与摘要。"
+                    if status == "present" else
+                    "核对当前技能目录和完整发布包。高质量组合请加 --require-renders。")}
+
+
+def doctor(folder, blender_path=None, verify_assets=False):
+    caps = probe("rebuild", "scene", blender_path)
+    from importlib import metadata
+    caps["packages"] = {}
+    for package in ("Pillow", "resvg-py"):
+        try:
+            caps["packages"][package] = metadata.version(package)
+        except (metadata.PackageNotFoundError, OSError, ValueError):
+            caps["packages"][package] = None
+    memory = windows_memory()
+    if memory is not None:
+        caps["memory_snapshot"] = memory
     with TemporaryDirectory(prefix=".figure-probe-", dir=folder) as temp:
         scratch = Path(temp)
         test = scratch / "write-check.txt"
         test.write_text("figure", encoding="utf-8")
-        caps["write_readback"] = test.read_text() == "figure"
+        caps["write_readback"] = test.read_text(encoding="utf-8") == "figure"
         try:
             from PIL import Image
             buf = io.BytesIO()
@@ -77,6 +165,28 @@ def doctor(folder):
         caps["chinese_final_glyphs"] = "unverified"
     caps["client_skill_activation"] = "unverified"
     caps["net_required_by_core"] = False
+    caps["bundled_cjk"] = CJK.is_file()
+    if CJK.is_file():
+        caps["chinese_font_candidates"] = ["Noto Sans CJK SC", *caps.get("chinese_font_candidates", [])]
+    caps["atlas"] = check_atlas(ASSETS/"renders", verify_assets)
+    caps["render_asset_pairs"] = caps["atlas"]["paired"]
+    caps["requires_blender"] = {"demo": False, "inspect": False, "annotate": False, "compose": False,
+                                "compare": False, "validate-scene": False, "render": True}
+    caps["render_route"] = caps.pop("route")
+    if caps["atlas"]["status"] == "invalid":
+        caps["route"] = "inspect-assets"
+    else:
+        caps["route"] = "compose-offline-3d" if caps["render_asset_pairs"] else "compose-vector"
+    caps["available"] = {
+        "compose_svg": True,
+        "compose_png": caps["svg_render"]["status"] == "verified" and
+                       caps["svg_render"]["engine"] == "resvg-py" and caps["image_decode"] == "verified",
+        "annotate_raster": caps["image_decode"] == "verified",
+        "inspect_raster": caps["image_decode"] == "verified" and caps["bundled_cjk"],
+        "render_new_scene": caps["blender"]["supports_workflow"] and caps["svg_render"]["status"] == "verified",
+    }
+    caps["note"] = ("先核对任务。改原图用 annotate，组合现成视图用 compose。仅新建三维场景需要 Blender。"
+                    "atlas 区分目录是否齐全和 PNG 摘要是否已核验。模型读图及客户端加载能力需实测。")
     return caps
 
 def config(path, accepted):
@@ -100,27 +210,37 @@ def report(folder, outcome, context):
     with (folder / "check.md").open("x", encoding="utf-8") as handle:
         handle.write("\n".join(messages) + "\n")
 
-def render(job, outdir):
+def render(job, outdir, blender_path=None, threads=None, denoise="auto"):
     spec = config(job, {"scene", "outdir", "label_side"})
     dest = outdir or relative(job, spec["outdir"])
     if dest.exists():
         raise FileExistsError(dest)
     src = relative(job, spec["scene"])
-    blender = shutil.which("blender")
-    if not blender:
-        raise ValueError("未发现 Blender；请使用明确的二维布局，不能以二维图替代三维验收")
+    if threads is None:
+        threads = max(1, min(4, (os.cpu_count() or 2)-1))
+    if type(threads) is not int or not 1 <= threads <= 1024:
+        raise ValueError("--threads 需要 1 到 1024 之间的整数")
+    caps = probe("rebuild", "scene", blender_path)["blender"]
+    if not caps["supports_workflow"]:
+        if blender_path is not None or caps["status"] == "available":
+            raise ValueError("指定的 Blender 不可用或版本不兼容，请先运行 doctor --blender")
+        raise ValueError("新三维场景需要 Blender。已有视图可使用 compose，保留原图改标注用 annotate。"
+                         "如必须重建，请提供可信 Blender 路径，或经授权后用 setup_blender.py。")
+    blender = caps["path"]
     dest.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix=".figure-", dir=dest.parent) as scratch:
         stage = Path(scratch) / "delivery"
         stage.mkdir()
         work = Path(scratch) / "render"
-        run(blender, "-b", "-noaudio", "--factory-startup", "--python-exit-code", "1",
-            "--python", HERE / "science_scene.py", "--", "--scene", src, "--outdir", work)
+        run(blender, "-b", "-noaudio", "--factory-startup", "--disable-autoexec", "--threads", str(threads), "--python-exit-code", "1",
+            "--python", HERE / "science_scene.py", "--", "--scene", src, "--outdir", work,
+            "--denoise", denoise)
         for old, new in (("scene.blend", "model.blend"), ("scene.png", "model.png"),
                          ("scene.json", "scene-metadata.json")):
             shutil.copyfile(work / old, stage / new)
         metadata = read_json(stage / "scene-metadata.json")
-        run(blender, "-b", "--disable-autoexec", stage / "model.blend", "--python-exit-code", "1",
+        run(blender, "-b", "-noaudio", "--factory-startup", "--disable-autoexec",
+            "--threads", str(threads), stage / "model.blend", "--python-exit-code", "1",
             "--python", HERE / "mesh_check.py", "--", "--manifest", stage / "scene-metadata.json",
             "--out", stage / "mesh-check.json")
         mesh = read_json(stage / "mesh-check.json")
@@ -149,15 +269,21 @@ def render(job, outdir):
                                              "selected": chosen, "remaining_warnings": count})
         engine = render_svg(stage / "figure.svg", stage / "figure.png")
         save(stage / "job.json", {"mode": "rebuild", "scene_input": read_json(src),
-                                  "label_side": chosen, "svg_renderer": engine})
+                                  "label_side": chosen, "svg_renderer": engine, "denoise": metadata["denoise"]})
         outcome = review(stage / "figure.svg", {}, stage / "model.png")
         outcome["figure"] = "figure.svg"
         outcome["checks"].append({"check": "mesh", "status": mesh["status"],
                                   "evidence": "mesh-check.json；候选表面相交需逐处复核"})
         outcome["checks"].append({"check": "layout", "status": "pending" if count else "pass",
                                   "evidence": f"尝试 {len(attempts)} 轮，仍有 {count} 项布局算法告警"})
-        report(stage, outcome, "SVG 中的模型图是位图；编号、引线和图例为独立矢量。"
-               "投影坐标不证明引线终点无遮挡。")
+        skipped = [p["id"] for p in metadata["parts"] if p["visibility"] != "visible"]
+        outcome["checks"].append({"check": "visible_anchors", "status": "pending" if skipped else "pass",
+            "evidence": ("以下部件未验证可见，已略去自动引线，请核对视角或剖面。" + ", ".join(skipped))
+                        if skipped else "各锚点的相机射线先命中目标网格，仍需核对实际图像及科学含义。"})
+        outcome["files"] = {p.name:hashlib.sha256(p.read_bytes()).hexdigest()
+                            for p in stage.iterdir() if p.is_file()}
+        report(stage, outcome, "SVG 中的模型图是位图，编号、引线和图例为独立矢量。"
+               "透明表面按遮挡处理，可能需人工核对。")
         if outcome["status"] == "fail":
             raise ValueError("自动检查失败，不交付本次导出")
         # Exclusive directory creation prevents replacement if another job wins the name.
@@ -166,29 +292,155 @@ def render(job, outdir):
             shutil.copyfile(file, dest / file.name)
     return {"status": "rendered_pending_review", "outdir": str(dest)}
 
+def device_key(value):
+    from device_catalog import INDEX
+    for name, (_, zh) in INDEX.items():
+        if value in (name, zh):
+            return name
+    raise ValueError("设备名称或 ID 不匹配，请先用 catalog 查阅完整清单")
+
+
+def catalog(device=None, view=None):
+    from device_catalog import INDEX, PRIORITY, build
+    from compose_assets import STYLES, load_asset
+    if not device:
+        if view:
+            raise ValueError("--view 需要指定 --device")
+        groups = {}
+        for key, (category, zh) in INDEX.items():
+            groups.setdefault(category, []).append({"device": key, "name": zh,
+                                                   "extended": key in PRIORITY})
+        return {"devices": len(INDEX), "categories": groups, "default_views": ["standard", "side", "isometric"],
+                "extended_views": ["section", "transparent", "exploded"],
+                "help": "catalog --device 设备名 --view section 列出该视角可标注的部件和端口"}
+    key = device_key(device)
+    folder = ASSETS/"renders"/key
+    available = [name for name in STYLES if (folder/(name+".png")).is_file()
+                 and (folder/(name+".json")).is_file()]
+    info = {"device": key, "name": INDEX[key][1], "prerender_views": available,
+            "evidence": "通用示意。接口含义、部件材质和实物位置请与原始证据核对。"}
+    if view:
+        asset = load_asset(key, view)
+        roles = {part[0]: part[3] for part in build(key).parts}
+        info.update(view=view, source=asset.kind, dimensions=list(asset.size),
+                    visible_parts=sorted(asset.anchors),
+                    visible_ports=sorted(k for k in asset.anchors if roles.get(k) == "port" and
+                                         not k.endswith("_lip")),
+                    unavailable_parts=sorted(set(roles)-asset.anchors.keys()))
+    return info
+
+
+def single_device(device, view):
+    key = device_key(device)
+    w = 3200 if view == "section" else 1600
+    h = round(.8*w)
+    return {"size": [w,h], "devices": [{"id": "unit", "device": key, "view": view, "box": [0,0,w,h]}],
+            "evidence": "Original illustrative template. Compare against the actual apparatus before use."}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     doc = sub.add_parser("doctor")
     doc.add_argument("--workspace", type=Path, default=Path.cwd())
-    for name in ("annotate", "render", "check"):
+    doc.add_argument("--verify-assets", action="store_true", help="逐个核对正式三维素材的 ID、尺寸和 SHA-256")
+    doc.add_argument("--blender", type=Path, help="可信的便携版 Blender 可执行文件的绝对路径")
+    read = sub.add_parser("inspect", help="只读测量原图与底部图例候选区，输出像素标尺和复核草稿")
+    read.add_argument("--source", type=Path, required=True)
+    read.add_argument("--outdir", type=Path, required=True)
+    read.add_argument("--footer-lines", type=int, help="独立底部旧图例的已知行数，不是条目数")
+    compare = sub.add_parser("compare", help="逐像素复核独立运行的公开样图")
+    compare.add_argument("--example", choices=("cell", "workflow", "annotate"), required=True)
+    compare.add_argument("--bundle", type=Path, required=True)
+    replay = sub.add_parser("replay", help="从本地已验收的改图或组合目录复现 PNG，与上次逐像素对比")
+    replay.add_argument("--bundle", type=Path, required=True)
+    replay.add_argument("--outdir", type=Path, required=True, help="原目录之外的新目录")
+    replay.add_argument("--font", type=Path, help="原任务自选字体时，提供当前本机核准的字体文件")
+    scene = sub.add_parser("validate-scene", help="仅检查三维场景参数，无需 Blender")
+    scene.add_argument("--scene", type=Path, required=True)
+    demo = sub.add_parser("demo", help="生成原创双语剖面示例，无需 Blender")
+    demo.add_argument("--outdir", type=Path, default=Path("paper-figure-demo"))
+    demo.add_argument("--require-renders", action="store_true", help="缺少正式视图时停止，不用矢量投影")
+    lookup = sub.add_parser("catalog", help="列出设备、预渲染视图和可用部件 ID")
+    lookup.add_argument("--device")
+    lookup.add_argument("--view")
+    for name in ("annotate", "compose", "render", "check"):
         cmd = sub.add_parser(name)
-        cmd.add_argument("--job", type=Path, required=True)
-        if name in ("annotate", "render"):
+        if name == "check":
+            data = cmd.add_mutually_exclusive_group(required=True)
+            data.add_argument("--job", type=Path)
+            data.add_argument("--bundle", type=Path, help="只读复核已交付目录")
+        elif name == "compose":
+            data = cmd.add_mutually_exclusive_group(required=True)
+            data.add_argument("--job", type=Path)
+            data.add_argument("--device", help="从设备名或 ID 快速生成单设备图")
+            cmd.add_argument("--view", help="与 --device 配套，默认 standard")
+            cmd.add_argument("--require-renders", action="store_true", help="每台设备都必须有正式预渲染视图")
+        else:
+            cmd.add_argument("--job", type=Path, required=True)
+        if name in ("annotate", "compose", "render"):
             cmd.add_argument("--outdir", type=Path)
+        if name == "render":
+            cmd.add_argument("--blender", type=Path, help="可信的 Blender 可执行文件的绝对路径")
+            cmd.add_argument("--threads", type=int, help="Blender 渲染线程数，默认最多 4 个")
+            cmd.add_argument("--denoise", choices=("auto","bounded","bilateral","off"), default="auto",
+                             help="新建插图的降噪方式。auto 优先使用 Blender 自带的 OIDN 2")
     a = parser.parse_args()
     try:
         if a.command == "doctor":
-            result = doctor(a.workspace.resolve())
+            result = doctor(a.workspace.resolve(), a.blender, a.verify_assets)
+        elif a.command == "validate-scene":
+            from scene_validation import inspect_scene
+            result = inspect_scene(read_json(a.scene))
+        elif a.command == "inspect":
+            if importlib.util.find_spec("PIL") is None:
+                raise ValueError("测量图片需要 Pillow，请用安装器返回的 Python，或准备离线依赖")
+            from figure_inspect import inspect
+            result = inspect(a.source.resolve(), a.outdir.absolute(), a.footer_lines)
+        elif a.command == "compare":
+            from figure_compare import compare as compare_images
+            result = compare_images(a.bundle.resolve(), a.example)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 0 if result["exact"] else 2
+        elif a.command == "replay":
+            from figure_replay import replay as repeat
+            result = repeat(a.bundle, a.outdir, a.font)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 0 if result["exact"] else 2
+        elif a.command == "check" and a.bundle:
+            from figure_bundle import verify
+            result = verify(a.bundle)
+        elif a.command == "catalog":
+            result = catalog(a.device, a.view)
+        elif a.command in ("demo", "compose"):
+            from figure_compose import compose, demo_job
+            if a.command == "demo":
+                job, dest = demo_job(), a.outdir.resolve()
+            elif a.device:
+                job = single_device(a.device, a.view or "standard")
+                dest = a.outdir.resolve() if a.outdir else Path.cwd()/(device_key(a.device)+"-output")
+            else:
+                if a.view:
+                    raise ValueError("使用 --job 时请在 JSON 内指定 view")
+                job = read_json(a.job)
+                dest = a.outdir.resolve() if a.outdir else a.job.resolve().with_name(a.job.stem + "-output")
+            if a.require_renders:
+                if not isinstance(job, dict):
+                    raise ValueError("组合任务应为 JSON 对象")
+                job = dict(job, require_renders=True)
+            result = compose(job, dest)
         elif a.command == "render":
-            result = render(a.job.resolve(), a.outdir.resolve() if a.outdir else None)
+            result = render(a.job.resolve(), a.outdir.resolve() if a.outdir else None, a.blender, a.threads, a.denoise)
         elif a.command == "annotate":
             job = a.job.resolve()
             edit = HERE / "figure_edit.py"
             if not edit.is_file():
                 raise ValueError("当前副本缺少保真编辑模块")
             dest = a.outdir.resolve() if a.outdir else job.parent / (job.stem + "-output")
-            run(sys.executable, edit, "--job", job, "--outdir", dest)
+            if importlib.util.find_spec("PIL") is None:
+                raise ValueError("保真标注需要 Pillow，请用安装器返回的 Python，或准备离线依赖")
+            from figure_edit import process
+            process(job, dest)
             result = {"status": "annotated_pending_review", "outdir": str(dest),
                       "check": str(dest / "edit-check.json")}
         else:
@@ -202,8 +454,10 @@ def main():
                 dest.mkdir()
                 report(dest, result, "只对这次导出的文件生效。")
         print(json.dumps(result, ensure_ascii=False, indent=2))
-    except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, OverflowError, subprocess.CalledProcessError) as exc:
         parser.error(str(exc))
+    if a.command == "doctor" and a.verify_assets and result["atlas"]["status"] != "verified":
+        return 2
     return {"pass": 0, "fail": 1, "pending": 2}[result["status"]] if a.command == "check" else 0
 
 if __name__ == "__main__":

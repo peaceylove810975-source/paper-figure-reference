@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.0,
+    -0.9998000264167786,
+    0.019996000453829765
+  ],
+  "parts": [
+    {
+      "id": "kettle_shell",
+      "label": "kettle shell",
+      "material": "stainless_steel",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          300.15,
+          678.07
+        ],
+        "right": [
+          1340.52,
+          678.07
+        ]
+      },
+      "anchor_world": [
+        0.0,
+        -0.8194637,
+        1.1163892
+      ],
+      "anchor_px": [
+        820.34,
+        678.07
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "saddle_0",
+      "label": "saddle 0",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.82,
+        -0.5,
+        0.3099999
+      ],
+      "anchor_px": [
+        486.82,
+        1003.39
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "saddle_1",
+      "label": "saddle 1",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.82,
+        -0.5,
+        0.3099999
+      ],
+      "anchor_px": [
+        1153.86,
+        1003.39
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "heater_bundle",
+      "label": "heater bundle",
+      "material": "copper",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.15,
+        0.0,
+        0.84
+      ],
+      "anchor_px": [
+        759.33,
+        783.8
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "return_vapour",
+      "label": "return vapour",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.29,
+        2.0682998
+      ],
+      "anchor_px": [
+        820.34,
+        286.67
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "return_vapour_lip",
+      "label": "return vapour lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.3625011,
+        2.3247502
+      ],
+      "anchor_px": [
+        820.34,
+        182.98
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "liquid_feed",
+      "label": "liquid feed",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.5230263,
+        -0.1598959,
+        0.8231978
+      ],
+      "anchor_px": [
+        1439.8,
+        791.93
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "liquid_feed_lip",
+      "label": "liquid feed lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.6975,
+        -0.1998682,
+        0.8239973
+      ],
+      "anchor_px": [
+        1510.76,
+        791.93
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "feed_head",
+      "label": "feed head",
+      "material": "brushed_steel",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.3875,
+        -0.8264589,
+        1.1165291
+      ],
+      "anchor_px": [
+        1384.68,
+        678.07
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "tube_head",
+      "label": "tube head",
+      "material": "brushed_steel",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.3875,
+        -0.8264589,
+        1.1165291
+      ],
+      "anchor_px": [
+        256.0,
+        678.07
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "heater_supply",
+      "label": "heater supply",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.5825,
+        -0.1219196,
+        1.1224384
+      ],
+      "anchor_px": [
+        176.68,
+        669.94
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "heater_supply_lip",
+      "label": "heater supply lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.7975,
+        -0.1523991,
+        1.1230481
+      ],
+      "anchor_px": [
+        89.24,
+        669.94
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "heater_return",
+      "label": "heater return",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.5825,
+        -0.1219206,
+        0.7124383
+      ],
+      "anchor_px": [
+        176.68,
+        836.67
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "heater_return_lip",
+      "label": "heater return lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.7975,
+        -0.1524019,
+        0.713048
+      ],
+      "anchor_px": [
+        89.24,
+        836.67
+      ],
+      "sampled_clearance_px": 12.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "reboiler",
+  "name": "再沸器",
+  "view": "side",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "1421f80b26cd5a6fc9fe3c6c0fd7a2e52cee20de258f6c28dacaa63a9a8f8613",
+  "scene_sha256": "6329926b48c707355f944f693bda6daa97946a77009b835e0342d6d202c1e479",
+  "bounds_px": [
+    75,
+    166,
+    1525,
+    1114
+  ]
+}

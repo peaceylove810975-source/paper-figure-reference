@@ -1,4 +1,4 @@
 interface:
-  display_name: "顶刊论文图参考库"
-  short_description: "检索科研论文原图与六种装置画法，使用化工设备素材绘图并核对科学信息"
-  default_prompt: "用 $paper-figure-reference 根据我的装置、原图或数据选择文献案例与模板，核对结构和流向，制作可编辑论文图。"
+  display_name: "科研绘图与论文图参考"
+  short_description: "保留原图改标注，离线组合三维装置视图，检索文献图并复核实验信息"
+  default_prompt: "用 $paper-figure-reference 处理这张科研图，先保留原图按要求改标注，核对结构与图例，再交付可编辑图和预览。"

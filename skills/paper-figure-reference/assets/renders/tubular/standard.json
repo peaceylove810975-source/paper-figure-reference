@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.39714205265045166,
+    -0.8273792862892151,
+    0.39714205265045166
+  ],
+  "parts": [
+    {
+      "id": "thermal_jacket",
+      "label": "thermal jacket",
+      "material": "stainless_steel",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          313.63,
+          557.53
+        ],
+        "right": [
+          1178.29,
+          530.06
+        ]
+      },
+      "anchor_world": [
+        0.2249546,
+        -0.4686546,
+        1.2549548
+      ],
+      "anchor_px": [
+        800.0,
+        557.53
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "reaction_tube",
+      "label": "reaction tube",
+      "material": "quartz",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.6948509,
+        -0.122962,
+        1.2123947
+      ],
+      "anchor_px": [
+        1314.47,
+        616.1
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "jacket_ring_0",
+      "label": "jacket ring 0",
+      "material": "brushed_steel",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          255.17,
+          489.6
+        ],
+        "right": [
+          340.83,
+          313.23
+        ]
+      },
+      "anchor_world": [
+        -1.4530621,
+        -0.4400187,
+        1.3253727
+      ],
+      "anchor_px": [
+        276.58,
+        430.81
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "jacket_ring_1",
+      "label": "jacket ring 1",
+      "material": "brushed_steel",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          1173.51,
+          664.66
+        ],
+        "right": [
+          1344.83,
+          566.68
+        ]
+      },
+      "anchor_world": [
+        1.5300002,
+        -0.3586159,
+        1.3054247
+      ],
+      "anchor_px": [
+        1227.05,
+        605.87
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "saddle_0",
+      "label": "saddle 0",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.6500001,
+        -0.354166,
+        0.4700003
+      ],
+      "anchor_px": [
+        542.11,
+        742.09
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "saddle_1",
+      "label": "saddle 1",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.9899998,
+        -0.354166,
+        0.4699998
+      ],
+      "anchor_px": [
+        1057.89,
+        840.41
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "reactant_inlet",
+      "label": "reactant inlet",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.9601591,
+        -0.1565447,
+        1.0961909
+      ],
+      "anchor_px": [
+        159.9,
+        438.38
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "reactant_inlet_lip",
+      "label": "reactant inlet lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -2.1539571,
+        -0.1751995,
+        1.1501346
+      ],
+      "anchor_px": [
+        96.13,
+        411.82
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "product_outlet",
+      "label": "product outlet",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        2.0148411,
+        -0.1565456,
+        1.0961909
+      ],
+      "anchor_px": [
+        1410.04,
+        676.69
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "product_outlet_lip",
+      "label": "product outlet lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        2.1999993,
+        -0.0677061,
+        1.2102504
+      ],
+      "anchor_px": [
+        1481.68,
+        640.18
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "jacket_supply",
+      "label": "jacket supply",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.1934288,
+        -0.1229467,
+        0.4362583
+      ],
+      "anchor_px": [
+        406.11,
+        691.43
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "jacket_supply_lip",
+      "label": "jacket supply lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.1930356,
+        -0.1536856,
+        0.1929331
+      ],
+      "anchor_px": [
+        401.59,
+        773.2
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "jacket_return",
+      "label": "jacket return",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.1562386,
+        -0.1171637,
+        1.6433163
+      ],
+      "anchor_px": [
+        1145.95,
+        445.12
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "jacket_return_lip",
+      "label": "jacket return lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.999351,
+        0.0120535,
+        1.7847276
+      ],
+      "anchor_px": [
+        1116.12,
+        374.3
+      ],
+      "sampled_clearance_px": 20.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "tubular",
+  "name": "管式反应器",
+  "view": "standard",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "3d34f82925083f3a2180526d0fd8006e3ab47d6f6becce33f2862a05e7f15933",
+  "scene_sha256": "bf5a51dfa9a85697c8df3feee207c1fa1489541db792bff3a0b4539c20ec261b",
+  "bounds_px": [
+    75,
+    283,
+    1525,
+    996
+  ]
+}

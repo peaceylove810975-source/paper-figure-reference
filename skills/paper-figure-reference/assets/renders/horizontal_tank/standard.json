@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.39714205265045166,
+    -0.8273792862892151,
+    0.39714205265045166
+  ],
+  "parts": [
+    {
+      "id": "storage_barrel",
+      "label": "storage barrel",
+      "material": "stainless_steel",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          116.73,
+          593.05
+        ],
+        "right": [
+          1281.11,
+          360.13
+        ]
+      },
+      "anchor_world": [
+        0.35041,
+        -0.7300205,
+        1.4604101
+      ],
+      "anchor_px": [
+        771.69,
+        593.05
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "saddle_0",
+      "label": "saddle 0",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.6658196,
+        -0.499999,
+        0.3711658
+      ],
+      "anchor_px": [
+        423.31,
+        909.89
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "saddle_1",
+      "label": "saddle 1",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.9741802,
+        -0.5,
+        0.3711658
+      ],
+      "anchor_px": [
+        1054.06,
+        1030.12
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "dished_head_0",
+      "label": "dished head 0",
+      "material": "brushed_steel",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.5117385,
+        -0.4910469,
+        1.4669919
+      ],
+      "anchor_px": [
+        99.62,
+        417.45
+      ],
+      "sampled_clearance_px": 0.0
+    },
+    {
+      "id": "dished_head_1",
+      "label": "dished head 1",
+      "material": "brushed_steel",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.5995612,
+        -0.3726254,
+        1.2889047
+      ],
+      "anchor_px": [
+        1318.1,
+        697.2
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "manway",
+      "label": "manway",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.1124773,
+        -0.2343273,
+        1.9973493
+      ],
+      "anchor_px": [
+        771.69,
+        289.67
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "manway_lip",
+      "label": "manway lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.0877318,
+        0.1827755,
+        2.1688371
+      ],
+      "anchor_px": [
+        771.69,
+        144.13
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "delivery",
+      "label": "delivery",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.7117171,
+        -0.1442003,
+        0.809217
+      ],
+      "anchor_px": [
+        1403.41,
+        858.34
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "delivery_lip",
+      "label": "delivery lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.8458033,
+        -0.1504555,
+        0.8717628
+      ],
+      "anchor_px": [
+        1453.82,
+        844.64
+      ],
+      "sampled_clearance_px": 20.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "horizontal_tank",
+  "name": "卧式储罐",
+  "view": "standard",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "edee321d72b8438151a181718b1c1c28f438b2266bdbc0bf6f542c14ebdc0a92",
+  "scene_sha256": "1240cf4bd723e649985c128bba97ff139f2280b432c1c987256102cc8cb69da1",
+  "bounds_px": [
+    75,
+    118,
+    1525,
+    1160
+  ]
+}

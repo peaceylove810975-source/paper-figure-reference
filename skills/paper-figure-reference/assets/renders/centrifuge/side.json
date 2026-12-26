@@ -1,0 +1,403 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.0,
+    -0.9998000264167786,
+    0.019996000453829765
+  ],
+  "parts": [
+    {
+      "id": "base",
+      "label": "base",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.0526316,
+        -0.8500004,
+        0.0569998
+      ],
+      "anchor_px": [
+        190.33,
+        1046.39
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "bearing_base",
+      "label": "bearing base",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.9900007,
+        0.1193197
+      ],
+      "anchor_px": [
+        800.0,
+        1011.93
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "central_spindle",
+      "label": "central spindle",
+      "material": "brushed_steel",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        0.0,
+        0.305
+      ],
+      "anchor_px": [
+        800.0,
+        892.94
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "rotor_guard",
+      "label": "rotor guard",
+      "material": "powder_coated_metal",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          256.78,
+          643.94
+        ],
+        "right": [
+          1343.22,
+          643.94
+        ]
+      },
+      "anchor_world": [
+        0.0,
+        -0.9899998,
+        0.7547998
+      ],
+      "anchor_px": [
+        800.0,
+        643.94
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "rotor",
+      "label": "rotor",
+      "material": "aluminum",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        0.0,
+        0.76
+      ],
+      "anchor_px": [
+        800.0,
+        629.46
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "sample_tube_0",
+      "label": "sample tube 0",
+      "material": "plastic",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.5074,
+        0.0,
+        0.88
+      ],
+      "anchor_px": [
+        1093.88,
+        559.97
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "sample_tube_1",
+      "label": "sample tube 1",
+      "material": "plastic",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.2537,
+        0.439421,
+        0.88
+      ],
+      "anchor_px": [
+        946.94,
+        554.88
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "sample_tube_2",
+      "label": "sample tube 2",
+      "material": "plastic",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.2537,
+        0.439421,
+        0.88
+      ],
+      "anchor_px": [
+        653.06,
+        554.88
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "sample_tube_3",
+      "label": "sample tube 3",
+      "material": "plastic",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.5074,
+        0.0,
+        0.88
+      ],
+      "anchor_px": [
+        506.12,
+        559.97
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "sample_tube_4",
+      "label": "sample tube 4",
+      "material": "plastic",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.2537,
+        -0.439421,
+        0.88
+      ],
+      "anchor_px": [
+        653.06,
+        565.06
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "sample_tube_5",
+      "label": "sample tube 5",
+      "material": "plastic",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.2537,
+        -0.439421,
+        0.88
+      ],
+      "anchor_px": [
+        946.94,
+        565.06
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "safety_lid",
+      "label": "safety lid",
+      "material": "acrylic",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.2168421,
+        -1.0065022,
+        1.4452461
+      ],
+      "anchor_px": [
+        674.41,
+        244.31
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "hinge_post",
+      "label": "hinge post",
+      "material": "brushed_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        0.973,
+        1.3275
+      ],
+      "anchor_px": [
+        800.0,
+        289.57
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "control_module",
+      "label": "control module",
+      "material": "brushed_steel",
+      "role": "control",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.1721053,
+        -0.9880009,
+        0.6042613
+      ],
+      "anchor_px": [
+        899.68,
+        731.09
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "panel_window",
+      "label": "panel window",
+      "material": "graphite",
+      "role": "control",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.16,
+        -1.0110006,
+        0.48528
+      ],
+      "anchor_px": [
+        707.33,
+        800.25
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "key_0",
+      "label": "key 0",
+      "material": "powder_coated_metal",
+      "role": "control",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.219,
+        -1.0279999,
+        0.48548
+      ],
+      "anchor_px": [
+        926.84,
+        800.33
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "key_1",
+      "label": "key 1",
+      "material": "powder_coated_metal",
+      "role": "control",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.388,
+        -1.0279999,
+        0.48548
+      ],
+      "anchor_px": [
+        1024.72,
+        800.33
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "latch",
+      "label": "latch",
+      "material": "brushed_steel",
+      "role": "control",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -1.0625014,
+        1.30035
+      ],
+      "anchor_px": [
+        800.0,
+        328.87
+      ],
+      "sampled_clearance_px": 32.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "centrifuge",
+  "name": "离心机",
+  "view": "side",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "ddccb20fbac62d9462e83c4a237f492bc5c77448e16fb3484f3b18f5bf8fb292",
+  "scene_sha256": "031eb7aee6d692a7c86fc6c836b51afe5afaf8eefd3e36154e84713d8e7eb235",
+  "bounds_px": [
+    75,
+    199,
+    1525,
+    1081
+  ]
+}

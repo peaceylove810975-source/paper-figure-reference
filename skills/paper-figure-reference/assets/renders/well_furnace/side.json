@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.0,
+    -0.9998000264167786,
+    0.019996000453829765
+  ],
+  "parts": [
+    {
+      "id": "pedestal",
+      "label": "pedestal",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -1.0900002,
+        0.1868
+      ],
+      "anchor_px": [
+        800.0,
+        1163.37
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "outer_casing",
+      "label": "outer casing",
+      "material": "powder_coated_metal",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          418.1,
+          688.09
+        ],
+        "right": [
+          1181.9,
+          688.09
+        ]
+      },
+      "anchor_world": [
+        0.0,
+        -1.0600014,
+        1.4361999
+      ],
+      "anchor_px": [
+        800.0,
+        688.09
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "base_insulation",
+      "label": "base insulation",
+      "material": "insulation_wool",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        0.0,
+        0.377
+      ],
+      "anchor_px": [
+        800.0,
+        1082.76
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "thermal_insulation",
+      "label": "thermal insulation",
+      "material": "insulation_wool",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        0.0,
+        1.502
+      ],
+      "anchor_px": [
+        800.0,
+        655.01
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "hot_face_liner",
+      "label": "hot face liner",
+      "material": "refractory_brick",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        0.0,
+        1.5025001
+      ],
+      "anchor_px": [
+        800.0,
+        654.82
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "chamber_floor",
+      "label": "chamber floor",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        0.0,
+        0.499
+      ],
+      "anchor_px": [
+        800.0,
+        1036.37
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "heater_loop_0",
+      "label": "heater loop 0",
+      "material": "tungsten",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        0.0,
+        0.7365
+      ],
+      "anchor_px": [
+        800.0,
+        946.07
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "heater_loop_1",
+      "label": "heater loop 1",
+      "material": "tungsten",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        0.0,
+        1.0664999
+      ],
+      "anchor_px": [
+        800.0,
+        820.6
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "heater_loop_2",
+      "label": "heater loop 2",
+      "material": "tungsten",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        0.0,
+        1.3965
+      ],
+      "anchor_px": [
+        800.0,
+        695.12
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "heater_loop_3",
+      "label": "heater loop 3",
+      "material": "tungsten",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        0.0,
+        1.7265
+      ],
+      "anchor_px": [
+        800.0,
+        569.65
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "heater_loop_4",
+      "label": "heater loop 4",
+      "material": "tungsten",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        0.0,
+        2.0565
+      ],
+      "anchor_px": [
+        800.0,
+        444.18
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "heater_loop_5",
+      "label": "heater loop 5",
+      "material": "tungsten",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        0.0,
+        2.3864999
+      ],
+      "anchor_px": [
+        800.0,
+        318.7
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "lid_seat",
+      "label": "lid seat",
+      "material": "brushed_steel",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          414.86,
+          241.33
+        ],
+        "right": [
+          1185.14,
+          241.33
+        ]
+      },
+      "anchor_world": [
+        0.0,
+        -1.0690012,
+        2.6038697
+      ],
+      "anchor_px": [
+        800.0,
+        244.18
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "removable_lid",
+      "label": "removable lid",
+      "material": "alumina",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          407.29,
+          193.8
+        ],
+        "right": [
+          1192.71,
+          193.8
+        ]
+      },
+      "anchor_world": [
+        0.0,
+        -1.0900011,
+        2.7368
+      ],
+      "anchor_px": [
+        800.0,
+        193.8
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "lid_bushing",
+      "label": "lid bushing",
+      "material": "brushed_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.78,
+        -0.1450005,
+        2.8069
+      ],
+      "anchor_px": [
+        1096.63,
+        159.96
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "probe_entry",
+      "label": "probe entry",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.78,
+        -0.1099997,
+        2.9027002
+      ],
+      "anchor_px": [
+        1096.63,
+        123.27
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "probe_entry_lip",
+      "label": "probe entry lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.78,
+        -0.1374998,
+        3.0322499
+      ],
+      "anchor_px": [
+        1096.63,
+        74.22
+      ],
+      "sampled_clearance_px": 12.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "well_furnace",
+  "name": "井式炉",
+  "view": "side",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "688b36d553ebc565b1cff8af03f4eb96ba64c4032003c046a8aaac569066297a",
+  "scene_sha256": "0f89588e1ac4dfecb77d30843490f938f6de9ee6ffad77bc0226617bdfa4ee5e",
+  "bounds_px": [
+    384,
+    60,
+    1216,
+    1220
+  ]
+}

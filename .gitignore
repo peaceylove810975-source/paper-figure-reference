@@ -1,2 +1,9 @@
 __pycache__/
 *.py[cod]
+.venv/
+.pytest_cache/
+.paper-figure-install.json
+paper-figure-demo/
+dist/
+*.blend1
+*.zip

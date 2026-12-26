@@ -1,0 +1,403 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.39714205265045166,
+    -0.8273792862892151,
+    0.39714205265045166
+  ],
+  "parts": [
+    {
+      "id": "pressure_housing",
+      "label": "pressure housing",
+      "material": "stainless_steel",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          503.61,
+          619.41
+        ],
+        "right": [
+          950.24,
+          570.46
+        ]
+      },
+      "anchor_world": [
+        0.2725408,
+        -0.5677943,
+        1.6325405
+      ],
+      "anchor_px": [
+        726.93,
+        619.41
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "fiber_1",
+      "label": "fiber 1",
+      "material": "ptfe",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.32,
+        0.0,
+        1.375
+      ],
+      "anchor_px": [
+        834.88,
+        634.84
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "fiber_2",
+      "label": "fiber 2",
+      "material": "ptfe",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.199517,
+        0.250186,
+        1.375
+      ],
+      "anchor_px": [
+        834.74,
+        593.57
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "fiber_3",
+      "label": "fiber 3",
+      "material": "ptfe",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.071207,
+        0.311977,
+        1.375
+      ],
+      "anchor_px": [
+        753.42,
+        567.88
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "fiber_4",
+      "label": "fiber 4",
+      "material": "ptfe",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.28831,
+        0.138843,
+        1.375
+      ],
+      "anchor_px": [
+        652.15,
+        577.12
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "fiber_5",
+      "label": "fiber 5",
+      "material": "ptfe",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.28831,
+        -0.138843,
+        1.375
+      ],
+      "anchor_px": [
+        607.19,
+        614.32
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "fiber_6",
+      "label": "fiber 6",
+      "material": "ptfe",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.071207,
+        -0.311977,
+        1.375
+      ],
+      "anchor_px": [
+        652.39,
+        651.47
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "fiber_7",
+      "label": "fiber 7",
+      "material": "ptfe",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.199517,
+        -0.250186,
+        1.375
+      ],
+      "anchor_px": [
+        753.72,
+        660.6
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "fiber_8",
+      "label": "fiber 8",
+      "material": "ptfe",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        0.0,
+        1.375
+      ],
+      "anchor_px": [
+        726.93,
+        614.26
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "potted_header",
+      "label": "potted header",
+      "material": "ceramic_adhesive",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        0.0,
+        2.335
+      ],
+      "anchor_px": [
+        726.93,
+        284.59
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "bottom_end",
+      "label": "bottom end",
+      "material": "brushed_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.2725413,
+        -0.5677943,
+        0.2035184
+      ],
+      "anchor_px": [
+        726.93,
+        1110.15
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "upper_end",
+      "label": "upper end",
+      "material": "brushed_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0550003,
+        -0.1145844,
+        2.5600004
+      ],
+      "anchor_px": [
+        726.93,
+        226.21
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "charge",
+      "label": "charge",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.3892171,
+        -0.1442018,
+        2.7720237
+      ],
+      "anchor_px": [
+        834.88,
+        178.86
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "charge_lip",
+      "label": "charge lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.226145,
+        -0.0963569,
+        2.9600003
+      ],
+      "anchor_px": [
+        787.61,
+        97.41
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "discharge",
+      "label": "discharge",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0692167,
+        -0.1442013,
+        -0.1698189
+      ],
+      "anchor_px": [
+        726.93,
+        1168.53
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "discharge_lip",
+      "label": "discharge lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0865207,
+        -0.180253,
+        -0.255887
+      ],
+      "anchor_px": [
+        726.93,
+        1204.03
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "permeate",
+      "label": "permeate",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.8544128,
+        -0.1081514,
+        1.4319127
+      ],
+      "anchor_px": [
+        997.64,
+        664.15
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "permeate_lip",
+      "label": "permeate lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.0600002,
+        -0.0905266,
+        1.4916613
+      ],
+      "anchor_px": [
+        1069.85,
+        654.49
+      ],
+      "sampled_clearance_px": 20.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "membrane",
+  "name": "膜分离组件",
+  "view": "standard",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "20e2e105bd0198595bd5d26d117da7682370511ea809caefebd2f69f660d7447",
+  "scene_sha256": "4540edc536ea436a36b0cbf350ef294c6428e1295d6149b972d00e77194a39d3",
+  "bounds_px": [
+    490,
+    60,
+    1109,
+    1220
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.5773502588272095,
+    -0.5773502588272095,
+    0.5773502588272095
+  ],
+  "parts": [
+    {
+      "id": "base",
+      "label": "base",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.6131144,
+        -0.6131144,
+        0.0799999
+      ],
+      "anchor_px": [
+        800.0,
+        1082.06
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "coiled_reaction_path",
+      "label": "coiled reaction path",
+      "material": "copper",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.853457,
+        0.1933584,
+        2.097477
+      ],
+      "anchor_px": [
+        1040.51,
+        471.74
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "support_mandrel",
+      "label": "support mandrel",
+      "material": "alumina",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.6276484,
+        -0.3141398,
+        1.725615
+      ],
+      "anchor_px": [
+        872.03,
+        607.76
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "charge",
+      "label": "charge",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.0746751,
+        -0.0671759,
+        0.487175
+      ],
+      "anchor_px": [
+        1031.47,
+        962.85
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "charge_lip",
+      "label": "charge lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.272212,
+        -0.062283,
+        0.5210323
+      ],
+      "anchor_px": [
+        1077.98,
+        979.42
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "product",
+      "label": "product",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.0746751,
+        -0.0671749,
+        2.697175
+      ],
+      "anchor_px": [
+        1031.47,
+        376.55
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "product_lip",
+      "label": "product lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.272212,
+        -0.062283,
+        2.7310328
+      ],
+      "anchor_px": [
+        1077.98,
+        393.12
+      ],
+      "sampled_clearance_px": 12.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "coil_reactor",
+  "name": "盘管反应器",
+  "view": "isometric",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "cc1ebdb37197aa68aab8516a25cc7d9cc0ac54756e44689e997b5b64c3f1742d",
+  "scene_sha256": "7d9d1102211cd522184d65eb74ab156f04f1218aaffaba3ca547dd8fc916c60e",
+  "bounds_px": [
+    317,
+    63,
+    1283,
+    1220
+  ]
+}

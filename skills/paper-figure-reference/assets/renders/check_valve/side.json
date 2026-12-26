@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.0,
+    -0.9998000264167786,
+    0.019996000453829765
+  ],
+  "parts": [
+    {
+      "id": "flow_body",
+      "label": "flow body",
+      "material": "brushed_steel",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          301.18,
+          654.88
+        ],
+        "right": [
+          1298.82,
+          654.88
+        ]
+      },
+      "anchor_world": [
+        0.0,
+        -0.3697577,
+        1.1073951
+      ],
+      "anchor_px": [
+        800.0,
+        654.88
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "inlet",
+      "label": "inlet",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.2025,
+        -0.2798157,
+        1.1055963
+      ],
+      "anchor_px": [
+        191.2,
+        654.88
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "inlet_lip",
+      "label": "inlet lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.3975,
+        -0.349772,
+        1.1069953
+      ],
+      "anchor_px": [
+        92.47,
+        654.88
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "outlet",
+      "label": "outlet",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.2025,
+        -0.2798171,
+        1.1055963
+      ],
+      "anchor_px": [
+        1408.8,
+        654.88
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "outlet_lip",
+      "label": "outlet lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.3975,
+        -0.3497715,
+        1.1069953
+      ],
+      "anchor_px": [
+        1507.53,
+        654.88
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "hinge_pin",
+      "label": "hinge pin",
+      "material": "brushed_steel",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.2800002,
+        1.361684
+      ],
+      "anchor_px": [
+        800.0,
+        525.26
+      ],
+      "sampled_clearance_px": 8.0
+    },
+    {
+      "id": "swing_disc",
+      "label": "swing disc",
+      "material": "copper",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.025,
+        0.0,
+        1.02
+      ],
+      "anchor_px": [
+        787.34,
+        695.38
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "service_boss",
+      "label": "service boss",
+      "material": "brushed_steel",
+      "role": "control",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.1400008,
+        1.5885224
+      ],
+      "anchor_px": [
+        800.0,
+        409.02
+      ],
+      "sampled_clearance_px": 8.0
+    },
+    {
+      "id": "body_ring_0",
+      "label": "body ring 0",
+      "material": "brushed_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.3005,
+        -0.4437094,
+        1.1088741
+      ],
+      "anchor_px": [
+        647.86,
+        654.88
+      ],
+      "sampled_clearance_px": 8.0
+    },
+    {
+      "id": "body_ring_1",
+      "label": "body ring 1",
+      "material": "brushed_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.3005,
+        -0.4437094,
+        1.1088741
+      ],
+      "anchor_px": [
+        952.14,
+        654.88
+      ],
+      "sampled_clearance_px": 8.0
+    },
+    {
+      "id": "bonnet",
+      "label": "bonnet",
+      "material": "brushed_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.0266316,
+        -0.2514663,
+        1.4450294
+      ],
+      "anchor_px": [
+        786.52,
+        482.78
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "bonnet_flange",
+      "label": "bonnet flange",
+      "material": "aluminum",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.0915789,
+        -0.2751079,
+        1.545472
+      ],
+      "anchor_px": [
+        753.64,
+        432.18
+      ],
+      "sampled_clearance_px": 12.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "check_valve",
+  "name": "止回阀",
+  "view": "side",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "2441c79b0b4d02e2ba6de91a3dbdaba7360eb6db4ee5b02f0b274e7c4b7bd9a3",
+  "scene_sha256": "2d9ab28c9557da7b5ed7f088db504ce89f8a4318217084d16dc91481d4515304",
+  "bounds_px": [
+    75,
+    399,
+    1525,
+    881
+  ]
+}

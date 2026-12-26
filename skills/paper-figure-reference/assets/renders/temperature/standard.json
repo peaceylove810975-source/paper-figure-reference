@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.39714205265045166,
+    -0.8273792862892151,
+    0.39714205265045166
+  ],
+  "parts": [
+    {
+      "id": "sensor_sheath",
+      "label": "sensor sheath",
+      "material": "brushed_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0341763,
+        -0.0711999,
+        1.0841761
+      ],
+      "anchor_px": [
+        741.55,
+        796.02
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "union",
+      "label": "union",
+      "material": "brushed_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.090847,
+        -0.1892648,
+        2.058208
+      ],
+      "anchor_px": [
+        741.55,
+        409.44
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "terminal_head",
+      "label": "terminal head",
+      "material": "powder_coated_metal",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.1104004,
+        -0.2300005,
+        2.5104005
+      ],
+      "anchor_px": [
+        741.55,
+        227.12
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "cable_gland",
+      "label": "cable gland",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.4905691,
+        -0.0793114,
+        2.4480696
+      ],
+      "anchor_px": [
+        928.86,
+        258.61
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "cable_gland_lip",
+      "label": "cable gland lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.6600003,
+        -0.067709,
+        2.4425001
+      ],
+      "anchor_px": [
+        1001.3,
+        272.42
+      ],
+      "sampled_clearance_px": 32.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "temperature",
+  "name": "温度探头",
+  "view": "standard",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "74d02db8e0dc7a316730d6ab334adb05173d5b64ef9410bb2ec3920f7bce28b1",
+  "scene_sha256": "39eef2ffcd885432015b809a57e1e21b0649f2d79671bfaa210266878da966be",
+  "bounds_px": [
+    564,
+    62,
+    1037,
+    1220
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.0,
+    -0.9998000264167786,
+    0.019996000453829765
+  ],
+  "parts": [
+    {
+      "id": "receiving_flask",
+      "label": "receiving flask",
+      "material": "glass",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          457.82,
+          1097.35
+        ],
+        "right": [
+          971.48,
+          989.19
+        ]
+      },
+      "anchor_world": [
+        0.0,
+        -0.4779072,
+        0.6261581
+      ],
+      "anchor_px": [
+        731.77,
+        962.15
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "vacuum_arm",
+      "label": "vacuum arm",
+      "material": "glass",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.611674,
+        -0.1149344,
+        1.0313658
+      ],
+      "anchor_px": [
+        1040.36,
+        754.11
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "vacuum_arm_lip",
+      "label": "vacuum arm lip",
+      "material": "glass",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.851674,
+        -0.1436687,
+        1.1669403
+      ],
+      "anchor_px": [
+        1161.43,
+        686.02
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "funnel_stem",
+      "label": "funnel stem",
+      "material": "alumina",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          663.8,
+          607.37
+        ],
+        "right": [
+          799.75,
+          607.37
+        ]
+      },
+      "anchor_world": [
+        0.0,
+        -0.1599994,
+        1.3232
+      ],
+      "anchor_px": [
+        731.77,
+        607.37
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "funnel_cone",
+      "label": "funnel cone",
+      "material": "alumina",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          444.38,
+          347.09
+        ],
+        "right": [
+          1019.17,
+          347.09
+        ]
+      },
+      "anchor_world": [
+        0.0,
+        -0.4372663,
+        1.6839453
+      ],
+      "anchor_px": [
+        731.77,
+        428.21
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "funnel_cup",
+      "label": "funnel cup",
+      "material": "alumina",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          406.78,
+          198.81
+        ],
+        "right": [
+          1056.77,
+          198.81
+        ]
+      },
+      "anchor_world": [
+        0.0,
+        -0.6799994,
+        2.1436002
+      ],
+      "anchor_px": [
+        731.77,
+        198.81
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "filter_disc",
+      "label": "filter disc",
+      "material": "ptfe",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        0.0,
+        1.975
+      ],
+      "anchor_px": [
+        731.77,
+        276.99
+      ],
+      "sampled_clearance_px": null
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "vacuum_filter",
+  "name": "真空抽滤装置",
+  "view": "side",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "876d543c097eadb64793c703a3df07d6df27a2feeecc5f919056c79449bca767",
+  "scene_sha256": "42ab2822ad410316fa4117cc35041e4e5e5a8c6a560212ac1a9c193ce65b154a",
+  "bounds_px": [
+    387,
+    59,
+    1212,
+    1220
+  ]
+}

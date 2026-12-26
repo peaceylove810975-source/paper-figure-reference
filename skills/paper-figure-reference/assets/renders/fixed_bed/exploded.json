@@ -1,0 +1,2248 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.4606670141220093,
+    -0.7677783370018005,
+    0.44531142711639404
+  ],
+  "parts": [
+    {
+      "id": "column_shell",
+      "label": "column shell",
+      "material": "stainless_steel",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          833.32,
+          628.3
+        ],
+        "right": [
+          1076.58,
+          628.3
+        ]
+      },
+      "anchor_world": [
+        0.3497133,
+        -0.5828552,
+        2.3030553
+      ],
+      "anchor_px": [
+        954.95,
+        628.3
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "skirt",
+      "label": "skirt",
+      "material": "powder_coated_metal",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          815.43,
+          1056.28
+        ],
+        "right": [
+          1094.47,
+          1056.28
+        ]
+      },
+      "anchor_world": [
+        0.1693888,
+        -0.7609997,
+        -0.2523804
+      ],
+      "anchor_px": [
+        902.63,
+        1120.05
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "lower_head",
+      "label": "lower head",
+      "material": "brushed_steel",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          833.68,
+          991.84
+        ],
+        "right": [
+          1076.22,
+          991.84
+        ]
+      },
+      "anchor_world": [
+        -0.1887302,
+        -0.1015329,
+        -0.0932732
+      ],
+      "anchor_px": [
+        909.47,
+        1018.86
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "upper_head",
+      "label": "upper head",
+      "material": "stainless_steel",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          833.67,
+          241.1
+        ],
+        "right": [
+          1076.23,
+          241.1
+        ]
+      },
+      "anchor_world": [
+        0.1884561,
+        -0.3140936,
+        4.147316
+      ],
+      "anchor_px": [
+        954.95,
+        247.85
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "bottom_product",
+      "label": "bottom product",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0822859,
+        -0.1371431,
+        -0.8604822
+      ],
+      "anchor_px": [
+        954.95,
+        1180.87
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "bottom_product_lip",
+      "label": "bottom product lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0434332,
+        -0.1951275,
+        -0.9982219
+      ],
+      "anchor_px": [
+        941.54,
+        1209.88
+      ],
+      "sampled_clearance_px": 8.0
+    },
+    {
+      "id": "overhead",
+      "label": "overhead",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0822854,
+        -0.1371422,
+        4.6515484
+      ],
+      "anchor_px": [
+        954.95,
+        132.42
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "overhead_lip",
+      "label": "overhead lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.096509,
+        0.0790234,
+        4.8273139
+      ],
+      "anchor_px": [
+        946.01,
+        72.75
+      ],
+      "sampled_clearance_px": 8.0
+    },
+    {
+      "id": "bed_support",
+      "label": "bed support",
+      "material": "stainless_steel",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.6200676,
+        -1.2961731,
+        0.6700001
+      ],
+      "anchor_px": [
+        518.16,
+        900.92
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "retainer_screen",
+      "label": "retainer screen",
+      "material": "brushed_steel",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.8329916,
+        -1.1818686,
+        3.170001
+      ],
+      "anchor_px": [
+        491.87,
+        405.75
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "thermowell",
+      "label": "thermowell",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.6848006,
+        -1.0679989,
+        3.2760439
+      ],
+      "anchor_px": [
+        531.31,
+        383.56
+      ],
+      "sampled_clearance_px": 8.0
+    },
+    {
+      "id": "probe_support",
+      "label": "probe support",
+      "material": "brushed_steel",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.9787273,
+        -1.0839558,
+        3.5466132
+      ],
+      "anchor_px": [
+        476.02,
+        319.08
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "packing_layer_0_1",
+      "label": "packing layer 0 1",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.2288847,
+        -1.1528578,
+        1.0126467
+      ],
+      "anchor_px": [
+        605.09,
+        843.16
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "packing_layer_0_2",
+      "label": "packing layer 0 2",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.2757621,
+        -0.7438469,
+        1.0482082
+      ],
+      "anchor_px": [
+        641.25,
+        800.93
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "packing_layer_0_3",
+      "label": "packing layer 0 3",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.71,
+        -0.621,
+        1.008571
+      ],
+      "anchor_px": [
+        575.58,
+        777.37
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "packing_layer_0_4",
+      "label": "packing layer 0 4",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.9963779,
+        -0.739622,
+        1.008571
+      ],
+      "anchor_px": [
+        510.44,
+        773.06
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "packing_layer_0_5",
+      "label": "packing layer 0 5",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -2.115,
+        -1.026,
+        1.008571
+      ],
+      "anchor_px": [
+        457.53,
+        790.51
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "packing_layer_0_6",
+      "label": "packing layer 0 6",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.9486551,
+        -1.4524679,
+        1.0341921
+      ],
+      "anchor_px": [
+        441.22,
+        828.33
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "packing_layer_0_7",
+      "label": "packing layer 0 7",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.6338863,
+        -1.5578575,
+        1.0589809
+      ],
+      "anchor_px": [
+        487.04,
+        847.49
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "packing_layer_0_8",
+      "label": "packing layer 0 8",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.3475089,
+        -1.4392338,
+        1.0821476
+      ],
+      "anchor_px": [
+        552.18,
+        847.4
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "inner_bed_0_1",
+      "label": "inner bed 0 1",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.5561376,
+        -1.1031752,
+        1.1170616
+      ],
+      "anchor_px": [
+        550.9,
+        803.34
+      ],
+      "sampled_clearance_px": 0.0
+    },
+    {
+      "id": "inner_bed_0_2",
+      "label": "inner bed 0 2",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.71,
+        -0.861,
+        1.008571
+      ],
+      "anchor_px": [
+        549.34,
+        796.84
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "inner_bed_0_3",
+      "label": "inner bed 0 3",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.875,
+        -1.026,
+        1.008571
+      ],
+      "anchor_px": [
+        501.25,
+        802.19
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "inner_bed_0_4",
+      "label": "inner bed 0 4",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.6508174,
+        -1.2417698,
+        0.9865475
+      ],
+      "anchor_px": [
+        518.51,
+        834.8
+      ],
+      "sampled_clearance_px": 0.0
+    },
+    {
+      "id": "packing_layer_1_1",
+      "label": "packing layer 1 1",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.2235327,
+        -0.9673462,
+        1.3291979
+      ],
+      "anchor_px": [
+        626.34,
+        768.16
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "packing_layer_1_2",
+      "label": "packing layer 1 2",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.5550129,
+        -0.651829,
+        1.305714
+      ],
+      "anchor_px": [
+        600.44,
+        730.9
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "packing_layer_1_3",
+      "label": "packing layer 1 3",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.864987,
+        -0.651829,
+        1.305714
+      ],
+      "anchor_px": [
+        543.97,
+        715.81
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "packing_layer_1_4",
+      "label": "packing layer 1 4",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -2.0841711,
+        -0.871013,
+        1.305714
+      ],
+      "anchor_px": [
+        480.09,
+        722.92
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "packing_layer_1_5",
+      "label": "packing layer 1 5",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -2.1053019,
+        -1.3274231,
+        1.3395901
+      ],
+      "anchor_px": [
+        426.36,
+        752.47
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "packing_layer_1_6",
+      "label": "packing layer 1 6",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.8026581,
+        -1.5343275,
+        1.3325424
+      ],
+      "anchor_px": [
+        458.87,
+        785.33
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "packing_layer_1_7",
+      "label": "packing layer 1 7",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.478899,
+        -1.5270271,
+        1.3792915
+      ],
+      "anchor_px": [
+        518.65,
+        791.6
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "packing_layer_1_8",
+      "label": "packing layer 1 8",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.2597132,
+        -1.3078461,
+        1.3561249
+      ],
+      "anchor_px": [
+        582.53,
+        788.9
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "inner_bed_1_1",
+      "label": "inner bed 1 1",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.5561366,
+        -1.1031752,
+        1.25735
+      ],
+      "anchor_px": [
+        550.9,
+        776.65
+      ],
+      "sampled_clearance_px": 0.0
+    },
+    {
+      "id": "inner_bed_1_2",
+      "label": "inner bed 1 2",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.71,
+        -0.861,
+        1.305714
+      ],
+      "anchor_px": [
+        549.34,
+        740.32
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "inner_bed_1_3",
+      "label": "inner bed 1 3",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.875,
+        -1.026,
+        1.305714
+      ],
+      "anchor_px": [
+        501.25,
+        745.67
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "inner_bed_1_4",
+      "label": "inner bed 1 4",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.6508174,
+        -1.2417707,
+        1.4405432
+      ],
+      "anchor_px": [
+        518.51,
+        748.44
+      ],
+      "sampled_clearance_px": 0.0
+    },
+    {
+      "id": "packing_layer_2_1",
+      "label": "packing layer 2 1",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.2288847,
+        -1.1528578,
+        1.6069326
+      ],
+      "anchor_px": [
+        605.09,
+        730.12
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "packing_layer_2_2",
+      "label": "packing layer 2 2",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.2757592,
+        -0.7438526,
+        1.6424971
+      ],
+      "anchor_px": [
+        641.25,
+        687.89
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "packing_layer_2_3",
+      "label": "packing layer 2 3",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.71,
+        -0.621,
+        1.602857
+      ],
+      "anchor_px": [
+        575.58,
+        664.33
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "packing_layer_2_4",
+      "label": "packing layer 2 4",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.9963779,
+        -0.739622,
+        1.602857
+      ],
+      "anchor_px": [
+        510.44,
+        660.02
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "packing_layer_2_5",
+      "label": "packing layer 2 5",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -2.115,
+        -1.026,
+        1.602857
+      ],
+      "anchor_px": [
+        457.53,
+        677.47
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "packing_layer_2_6",
+      "label": "packing layer 2 6",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.9486561,
+        -1.4524679,
+        1.6284781
+      ],
+      "anchor_px": [
+        441.22,
+        715.29
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "packing_layer_2_7",
+      "label": "packing layer 2 7",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.6338849,
+        -1.5578585,
+        1.6532679
+      ],
+      "anchor_px": [
+        487.04,
+        734.45
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "packing_layer_2_8",
+      "label": "packing layer 2 8",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.347508,
+        -1.4392347,
+        1.6764345
+      ],
+      "anchor_px": [
+        552.18,
+        734.36
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "inner_bed_2_1",
+      "label": "inner bed 2 1",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.5561376,
+        -1.1031742,
+        1.7113466
+      ],
+      "anchor_px": [
+        550.9,
+        690.3
+      ],
+      "sampled_clearance_px": 0.0
+    },
+    {
+      "id": "inner_bed_2_2",
+      "label": "inner bed 2 2",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.71,
+        -0.861,
+        1.602857
+      ],
+      "anchor_px": [
+        549.34,
+        683.8
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "inner_bed_2_3",
+      "label": "inner bed 2 3",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.875,
+        -1.026,
+        1.602857
+      ],
+      "anchor_px": [
+        501.25,
+        689.15
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "inner_bed_2_4",
+      "label": "inner bed 2 4",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.6508155,
+        -1.2417727,
+        1.5808344
+      ],
+      "anchor_px": [
+        518.51,
+        721.76
+      ],
+      "sampled_clearance_px": 0.0
+    },
+    {
+      "id": "packing_layer_3_1",
+      "label": "packing layer 3 1",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.2235322,
+        -0.9673471,
+        1.9234838
+      ],
+      "anchor_px": [
+        626.34,
+        655.12
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "packing_layer_3_2",
+      "label": "packing layer 3 2",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.5550129,
+        -0.651829,
+        1.9
+      ],
+      "anchor_px": [
+        600.44,
+        617.86
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "packing_layer_3_3",
+      "label": "packing layer 3 3",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.864987,
+        -0.651829,
+        1.9
+      ],
+      "anchor_px": [
+        543.97,
+        602.77
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "packing_layer_3_4",
+      "label": "packing layer 3 4",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -2.0841711,
+        -0.871013,
+        1.9
+      ],
+      "anchor_px": [
+        480.09,
+        609.88
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "packing_layer_3_5",
+      "label": "packing layer 3 5",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -2.1053028,
+        -1.3274221,
+        1.933876
+      ],
+      "anchor_px": [
+        426.36,
+        639.43
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "packing_layer_3_6",
+      "label": "packing layer 3 6",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.802659,
+        -1.5343266,
+        1.9268274
+      ],
+      "anchor_px": [
+        458.87,
+        672.29
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "packing_layer_3_7",
+      "label": "packing layer 3 7",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.4789,
+        -1.5270271,
+        1.9735761
+      ],
+      "anchor_px": [
+        518.65,
+        678.56
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "packing_layer_3_8",
+      "label": "packing layer 3 8",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.2597132,
+        -1.307847,
+        1.9504108
+      ],
+      "anchor_px": [
+        582.53,
+        675.86
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "inner_bed_3_1",
+      "label": "inner bed 3 1",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.5561376,
+        -1.1031752,
+        1.8516359
+      ],
+      "anchor_px": [
+        550.9,
+        663.61
+      ],
+      "sampled_clearance_px": 0.0
+    },
+    {
+      "id": "inner_bed_3_2",
+      "label": "inner bed 3 2",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.71,
+        -0.861,
+        1.9
+      ],
+      "anchor_px": [
+        549.34,
+        627.28
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "inner_bed_3_3",
+      "label": "inner bed 3 3",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.875,
+        -1.026,
+        1.9
+      ],
+      "anchor_px": [
+        501.25,
+        632.63
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "inner_bed_3_4",
+      "label": "inner bed 3 4",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.6508164,
+        -1.2417717,
+        2.0348301
+      ],
+      "anchor_px": [
+        518.51,
+        635.4
+      ],
+      "sampled_clearance_px": 0.0
+    },
+    {
+      "id": "packing_layer_4_1",
+      "label": "packing layer 4 1",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.2288857,
+        -1.1528578,
+        2.2012177
+      ],
+      "anchor_px": [
+        605.09,
+        617.08
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "packing_layer_4_2",
+      "label": "packing layer 4 2",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.2757602,
+        -0.7438498,
+        2.2367811
+      ],
+      "anchor_px": [
+        641.25,
+        574.85
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "packing_layer_4_3",
+      "label": "packing layer 4 3",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.71,
+        -0.621,
+        2.1971431
+      ],
+      "anchor_px": [
+        575.58,
+        551.29
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "packing_layer_4_4",
+      "label": "packing layer 4 4",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.9963779,
+        -0.739622,
+        2.1971431
+      ],
+      "anchor_px": [
+        510.44,
+        546.98
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "packing_layer_4_5",
+      "label": "packing layer 4 5",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -2.115,
+        -1.026,
+        2.1971431
+      ],
+      "anchor_px": [
+        457.53,
+        564.43
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "packing_layer_4_6",
+      "label": "packing layer 4 6",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.9486551,
+        -1.4524679,
+        2.2227635
+      ],
+      "anchor_px": [
+        441.22,
+        602.25
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "packing_layer_4_7",
+      "label": "packing layer 4 7",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.6338849,
+        -1.5578585,
+        2.2475529
+      ],
+      "anchor_px": [
+        487.04,
+        621.41
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "packing_layer_4_8",
+      "label": "packing layer 4 8",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.347508,
+        -1.4392357,
+        2.2707205
+      ],
+      "anchor_px": [
+        552.18,
+        621.32
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "inner_bed_4_1",
+      "label": "inner bed 4 1",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.5561366,
+        -1.1031761,
+        2.3056335
+      ],
+      "anchor_px": [
+        550.9,
+        577.26
+      ],
+      "sampled_clearance_px": 0.0
+    },
+    {
+      "id": "inner_bed_4_2",
+      "label": "inner bed 4 2",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.71,
+        -0.861,
+        2.1971431
+      ],
+      "anchor_px": [
+        549.34,
+        570.76
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "inner_bed_4_3",
+      "label": "inner bed 4 3",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.875,
+        -1.026,
+        2.1971431
+      ],
+      "anchor_px": [
+        501.25,
+        576.11
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "inner_bed_4_4",
+      "label": "inner bed 4 4",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.650816,
+        -1.2417707,
+        2.1751194
+      ],
+      "anchor_px": [
+        518.51,
+        608.72
+      ],
+      "sampled_clearance_px": 0.0
+    },
+    {
+      "id": "packing_layer_5_1",
+      "label": "packing layer 5 1",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.2235322,
+        -0.9673471,
+        2.5177693
+      ],
+      "anchor_px": [
+        626.34,
+        542.08
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "packing_layer_5_2",
+      "label": "packing layer 5 2",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.5550129,
+        -0.651829,
+        2.4942861
+      ],
+      "anchor_px": [
+        600.44,
+        504.82
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "packing_layer_5_3",
+      "label": "packing layer 5 3",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.864987,
+        -0.651829,
+        2.4942861
+      ],
+      "anchor_px": [
+        543.97,
+        489.73
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "packing_layer_5_4",
+      "label": "packing layer 5 4",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -2.0841711,
+        -0.871013,
+        2.4942861
+      ],
+      "anchor_px": [
+        480.09,
+        496.84
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "packing_layer_5_5",
+      "label": "packing layer 5 5",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -2.1053019,
+        -1.3274221,
+        2.528162
+      ],
+      "anchor_px": [
+        426.36,
+        526.39
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "packing_layer_5_6",
+      "label": "packing layer 5 6",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.8026581,
+        -1.5343285,
+        2.5211139
+      ],
+      "anchor_px": [
+        458.87,
+        559.25
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "packing_layer_5_7",
+      "label": "packing layer 5 7",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.478899,
+        -1.5270281,
+        2.567863
+      ],
+      "anchor_px": [
+        518.65,
+        565.52
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "packing_layer_5_8",
+      "label": "packing layer 5 8",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.2597151,
+        -1.3078442,
+        2.5446954
+      ],
+      "anchor_px": [
+        582.53,
+        562.82
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "inner_bed_5_1",
+      "label": "inner bed 5 1",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.5561371,
+        -1.1031752,
+        2.4459224
+      ],
+      "anchor_px": [
+        550.9,
+        550.57
+      ],
+      "sampled_clearance_px": 0.0
+    },
+    {
+      "id": "inner_bed_5_2",
+      "label": "inner bed 5 2",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.71,
+        -0.861,
+        2.4942861
+      ],
+      "anchor_px": [
+        549.34,
+        514.24
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "inner_bed_5_3",
+      "label": "inner bed 5 3",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.875,
+        -1.026,
+        2.4942861
+      ],
+      "anchor_px": [
+        501.25,
+        519.59
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "inner_bed_5_4",
+      "label": "inner bed 5 4",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.6508174,
+        -1.2417688,
+        2.6291156
+      ],
+      "anchor_px": [
+        518.51,
+        522.36
+      ],
+      "sampled_clearance_px": 0.0
+    },
+    {
+      "id": "packing_layer_6_1",
+      "label": "packing layer 6 1",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.2288861,
+        -1.1528568,
+        2.8650055
+      ],
+      "anchor_px": [
+        605.09,
+        490.82
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "packing_layer_6_2",
+      "label": "packing layer 6 2",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.2844825,
+        -0.7898655,
+        2.9179626
+      ],
+      "anchor_px": [
+        634.63,
+        448.59
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "packing_layer_6_3",
+      "label": "packing layer 6 3",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.71,
+        -0.621,
+        2.791429
+      ],
+      "anchor_px": [
+        575.58,
+        438.25
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "packing_layer_6_4",
+      "label": "packing layer 6 4",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.9963779,
+        -0.739622,
+        2.791429
+      ],
+      "anchor_px": [
+        510.44,
+        433.94
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "packing_layer_6_5",
+      "label": "packing layer 6 5",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -2.115,
+        -1.026,
+        2.791429
+      ],
+      "anchor_px": [
+        457.53,
+        451.39
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "packing_layer_6_6",
+      "label": "packing layer 6 6",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.9486547,
+        -1.4524679,
+        2.8633847
+      ],
+      "anchor_px": [
+        441.22,
+        480.4
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "packing_layer_6_7",
+      "label": "packing layer 6 7",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.6338863,
+        -1.5578566,
+        2.865006
+      ],
+      "anchor_px": [
+        487.04,
+        503.96
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "packing_layer_6_8",
+      "label": "packing layer 6 8",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.347508,
+        -1.4392347,
+        2.8650055
+      ],
+      "anchor_px": [
+        552.18,
+        508.28
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "inner_bed_6_1",
+      "label": "inner bed 6 1",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.485817,
+        -1.0767717,
+        2.8870454
+      ],
+      "anchor_px": [
+        566.6,
+        467.95
+      ],
+      "sampled_clearance_px": 0.0
+    },
+    {
+      "id": "inner_bed_6_2",
+      "label": "inner bed 6 2",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.71,
+        -0.861,
+        2.791429
+      ],
+      "anchor_px": [
+        549.34,
+        457.72
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "inner_bed_6_3",
+      "label": "inner bed 6 3",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.875,
+        -1.026,
+        2.791429
+      ],
+      "anchor_px": [
+        501.25,
+        463.07
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "inner_bed_6_4",
+      "label": "inner bed 6 4",
+      "material": "alumina",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.6454506,
+        -1.2347593,
+        2.8854284
+      ],
+      "anchor_px": [
+        520.25,
+        473.3
+      ],
+      "sampled_clearance_px": 2.0
+    },
+    {
+      "id": "pressure_tap",
+      "label": "pressure tap",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.0390196,
+        -0.0691967,
+        2.7601342
+      ],
+      "anchor_px": [
+        1136.66,
+        533.24
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "pressure_tap_lip",
+      "label": "pressure tap lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.249999,
+        -0.0703077,
+        2.7582998
+      ],
+      "anchor_px": [
+        1174.97,
+        543.95
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "column_flange",
+      "label": "column flange",
+      "material": "brushed_steel",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          799.6,
+          327.86
+        ],
+        "right": [
+          1110.3,
+          327.86
+        ]
+      },
+      "anchor_world": [
+        -0.1102304,
+        -0.7638321,
+        3.5768561
+      ],
+      "anchor_px": [
+        851.39,
+        378.31
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "cover_flange",
+      "label": "cover flange",
+      "material": "aluminum",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          816.86,
+          298.66
+        ],
+        "right": [
+          1093.04,
+          298.66
+        ]
+      },
+      "anchor_world": [
+        0.0541215,
+        -0.7219,
+        3.8060002
+      ],
+      "anchor_px": [
+        885.91,
+        339.32
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "clamp_bolt_0",
+      "label": "clamp bolt 0",
+      "material": "brushed_steel",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.7419152,
+        -0.0248585,
+        4.4084177
+      ],
+      "anchor_px": [
+        1087.38,
+        201.66
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "clamp_bolt_1",
+      "label": "clamp bolt 1",
+      "material": "brushed_steel",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.5289826,
+        0.4892092,
+        4.4084182
+      ],
+      "anchor_px": [
+        1104.78,
+        149.6
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "clamp_bolt_2",
+      "label": "clamp bolt 2",
+      "material": "brushed_steel",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0149136,
+        0.7021427,
+        4.4084177
+      ],
+      "anchor_px": [
+        1034.41,
+        107.3
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "clamp_bolt_3",
+      "label": "clamp bolt 3",
+      "material": "brushed_steel",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.5077682,
+        0.4857731,
+        4.3941345
+      ],
+      "anchor_px": [
+        915.55,
+        102.13
+      ],
+      "sampled_clearance_px": 2.0
+    },
+    {
+      "id": "clamp_bolt_4",
+      "label": "clamp bolt 4",
+      "material": "brushed_steel",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.7120848,
+        -0.0248566,
+        4.4084172
+      ],
+      "anchor_px": [
+        822.52,
+        130.89
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "clamp_bolt_5",
+      "label": "clamp bolt 5",
+      "material": "brushed_steel",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.4991517,
+        -0.5389261,
+        4.4084187
+      ],
+      "anchor_px": [
+        805.12,
+        182.96
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "clamp_bolt_6",
+      "label": "clamp bolt 6",
+      "material": "brushed_steel",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0149159,
+        -0.7518587,
+        4.4084182
+      ],
+      "anchor_px": [
+        875.49,
+        225.25
+      ],
+      "sampled_clearance_px": 4.0
+    },
+    {
+      "id": "clamp_bolt_7",
+      "label": "clamp bolt 7",
+      "material": "brushed_steel",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.5289817,
+        -0.5389242,
+        4.4084172
+      ],
+      "anchor_px": [
+        992.41,
+        233.0
+      ],
+      "sampled_clearance_px": 4.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "exploded",
+  "alpha": true,
+  "device": "fixed_bed",
+  "name": "固定床反应器",
+  "view": "exploded",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "6bd8f23f4d2d61bc9f2228460244fb457bb1e748807d09e88cb8e192f3c8a8d9",
+  "scene_sha256": "c0f77b392b47da4f67be09bfdac819137e98f88dd99bca406e01ec343db9eac9",
+  "bounds_px": [
+    405,
+    60,
+    1194,
+    1220
+  ]
+}

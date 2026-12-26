@@ -36,12 +36,22 @@ def executable(name):
     except (OSError, subprocess.TimeoutExpired) as exc:
         return {"status": "failed", "path": location, "reason": str(exc)}
 
-def probe(intent, input_kind):
-    blender = executable("blender")
+def probe(intent, input_kind, blender_path=None):
+    if blender_path is None:
+        blender = executable("blender")
+    else:
+        requested = Path(blender_path)
+        if (not requested.is_absolute()
+                or requested.name.lower() not in {"blender", "blender.exe"}
+                or not requested.is_file()):
+            blender = {"status": "failed", "path": str(requested),
+                       "reason": "--blender 必须是可信的 Blender 可执行文件绝对路径"}
+        else:
+            blender = executable(str(requested))
     inkscape = executable("inkscape")
     if blender["status"] == "available":
         version = re.search(r"\b(\d+)\.(\d+)\b", blender.get("version") or "")
-        blender["supports_workflow"] = bool(version and tuple(map(int, version.groups())) >= (4, 2))
+        blender["supports_workflow"] = bool(version and (4, 3) <= tuple(map(int, version.groups())) < (5, 0))
     else:
         blender["supports_workflow"] = False
     routes = {
@@ -164,7 +174,7 @@ def labels_from_scene(scene, side=None):
         raise ValueError("场景像素尺寸无效")
     labels = []
     for part in scene["parts"]:
-        if not part.get("label"):
+        if not part.get("label") or part.get("visibility", "visible") != "visible":
             continue
         x, y = part["anchor_px"]
         if not all(math.isfinite(n) for n in (x, y)) or not (0 < x < width and 0 < y < height) or part.get("in_frame") is False:

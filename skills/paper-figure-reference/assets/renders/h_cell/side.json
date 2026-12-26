@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.0,
+    -0.9998000264167786,
+    0.019996000453829765
+  ],
+  "parts": [
+    {
+      "id": "half_cell_0",
+      "label": "half cell 0",
+      "material": "glass",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          114.28,
+          749.52
+        ],
+        "right": [
+          617.14,
+          703.91
+        ]
+      },
+      "anchor_world": [
+        -0.72,
+        -0.440001,
+        0.9188
+      ],
+      "anchor_px": [
+        365.71,
+        749.52
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "cup_floor_0",
+      "label": "cup floor 0",
+      "material": "glass",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.72,
+        -0.4400001,
+        0.1745836
+      ],
+      "anchor_px": [
+        365.71,
+        1198.33
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "electrode_0",
+      "label": "electrode 0",
+      "material": "graphite",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.72,
+        -0.0790005,
+        1.7706017
+      ],
+      "anchor_px": [
+        365.71,
+        231.48
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "half_cell_1",
+      "label": "half cell 1",
+      "material": "glass",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          982.86,
+          703.91
+        ],
+        "right": [
+          1485.72,
+          749.52
+        ]
+      },
+      "anchor_world": [
+        0.7200001,
+        -0.4400015,
+        0.9188
+      ],
+      "anchor_px": [
+        1234.29,
+        749.52
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "cup_floor_1",
+      "label": "cup floor 1",
+      "material": "glass",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.7200001,
+        -0.440001,
+        0.1745836
+      ],
+      "anchor_px": [
+        1234.29,
+        1198.33
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "electrode_1",
+      "label": "electrode 1",
+      "material": "platinum",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.72,
+        -0.0790005,
+        1.7706017
+      ],
+      "anchor_px": [
+        1234.29,
+        231.48
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "ion_bridge",
+      "label": "ion bridge",
+      "material": "glass",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.1698899,
+        0.8033978
+      ],
+      "anchor_px": [
+        800.0,
+        815.86
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "junction_membrane",
+      "label": "junction membrane",
+      "material": "ptfe",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        0.0,
+        0.8
+      ],
+      "anchor_px": [
+        800.0,
+        815.86
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "support_cap_0",
+      "label": "support cap 0",
+      "material": "ptfe",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.816421,
+        -0.4475522,
+        1.6734509
+      ],
+      "anchor_px": [
+        307.55,
+        294.51
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "terminal_0",
+      "label": "terminal 0",
+      "material": "copper",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.72,
+        -0.1010003,
+        1.9855201
+      ],
+      "anchor_px": [
+        365.71,
+        102.14
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "support_cap_1",
+      "label": "support cap 1",
+      "material": "ptfe",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.623579,
+        -0.4475522,
+        1.6734509
+      ],
+      "anchor_px": [
+        1176.13,
+        294.51
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "terminal_1",
+      "label": "terminal 1",
+      "material": "copper",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.72,
+        -0.1010003,
+        1.9855201
+      ],
+      "anchor_px": [
+        1234.29,
+        102.14
+      ],
+      "sampled_clearance_px": 32.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "h_cell",
+  "name": "H型电解池",
+  "view": "side",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "dc2151c8ac6205bf7afc468f604044130ebc3b7214eaeac96eb35bc64ba26e24",
+  "scene_sha256": "97684d459e59ce7894cfc4b94ff7fece5bb5caa432c11e3081b0d7459fc2aecb",
+  "bounds_px": [
+    88,
+    59,
+    1512,
+    1221
+  ]
+}

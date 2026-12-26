@@ -180,7 +180,7 @@ def build(blob, spec):
     heights = [max(len(t) for t in legend[k:k+cols])*23+15 for k in range(0,len(legend),cols)]
     vh = foot_y+16+sum(heights)+24
     f = lambda x: f"{x:.3f}".rstrip("0").rstrip(".")
-    root = ET.Element("{%s}svg"%SVG, {"version":"1.1","width":f(vw),"height":f(vh),"viewBox":f"0 0 {f(vw)} {f(vh)}","font-family":"DejaVu Sans, Noto Sans CJK SC, sans-serif"})
+    root = ET.Element("{%s}svg"%SVG, {"version":"1.1","width":f(vw),"height":f(vh),"viewBox":f"0 0 {f(vw)} {f(vh)}","font-family":"Noto Sans CJK SC, DejaVu Sans, sans-serif"})
     sub(root,"title",text=title)
     sha = hashlib.sha256(blob).hexdigest()
     sub(root,"desc",text="Original raster is embedded unmodified. Disable the callouts group to see the full source unobscured. Labels are editable and supplied by the author.")

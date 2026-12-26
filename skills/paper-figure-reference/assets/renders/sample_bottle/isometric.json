@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.5773502588272095,
+    -0.5773502588272095,
+    0.5773502588272095
+  ],
+  "parts": [
+    {
+      "id": "bottle_body",
+      "label": "bottle body",
+      "material": "glass",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          512.05,
+          721.07
+        ],
+        "right": [
+          1087.95,
+          721.07
+        ]
+      },
+      "anchor_world": [
+        0.4242632,
+        -0.4242635,
+        1.2442632
+      ],
+      "anchor_px": [
+        800.0,
+        721.07
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "shoulder",
+      "label": "shoulder",
+      "material": "glass",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          513.18,
+          405.55
+        ],
+        "right": [
+          1086.82,
+          405.55
+        ]
+      },
+      "anchor_world": [
+        0.2449024,
+        -0.2449026,
+        1.7798753
+      ],
+      "anchor_px": [
+        800.0,
+        425.34
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "mouth",
+      "label": "mouth",
+      "material": "glass",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          680.55,
+          318.35
+        ],
+        "right": [
+          919.45,
+          318.35
+        ]
+      },
+      "anchor_world": [
+        0.1979899,
+        -0.1979899,
+        1.9250968
+      ],
+      "anchor_px": [
+        800.0,
+        345.87
+      ],
+      "sampled_clearance_px": 20.0
+    },
+    {
+      "id": "screw_cap",
+      "label": "screw cap",
+      "material": "plastic",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0899999,
+        -0.0900002,
+        2.1899998
+      ],
+      "anchor_px": [
+        800.0,
+        191.63
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "base_disk",
+      "label": "base disk",
+      "material": "glass",
+      "role": "internal",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.2059555,
+        -0.563231,
+        0.0733161
+      ],
+      "anchor_px": [
+        672.02,
+        1189.0
+      ],
+      "sampled_clearance_px": 12.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "sample_bottle",
+  "name": "取样瓶",
+  "view": "isometric",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "d7aa0eedc75095e39c9882142a3f56fda6125f7db9f8a12a846bd1ef334776f5",
+  "scene_sha256": "bca4b7eb82258202c1d832c2a2dc209a5be6720a119a4050eed313122cec4dd1",
+  "bounds_px": [
+    495,
+    61,
+    1105,
+    1220
+  ]
+}

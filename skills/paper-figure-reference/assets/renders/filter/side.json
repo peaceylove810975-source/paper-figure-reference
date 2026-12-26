@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "unit": "cm",
+  "width": 1600,
+  "height": 1280,
+  "evidence": "Original illustrative template. Geometry, ports, layers, dimensions and colors are design assumptions, not experimental evidence or an engineering specification.",
+  "coordinate_origin": "top-left",
+  "view_direction": [
+    0.0,
+    -0.9998000264167786,
+    0.019996000453829765
+  ],
+  "parts": [
+    {
+      "id": "vessel_wall",
+      "label": "vessel wall",
+      "material": "stainless_steel",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {
+        "left": [
+          496.23,
+          569.25
+        ],
+        "right": [
+          1103.77,
+          569.25
+        ]
+      },
+      "anchor_world": [
+        0.0,
+        -0.6400003,
+        1.0477998
+      ],
+      "anchor_px": [
+        800.0,
+        569.25
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "bottom_head",
+      "label": "bottom head",
+      "material": "stainless_steel",
+      "role": "structure",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.5670938,
+        0.1088024
+      ],
+      "anchor_px": [
+        800.0,
+        1038.88
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "removable_cover",
+      "label": "removable cover",
+      "material": "stainless_steel",
+      "role": "panel",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.6900005,
+        1.9587998
+      ],
+      "anchor_px": [
+        800.0,
+        113.41
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "pleated_cartridge",
+      "label": "pleated cartridge",
+      "material": "ptfe",
+      "role": "shell",
+      "in_frame": true,
+      "visibility": "unconfirmed",
+      "anchor_source": "projected_center",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        0.0,
+        1.045
+      ],
+      "anchor_px": [
+        800.0,
+        564.24
+      ],
+      "sampled_clearance_px": null
+    },
+    {
+      "id": "feed",
+      "label": "feed",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -0.8475,
+        -0.1598969,
+        1.5331979
+      ],
+      "anchor_px": [
+        375.39,
+        321.29
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "feed_lip",
+      "label": "feed lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        -1.0875,
+        -0.1998692,
+        1.5339973
+      ],
+      "anchor_px": [
+        255.14,
+        321.29
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "outlet",
+      "label": "outlet",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.8475,
+        -0.1598949,
+        1.8531979
+      ],
+      "anchor_px": [
+        1224.61,
+        161.0
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "outlet_lip",
+      "label": "outlet lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        1.0875,
+        -0.1998692,
+        1.8539975
+      ],
+      "anchor_px": [
+        1344.86,
+        161.0
+      ],
+      "sampled_clearance_px": 12.0
+    },
+    {
+      "id": "blowdown",
+      "label": "blowdown",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.1000004,
+        -0.0605
+      ],
+      "anchor_px": [
+        800.0,
+        1119.0
+      ],
+      "sampled_clearance_px": 32.0
+    },
+    {
+      "id": "blowdown_lip",
+      "label": "blowdown lip",
+      "material": "stainless_steel",
+      "role": "port",
+      "in_frame": true,
+      "visibility": "visible",
+      "anchor_source": "mesh_first_hit",
+      "side_anchors_px": {},
+      "anchor_world": [
+        0.0,
+        -0.124999,
+        -0.2250002
+      ],
+      "anchor_px": [
+        800.0,
+        1201.65
+      ],
+      "sampled_clearance_px": 12.0
+    }
+  ],
+  "render_device": "CPU",
+  "render_style": "material",
+  "alpha": true,
+  "device": "filter",
+  "name": "过滤器",
+  "view": "side",
+  "samples": 6,
+  "denoise": "bounded",
+  "blender_version": "4.5.18 LTS",
+  "renderer": "Cycles",
+  "studio": "bsdf",
+  "sha256": "985a9176853501ec5dd0ca2bc8a786cfd29c86b00d754311c7bff4ea818479d0",
+  "scene_sha256": "da418d7b462a8a337118c3bd6b0be8e90714af33fb0e63e3e11337f1a394550c",
+  "bounds_px": [
+    238,
+    60,
+    1362,
+    1220
+  ]
+}
