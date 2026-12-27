@@ -6,6 +6,8 @@
 python -X utf8 scripts/setup_blender.py --cache-dir "<你可写且信任的新缓存目录>"
 ```
 
+自动绘图入口会在以下用户缓存子目录寻找已校验的便携程序。Windows 默认在 `%LOCALAPPDATA%/paper-figure-reference/blender`，Linux 默认在 `~/.cache/paper-figure-reference/blender` 或 `$XDG_CACHE_HOME/paper-figure-reference/blender`。如果使用其他目录，把成功检测到的程序绝对路径通过 `auto --blender` 提供给本次任务。自动绘图只检查既有程序，无法用作下载器。
+
 - 返回 `ready` 时，读取 JSON 的 `executable`（绝对路径）与 `version`。可以通过 `--blender "<已知 Blender 程序的绝对路径>"` 指定手头已有安装；不会编辑系统 PATH，也不会更换已有安装。缓存只放在用户自己控制的目录，不使用共享可写目录。运行时不启用 Blender 用户偏好或自动脚本。
 - 返回 `portable_consent_required` 时，只读探测已经完成，还没有下载。告诉实际使用者将从 Blender 基金会下载哪个包、多少字节及放在哪里。确认之后才加 `--allow-download`，或对已有的官网下载包使用 `--archive "<ZIP 或 TAR.XZ 路径>"`。运行后缓存的独立程序可离线读取；不需要全局安装、改 PATH 或安装插件。
 - 官方版本固定为 **4.5.18 LTS**。Linux x64 .tar.xz **377,791,068** 字节，Windows x64 .zip **398,359,975** 字节。校验值来自[ Blender 基金会官方下载目录 SHA-256 清单](https://download.blender.org/release/Blender4.5/blender-4.5.18.sha256)，程序不从下载内容接受可替换的校验值。不套用 macOS、ARM64 或其他 Linux 发行版的包。没有支持的便携包时可以提供本机已兼容程序，或继续 2D。

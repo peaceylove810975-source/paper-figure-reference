@@ -1,4 +1,4 @@
 interface:
   display_name: "科研绘图与论文图参考"
-  short_description: "保留原图改标注，离线组合三维装置视图，检索文献图并复核实验信息"
-  default_prompt: "用 $paper-figure-reference 处理这张科研图，先保留原图按要求改标注，核对结构与图例，再交付可编辑图和预览。"
+  short_description: "自动选择保真改图、已有三维视图或新建装置模型，检索论文图并核对实验信息"
+  default_prompt: "用 $paper-figure-reference 按我的要求处理科研图，自动判断本机绘图条件，核对结构与标注，再交付成图和检查结果。"

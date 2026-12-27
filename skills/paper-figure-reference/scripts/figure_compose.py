@@ -59,7 +59,8 @@ def rounded(values):
 
 
 class Diagram:
-    def __init__(self, job):
+    def __init__(self, job, *, local_view=None):
+        self.local_view = local_view
         fields(job, "size language font_size devices labels links evidence require_renders")
         self.w, self.h = coords(job.get("size", [3200, 1920]), 2, "size")
         check(all(type(v) is int and 320 <= v <= 10000 for v in (self.w, self.h))
@@ -105,7 +106,11 @@ class Diagram:
         x, y, w, h = coords(entry.get("box"), 4, "box")
         check(w > 0 and h > 0 and inside((x, y), self.canvas) and inside((x + w, y + h), self.canvas),
               f"设备 {name} 布局越界或没有面积")
-        if (key, view) not in self.assets:
+        if self.local_view is not None:
+            asset, roles = self.local_view
+            check((key, view) == (asset.key, asset.view), "本地场景与视图不匹配")
+            self.assets[key, view] = asset
+        elif (key, view) not in self.assets:
             asset = load_asset(key, view, self.required)
             if asset.kind == "vector_fallback":
                 self.warnings.append(f"{key}/{view} 缺少预渲染，使用设备库矢量投影，遮挡和透明效果待复核")
@@ -121,7 +126,7 @@ class Diagram:
         if asset.kind == "prerender" and s > 1.01:
             self.warnings.append(f"{name} 位图放大至原像素的 {s:.2f} 倍，请核对印刷清晰度")
         self.devices[name] = {"asset": asset, "offset": (dx, dy), "scale": s, "bounds": bounds,
-                              "roles": {p[0]: p[3] for p in build(key).parts}}
+                              "roles": roles if self.local_view is not None else {p[0]: p[3] for p in build(key).parts}}
         if "caption" in entry:
             caption = entry["caption"]
             at = coords(caption.get("at", [x + w / 2, bounds[3] + self.font_size * 1.7]), 2, "caption.at")

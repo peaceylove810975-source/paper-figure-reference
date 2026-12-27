@@ -36,24 +36,53 @@ def executable(name):
     except (OSError, subprocess.TimeoutExpired) as exc:
         return {"status": "failed", "path": location, "reason": str(exc)}
 
-def probe(intent, input_kind, blender_path=None):
-    if blender_path is None:
-        blender = executable("blender")
-    else:
+def find_blender(blender_path=None, verify_startup=False):
+    """Prefer a working local build. Only the caller may supply a binary path."""
+    from setup_blender import candidate_paths, portable_candidate, smoke
+    errors = []
+    if blender_path is not None:
         requested = Path(blender_path)
-        if (not requested.is_absolute()
-                or requested.name.lower() not in {"blender", "blender.exe"}
+        if (not requested.is_absolute() or requested.name.lower() not in {"blender", "blender.exe"}
                 or not requested.is_file()):
-            blender = {"status": "failed", "path": str(requested),
-                       "reason": "--blender 必须是可信的 Blender 可执行文件绝对路径"}
-        else:
-            blender = executable(str(requested))
-    inkscape = executable("inkscape")
-    if blender["status"] == "available":
-        version = re.search(r"\b(\d+)\.(\d+)\b", blender.get("version") or "")
-        blender["supports_workflow"] = bool(version and (4, 3) <= tuple(map(int, version.groups())) < (5, 0))
+            return {"status":"failed", "path":str(requested), "supports_workflow":False,
+                    "reason":"--blender 必须是可信的 Blender 可执行文件绝对路径"}
+        candidates = [requested]
     else:
-        blender["supports_workflow"] = False
+        candidates = list(candidate_paths(None))
+        try:
+            cached = portable_candidate()
+            if cached and cached not in candidates:
+                candidates.append(cached)
+        except (OSError, ValueError, TypeError, RecursionError) as exc:
+            errors.append(str(exc))
+
+    first = None
+    for path in candidates:
+        info = executable(str(path))
+        match = re.match(r"^Blender (4\.[345]\.\d+)\b", info.get("version") or "")
+        ok = info["status"] == "available" and bool(match)
+        if ok and verify_startup:
+            try:
+                smoke(path, workflow=True)
+            except (OSError, ValueError, subprocess.SubprocessError) as exc:
+                ok = False
+                info.update(status="failed", reason=str(exc))
+        info["supports_workflow"] = ok
+        info["verification"] = ("background_cycles" if verify_startup else "version") if ok else "failed"
+        if ok:
+            return info
+        if first is None:
+            first = info
+        errors.append(info.get("reason") or info.get("version") or "Blender not usable")
+    result = first or {"status":"unavailable", "path":None, "supports_workflow":False}
+    if errors:
+        result["issues"] = errors
+    return result
+
+
+def probe(intent, input_kind, blender_path=None):
+    blender = find_blender(blender_path)
+    inkscape = executable("inkscape")
     routes = {
         ("preserve", "raster"): "raster-overlay",
         ("preserve", "svg"): "manual-vector-edit-on-copy",

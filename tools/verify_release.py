@@ -32,6 +32,9 @@ EVIDENCE = "id sha256 licence license_label authors rights doi guide preview url
 EVIDENCE_SHA = "ce011079d6d5ad6ff9c3026115830fb0902b2662a03badfc7180ef2ffd74aa45"
 CATALOG_SHA = "2bc246c7d641042cc8c131582a40526b77b64061a7b63acf94eaa8a921165c39"
 PUBLIC_BINARIES = {
+    "assets/gallery/new-stage.png": "a99ed1e2439a5acbb528c42bdc0ea526dbd306ac29c8187ebd3d9d4c8a7aa2b7",
+    "examples/new-stage/scene.view.png": "fe2dd57c71a697fd2c1349d4893935a20bd1d2671cc73eae08e136679ce94452",
+    "examples/new-stage/scene.view.json": "e9f48ed7feb8453d87f0db54ffec84911be56a06e78eaea4dacb0906e0274801",
     "references/装置绘图/模板/plate-cell.blend": "06a25c3a03b9ded06d0eeca600dde6b7264c09cf50f09e8d4d6710b35bd5efac",
     "assets/fonts/NotoSansCJKsc-Regular.otf": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
 }
@@ -53,6 +56,8 @@ REQUIRED.update({
     "scripts/visible_anchors.py", "scripts/setup_blender.py", "scripts/figure_inspect.py",
     "scripts/figure_compare.py", "scripts/scene_validation.py", "scripts/render_finish.py",
     "scripts/figure_replay.py", "scripts/figure_bundle.py", "scripts/device_explode.py",
+    "scripts/figure_auto.py", "scripts/figure_view.py", "scripts/figure_workflow.py",
+    "examples/new-stage/draw.json", "examples/new-stage/scene.json", "references/自动出图与新装置.md",
 })
 REFERENCE_ART = {"references/装置绘图/设备图谱.png", "references/装置绘图/设备图谱.svg"} | {
     "references/装置绘图/模板/" + name for name in (
@@ -64,6 +69,7 @@ EXAMPLES = {"examples/" + name for name in (
     "compose-job.json", "detail-panel.json", "make_edit_example.py", "overlay.json",
     "render-job.json", "review-example.json", "science-scene.json", "device-library/atlas-60.png",
     "annotate-job.json", "annotate-source.png", "compose-cell.json",
+    "new-stage/draw.json", "new-stage/scene.json",
 )} | {"assets/gallery/" + name for name in (
     "cell.png", "workflow.png", "annotate.png", "devices.jpg", "views.jpg", "compare.png",
 )}

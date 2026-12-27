@@ -1,0 +1,12 @@
+{
+  "scene": "scene.json",
+  "label_side": "direct",
+  "label_ids": [
+    "bed",
+    "left_roller",
+    "coupon",
+    "platen",
+    "ram",
+    "right_block"
+  ]
+}

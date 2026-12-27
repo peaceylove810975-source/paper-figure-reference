@@ -141,13 +141,34 @@ def verify(folder):
             metrics=check_edit(folder,job)
         elif "devices" in job:
             metrics=check_composition(folder,job)
-        elif job.get("mode")=="rebuild":
+        elif job.get("mode") in ("rebuild","reuse_view"):
             from figure_workflow import review
             result=review(member(folder,"figure.svg"),{},member(folder,"model.png"))
             check(result["status"]!="fail" and read(folder,"mesh-check.json")["status"]!="fail","模型检查失败")
-            for name,sha in read(folder,"check.json")["files"].items():
+            files=read(folder,"check.json")["files"]
+            reused=job["mode"]=="reuse_view"
+            required={"figure.svg","model.png","job.json","scene-metadata.json","mesh-check.json"}
+            if job.get("svg_renderer"):
+                required.add("figure.png")
+            else:
+                check(not (folder/"figure.png").exists(),"仅 SVG 的导出目录混入旧 PNG")
+            if not reused:
+                required.add("model.blend")
+            check(required<=files.keys(),"三维交付清单不完整")
+            for name,sha in files.items():
                 check(digest(member(folder,name))==sha,"渲染文件与验收记录不符")
-            metrics={"mode":"render","mesh":read(folder,"mesh-check.json")["status"]}
+            if reused or "scene.json" in files or "label_ids" in job:
+                from figure_view import load
+                check({"scene.json","scene.view.png","scene.view.json"}<=files.keys(),"缺少可复用视图")
+                scene=read(folder,"scene.json")
+                check(scene==job["scene_input"],"场景输入与交付目录不匹配")
+                data=load(member(folder,"scene.json"),scene)
+                check(data and data[0]==member(folder,"model.png").read_bytes() and
+                      data[1]==read(folder,"scene-metadata.json") and data[2]==read(folder,"mesh-check.json"),
+                      "视图与本次图像或网格记录不一致")
+                svg_tree(member(folder,"figure.svg"))
+                check(not reused or not (folder/"model.blend").exists(),"复用视图不应声称新建模型")
+            metrics={"mode":"reuse_view" if reused else "render","mesh":read(folder,"mesh-check.json")["status"]}
         else:
             raise ValueError("未识别交付目录")
         return {"status":"pending","automatic":"pass","metrics":metrics,

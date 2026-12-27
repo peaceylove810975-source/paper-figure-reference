@@ -1,14 +1,36 @@
-# 科研绘图与论文图参考 · 2.1
+# 科研绘图与论文图参考 · 2.2
 
-用同一套本地脚本给实验图换标注、组合三维装置视图，或查找论文图案例。**改图和组合都不需要安装 Blender。** 只有从头建模、更改几何、重新开剖面或切换任意视角才需要它。
+保留原图改标注、组合实验装置或绘制全新的三维场景。**不必预先确认对方有没有 Blender。** 下载后会检查本机条件。用户说清楚要改哪里或画什么即可。
 
 ## 复制这一句话给智能体
 
-> 请按 https://github.com/peaceylove810975-source/paper-figure-reference 的 README 安装或备份升级完整版，允许在独立环境安装轻量绘图依赖，无需安装 Blender，先展示本机生成的双语剖面和保真改图并报告逐像素核对结果，再按我的要求处理附件。
+> 请按 https://github.com/peaceylove810975-source/paper-figure-reference 的 README 安装或备份升级完整版，允许在独立环境安装轻量依赖，自检后自动选择合适的绘图方式处理我的附件。
 
-[完整 ZIP](https://github.com/peaceylove810975-source/paper-figure-reference/releases/download/v2.1.0/paper-figure-reference-v2.1.0-full.zip) · [SHA-256](https://github.com/peaceylove810975-source/paper-figure-reference/releases/download/v2.1.0/paper-figure-reference-v2.1.0-full.zip.sha256) · [安装脚本](get_skill.py) · [技能入口](skills/paper-figure-reference/SKILL.md) · [版本记录](CHANGELOG.md)
+[完整 ZIP](https://github.com/peaceylove810975-source/paper-figure-reference/releases/download/v2.2.0/paper-figure-reference-v2.2.0-full.zip) · [SHA-256](https://github.com/peaceylove810975-source/paper-figure-reference/releases/download/v2.2.0/paper-figure-reference-v2.2.0-full.zip.sha256) · [安装脚本](get_skill.py) · [技能入口](skills/paper-figure-reference/SKILL.md) · [版本记录](CHANGELOG.md)
 
-适合能联网下载、读写本地文件并运行 Python 的智能体。纯聊天客户端可查看图例和文献资料。不能执行本地工具时，不会自动生成文件。首次下载和可选依赖安装需要网络，之后绘图和检索均可本地运行。模型服务本身是否联网由客户端决定。
+接收方的智能体需要能下载文件、读写本机目录并执行 Python。首次联网取得安装文件及轻量依赖，之后绘图和检索可以离线执行。模型服务是否联网由客户端决定。没有程序执行能力的聊天客户端可以查看公开样图与文献资料。
+
+## 自动判断如何生效
+
+收到上面的一句话时，执行下方[安装步骤](#供智能体执行的安装步骤)。安装后读取实际安装目录的 SKILL.md。日常绘图用 `scripts/figure.py auto`。智能体负责理解用户要求和核对原图，程序执行以下选择，不自行下载 Blender。
+
+| 收到的任务 | 实际处理 |
+| --- | --- |
+| 只换图例、编号或原图文字 | 直接编辑授权的像素范围，保护区差异必须为零。无需 Blender |
+| 双语标注、固定视图或装置流程图 | 用已核对的预渲染视图组合，拒绝简化投影代替正式图 |
+| 三维重绘一台通用设备 | 检测兼容版本和后台启动。条件合适时用 Blender 建模，否则只使用同一设备的同一视角 |
+| 库外设备 | 先依据已有资料准备场景。能渲染就新建模型，已有匹配视图时也可离线改标注。缺条件时保留可接续任务 |
+| 必须交付可编辑模型或换视角 | 加 `--model-required`。没有新模型时明确标出缺口，只有经用户同意才下载便携版 |
+
+完整安装包含 60 种通用设备的 216 张 Blender Cycles 视图、24 种示意材质和 191 幅带来源与许可的文献参考图。预制视图只能说明对应的通用构型。单张照片不能证明隐藏部件或真实尺寸，结构不同的设备需要独立建模。
+
+## 新装置如何跨电脑使用
+
+下面的三点弯曲夹具在 60 种模板之外。37 个部件由独立场景定义，图片由 Blender 渲染。只改六个标注时，接收方无需重新渲染。换相机、改材质或改尺寸会使旧视图失效。
+
+![三点弯曲试验夹具的双侧标注示意](skills/paper-figure-reference/assets/gallery/new-stage.png)
+
+[绘图任务](skills/paper-figure-reference/examples/new-stage/draw.json) · [场景参数](skills/paper-figure-reference/examples/new-stage/scene.json) · [原始投影](skills/paper-figure-reference/examples/new-stage/scene.view.png) · [投影记录](skills/paper-figure-reference/examples/new-stage/scene.view.json) · [新建场景、换机改标注与提交检查](skills/paper-figure-reference/references/自动出图与新装置.md)
 
 ## 首次安装会得到什么
 
@@ -31,7 +53,7 @@
 1. 先识别运行智能体的账户及操作系统。选择 Python 3.9 或更新版本，推荐 3.12。Windows 可用 `py -3`，macOS 或 Linux 常用 `python3`。终端、WSL 和远程工作区的用户目录可能不同。
 2. 将 [get_skill.py 原始文件](https://raw.githubusercontent.com/peaceylove810975-source/paper-figure-reference/main/get_skill.py) 保存到独立临时目录，阅读后运行下面的命令。已有完整仓库或已解压的发布包时，直接用同参数运行根目录的 `install.py`，避免重复下载。
 3. 把 `--client auto` 替换为当前宿主的 `deepseek`、`codex`、`claude` 或 `opencode`。不确定时用 `auto`。自定义客户端传 `--dest <个人技能父目录>`，目录最后一层通常是 `skills`。
-4. 读取安装器打印的 `runtime.json`，用其中的 `python` 和 `skill` 继续工作。直接展示本次生成的 `demo/figure.png` 和 `annotation/figure.png`，报告 `sample_comparison.cell` 和 `sample_comparison.annotate` 的状态，附上 `share_check` 指向的 `share-check.json`，再核对 `check.json` 和 `edit-check.json`。若只输出 SVG，明确缺失的依赖，说明保真改图是否已跑通。不要拿 README 里的图冒充本次输出。
+4. 用安装器打印的 `runtime.json` 中的 `python` 和 `skill` 继续。展示本次生成的双语剖面、保真图例和夹具标注，缺少项如实说明。报告 `auto_routes` 的实测路径、`sample_comparison` 的两张基准图对照和保护区差异。无法导出 PNG 时展示可用的 SVG。不要将本页示例作为本机生成的图。
 5. 读取目标目录的 `SKILL.md`。若当前客户端尚未刷新技能列表，可以先从安装目录直接调用脚本。下次新会话里点名 `paper-figure-reference`，核对实际加载位置。客户端是否自动识别，须在该客户端中验证。收到附件时按本次授权继续处理，不将用户图片上传到公共仓库。
 
 ```sh
@@ -60,7 +82,7 @@ python -B -X utf8 get_skill.py --client auto --online --upgrade
 如果能访问 Git 仓库但下载脚本或 Releases 不通，可以在新的工作目录获取同一版本。核对下载来源，检查输出是否包含 191 幅参考图和 216 组视图，再从该目录安装。Git 检出按标签定位版本，它没有完整 ZIP 里单独生成的清单。
 
 ```sh
-git clone --depth 1 --branch v2.1.0 --single-branch https://github.com/peaceylove810975-source/paper-figure-reference.git
+git clone --depth 1 --branch v2.2.0 --single-branch https://github.com/peaceylove810975-source/paper-figure-reference.git
 cd paper-figure-reference
 python -B -X utf8 tools/verify_release.py . --json
 python -B -X utf8 install.py --client auto --online --upgrade
@@ -99,25 +121,28 @@ DeepSeek Harness 设置了 `DSH_AGENTS_HOME` 或 `DSH_HOME` 时，安装器会�
 | 需求 | 让智能体执行 |
 | --- | --- |
 | 检查环境 | `python -B -X utf8 scripts/figure.py doctor` |
-| 测量原图和像素坐标 | `python -B -X utf8 scripts/figure.py inspect --source "source.png" --outdir inspection` |
-| 只换原图图例 | `python -B -X utf8 scripts/figure.py annotate --job examples/annotate-job.json --outdir demo-legend` |
-| 电导池双语示例 | `python -B -X utf8 scripts/figure.py demo --outdir demo-cell` |
-| 确定可见端口 | `python -B -X utf8 scripts/figure.py catalog --device 管式炉 --view section` |
-| 单台设备剖面 | `python -B -X utf8 scripts/figure.py compose --device 管式炉 --view section --outdir furnace` |
-| 多设备流程图 | `python -B -X utf8 scripts/figure.py compose --job examples/compose-job.json --outdir demo-flow` |
+| 原图测量，先核对编号和授权范围 | `python -B -X utf8 scripts/figure.py auto --source "source.png" --outdir inspection` |
+| 只换原图图例 | `python -B -X utf8 scripts/figure.py auto --job examples/annotate-job.json --outdir demo-legend` |
+| 已核对的库外场景，无需渲染 | `python -B -X utf8 scripts/figure.py auto --job examples/new-stage/draw.json --no-blender --outdir demo-stage` |
+| 新建模型，必须得到 .blend | `python -B -X utf8 scripts/figure.py auto --job examples/new-stage/draw.json --model-required --outdir stage-model` |
+| 重绘单设备，自动判断渲染条件 | `python -B -X utf8 scripts/figure.py auto --device 管式炉 --view section --outdir furnace` |
+| 组合三台设备 | `python -B -X utf8 scripts/figure.py auto --job examples/compose-job.json --outdir demo-flow` |
+| 核对可用端口 | `python -B -X utf8 scripts/figure.py catalog --device 管式炉 --view section` |
 | 对照公开样例逐像素检查 | `python -B -X utf8 scripts/figure.py compare --example cell --bundle demo-cell` |
 | 用上次的改图或组合目录复现 | `python -B -X utf8 scripts/figure.py replay --bundle demo-cell --outdir repeated-cell` |
 | 检查新场景配置，无需 Blender | `python -B -X utf8 scripts/figure.py validate-scene --scene examples/science-scene.json` |
 | 生成新几何和可编辑三维模型 | `python -B -X utf8 scripts/figure.py render --job examples/render-job.json --outdir demo-render --blender <可执行文件绝对路径>` |
 
+读取新目录的 `auto.json`。测量、已生成、仅 SVG 和待补资料分开记录。只有真实成图可作为成品，先核对标注、图层和实际输出。保真版与三维版都需要时按此顺序分开交付。
+
 - **原图优先。** 用户只要修改编号、图例或文字时，使用原始像素坐标和明确授权的区域。比对遮罩外像素，结果须为 0。旧字覆盖设备时需要可核准的无字底图。独立文末图例可按原文证据重新排版。见[操作说明](skills/paper-figure-reference/references/same-canvas-edit.md)和[任务示例](skills/paper-figure-reference/examples/annotate-job.json)。
-- **无需本地渲染的三维视图。** 60 种设备各有标准、侧面和轴测 3 张图，12 种另有剖面、半透明和爆炸 3 张图，共 216 张。参见[设备图谱](skills/paper-figure-reference/assets/gallery/devices.jpg)、[视图示例](skills/paper-figure-reference/assets/gallery/views.jpg)与[组合说明](skills/paper-figure-reference/references/高清素材组合.md)。如果缺文件，明确记录是否改用了矢量投影。
+- **无需本地渲染的三维视图。** 60 种设备各有标准、侧面和轴测 3 张图，12 种另有剖面、半透明和爆炸 3 张图，共 216 张。参见[设备图谱](skills/paper-figure-reference/assets/gallery/devices.jpg)、[视图示例](skills/paper-figure-reference/assets/gallery/views.jpg)与[组合说明](skills/paper-figure-reference/references/高清素材组合.md)。自动组合缺文件就报告缺失项，旧的基础包演示可单独使用矢量示意。
 - **新建场景。** 可调整部件、几何、视角和 24 种材质，见[模型库](skills/paper-figure-reference/references/device-library-2.0.md)。先探测已有 Blender。确实需要且得到使用者确认后，才按[便携版说明](skills/paper-figure-reference/references/portable-blender-setup.md)下载。未确认的信息标作示意。
 - **验收。** 检查实际导出的图、图例编号、管线方向、端口、比例和遮挡。自动检查不判断装置是否符合实验记录。见[客户端验收](docs/客户端验收.md)和[成稿核验](skills/paper-figure-reference/references/成稿核验.md)。
 
 ## 怎样判断两台电脑的出图是否一致
 
-安装器会用本机重新生成示例。看安装结束时显示的 `share-check.json`，或在 `runtime.json` 中查找它的路径 `share_check`。这份摘要只包含软件版本、出图方式、素材数量与两个公开样例的检查数字，便于发给对方排查差异。含本机路径的运行记录和个人实验图留在本地。
+安装器会用本机重新生成示例。看安装结束时显示的 `share-check.json`，或在 `runtime.json` 中查找它的路径 `share_check`。摘要只含软件版本、公开样例的出图方式、素材数量和两张基准图的核对数字，可用于排查差异。完整依赖就绪时，`auto_routes` 会显示 `cell=compose`、`annotate=annotate`、`new_stage=reuse_view`。含本机路径的运行记录和个人实验图留在本地。
 
 先看 `render_asset_pairs` 是否为 216、`cell_source` 是否为 `prerender`。如果显示 `vector_fallback`，本次使用了矢量示意。再看 `samples.cell` 与 `samples.annotate`。后者的 `outside_changed_pixels` 表示只改公开样例的图例时有多少保护区像素发生变化，应为 0。即使智能体不能看图，也能读取这些结果。
 

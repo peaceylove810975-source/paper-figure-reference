@@ -1,0 +1,776 @@
+{
+  "schema_version": 1,
+  "source": "Cycles",
+  "scene_sha256": "ecab08d061a91991827f36425dd676f3aeff77b2f8755ad00896b5891345f596",
+  "png_sha256": "fe2dd57c71a697fd2c1349d4893935a20bd1d2671cc73eae08e136679ce94452",
+  "projection": {
+    "schema_version": 1,
+    "unit": "mm",
+    "width": 2000,
+    "height": 1280,
+    "evidence": "原创三点弯曲夹具外观示意。部件相对位置、尺寸、颜色与材质仅用于验证绘图流程，未对应真实实验数据、加载工况或制造图。",
+    "coordinate_origin": "top-left",
+    "view_direction": [
+      0.41224321722984314,
+      -0.8083200454711914,
+      0.4203264117240906
+    ],
+    "parts": [
+      {
+        "id": "bed",
+        "label": "夹具底座",
+        "material": "powder_coated_metal",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "visible",
+        "anchor_source": "mesh_first_hit",
+        "side_anchors_px": {},
+        "anchor_world": [
+          3.845047,
+          -27.7230225,
+          10.0
+        ],
+        "anchor_px": [
+          908.48,
+          972.99
+        ],
+        "sampled_clearance_px": 32.0
+      },
+      {
+        "id": "rail",
+        "label": "支承导轨",
+        "material": "brushed_steel",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "visible",
+        "anchor_source": "mesh_first_hit",
+        "side_anchors_px": {},
+        "anchor_world": [
+          1.9615326,
+          -3.8461609,
+          14.0000153
+        ],
+        "anchor_px": [
+          1000.0,
+          843.94
+        ],
+        "sampled_clearance_px": 32.0
+      },
+      {
+        "id": "left_block",
+        "label": "左支座",
+        "material": "aluminum",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "visible",
+        "anchor_source": "mesh_first_hit",
+        "side_anchors_px": {},
+        "anchor_world": [
+          -38.5000153,
+          -15.4550781,
+          25.5843048
+        ],
+        "anchor_px": [
+          587.61,
+          705.3
+        ],
+        "sampled_clearance_px": 32.0
+      },
+      {
+        "id": "left_roller",
+        "label": "左支承辊",
+        "material": "brushed_steel",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "visible",
+        "anchor_source": "mesh_first_hit",
+        "side_anchors_px": {},
+        "anchor_world": [
+          -46.1641541,
+          -9.4820862,
+          35.5468597
+        ],
+        "anchor_px": [
+          546.55,
+          578.14
+        ],
+        "sampled_clearance_px": 20.0
+      },
+      {
+        "id": "left_front_cheek",
+        "label": "左前挡板",
+        "material": "powder_coated_metal",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "visible",
+        "anchor_source": "mesh_first_hit",
+        "side_anchors_px": {},
+        "anchor_world": [
+          -44.5692139,
+          -20.5000305,
+          30.5334015
+        ],
+        "anchor_px": [
+          510.77,
+          667.76
+        ],
+        "sampled_clearance_px": 32.0
+      },
+      {
+        "id": "left_front_bearing",
+        "label": "左前轴套",
+        "material": "copper",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "visible",
+        "anchor_source": "mesh_first_hit",
+        "side_anchors_px": {},
+        "anchor_world": [
+          -48.4997101,
+          -21.5,
+          33.4859009
+        ],
+        "anchor_px": [
+          471.29,
+          637.27
+        ],
+        "sampled_clearance_px": 8.0
+      },
+      {
+        "id": "left_front_pin",
+        "label": "左前轴端",
+        "material": "steel",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "visible",
+        "anchor_source": "mesh_first_hit",
+        "side_anchors_px": {},
+        "anchor_world": [
+          -50.7450104,
+          -22.5000305,
+          32.260025
+        ],
+        "anchor_px": [
+          446.79,
+          647.83
+        ],
+        "sampled_clearance_px": 12.0
+      },
+      {
+        "id": "left_back_cheek",
+        "label": "左后挡板",
+        "material": "powder_coated_metal",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "unconfirmed",
+        "anchor_source": "projected_center",
+        "side_anchors_px": {},
+        "anchor_world": [
+          -51.0,
+          19.0,
+          31.0
+        ],
+        "anchor_px": [
+          632.71,
+          503.66
+        ],
+        "sampled_clearance_px": null
+      },
+      {
+        "id": "left_back_bearing",
+        "label": "左后轴套",
+        "material": "copper",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "unconfirmed",
+        "anchor_source": "projected_center",
+        "side_anchors_px": {},
+        "anchor_world": [
+          -51.0,
+          21.0,
+          32.0
+        ],
+        "anchor_px": [
+          641.78,
+          487.13
+        ],
+        "sampled_clearance_px": null
+      },
+      {
+        "id": "left_back_pin",
+        "label": "左后轴端",
+        "material": "steel",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "unconfirmed",
+        "anchor_source": "projected_center",
+        "side_anchors_px": {},
+        "anchor_world": [
+          -51.0,
+          22.0,
+          32.0
+        ],
+        "anchor_px": [
+          646.31,
+          483.39
+        ],
+        "sampled_clearance_px": null
+      },
+      {
+        "id": "right_block",
+        "label": "右支座",
+        "material": "aluminum",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "visible",
+        "anchor_source": "mesh_first_hit",
+        "side_anchors_px": {},
+        "anchor_world": [
+          63.4999847,
+          -15.4550781,
+          25.5843048
+        ],
+        "anchor_px": [
+          1494.51,
+          899.7
+        ],
+        "sampled_clearance_px": 32.0
+      },
+      {
+        "id": "right_roller",
+        "label": "右支承辊",
+        "material": "brushed_steel",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "visible",
+        "anchor_source": "mesh_first_hit",
+        "side_anchors_px": {},
+        "anchor_world": [
+          55.8358917,
+          -9.4821472,
+          35.546875
+        ],
+        "anchor_px": [
+          1453.45,
+          772.55
+        ],
+        "sampled_clearance_px": 20.0
+      },
+      {
+        "id": "right_front_cheek",
+        "label": "右前挡板",
+        "material": "powder_coated_metal",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "visible",
+        "anchor_source": "mesh_first_hit",
+        "side_anchors_px": {},
+        "anchor_world": [
+          57.4308014,
+          -20.5,
+          30.5334015
+        ],
+        "anchor_px": [
+          1417.67,
+          862.17
+        ],
+        "sampled_clearance_px": 32.0
+      },
+      {
+        "id": "right_front_bearing",
+        "label": "右前轴套",
+        "material": "copper",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "visible",
+        "anchor_source": "mesh_first_hit",
+        "side_anchors_px": {},
+        "anchor_world": [
+          53.5002747,
+          -21.4999695,
+          33.4858704
+        ],
+        "anchor_px": [
+          1378.19,
+          831.68
+        ],
+        "sampled_clearance_px": 8.0
+      },
+      {
+        "id": "right_front_pin",
+        "label": "右前轴端",
+        "material": "steel",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "visible",
+        "anchor_source": "mesh_first_hit",
+        "side_anchors_px": {},
+        "anchor_world": [
+          51.2550049,
+          -22.5,
+          32.2600098
+        ],
+        "anchor_px": [
+          1353.69,
+          842.24
+        ],
+        "sampled_clearance_px": 12.0
+      },
+      {
+        "id": "right_back_cheek",
+        "label": "右后挡板",
+        "material": "powder_coated_metal",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "visible",
+        "anchor_source": "mesh_first_hit",
+        "side_anchors_px": {},
+        "anchor_world": [
+          59.697113,
+          17.5,
+          27.758316
+        ],
+        "anchor_px": [
+          1610.13,
+          749.61
+        ],
+        "sampled_clearance_px": 12.0
+      },
+      {
+        "id": "right_back_bearing",
+        "label": "右后轴套",
+        "material": "copper",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "unconfirmed",
+        "anchor_source": "projected_center",
+        "side_anchors_px": {},
+        "anchor_world": [
+          51.0,
+          21.0,
+          32.0
+        ],
+        "anchor_px": [
+          1548.67,
+          681.54
+        ],
+        "sampled_clearance_px": null
+      },
+      {
+        "id": "right_back_pin",
+        "label": "右后轴端",
+        "material": "steel",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "unconfirmed",
+        "anchor_source": "projected_center",
+        "side_anchors_px": {},
+        "anchor_world": [
+          51.0,
+          22.0,
+          32.0
+        ],
+        "anchor_px": [
+          1553.21,
+          677.8
+        ],
+        "sampled_clearance_px": null
+      },
+      {
+        "id": "coupon",
+        "label": "试样",
+        "material": "alumina",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "visible",
+        "anchor_source": "mesh_first_hit",
+        "side_anchors_px": {},
+        "anchor_world": [
+          8.473999,
+          -1.7364197,
+          43.0000153
+        ],
+        "anchor_px": [
+          1067.47,
+          585.84
+        ],
+        "sampled_clearance_px": 32.0
+      },
+      {
+        "id": "nose",
+        "label": "加载辊",
+        "material": "brushed_steel",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "visible",
+        "anchor_source": "mesh_first_hit",
+        "side_anchors_px": {},
+        "anchor_world": [
+          5.649765,
+          -5.2327881,
+          46.9868774
+        ],
+        "anchor_px": [
+          1026.5,
+          557.42
+        ],
+        "sampled_clearance_px": 4.0
+      },
+      {
+        "id": "platen",
+        "label": "加载头",
+        "material": "powder_coated_metal",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "visible",
+        "anchor_source": "mesh_first_hit",
+        "side_anchors_px": {},
+        "anchor_world": [
+          9.4151001,
+          -18.4609985,
+          67.0
+        ],
+        "anchor_px": [
+          1000.0,
+          432.79
+        ],
+        "sampled_clearance_px": 32.0
+      },
+      {
+        "id": "front_nose_cheek",
+        "label": "前加载挡板",
+        "material": "powder_coated_metal",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "visible",
+        "anchor_source": "mesh_first_hit",
+        "side_anchors_px": {},
+        "anchor_world": [
+          7.5639496,
+          -19.25,
+          50.5848999
+        ],
+        "anchor_px": [
+          979.96,
+          580.86
+        ],
+        "sampled_clearance_px": 32.0
+      },
+      {
+        "id": "front_nose_bearing",
+        "label": "前加载轴套",
+        "material": "copper",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "visible",
+        "anchor_source": "mesh_first_hit",
+        "side_anchors_px": {},
+        "anchor_world": [
+          2.5002747,
+          -20.2500305,
+          50.4859161
+        ],
+        "anchor_px": [
+          930.41,
+          575.85
+        ],
+        "sampled_clearance_px": 8.0
+      },
+      {
+        "id": "front_nose_pin",
+        "label": "前加载轴端",
+        "material": "steel",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "visible",
+        "anchor_source": "mesh_first_hit",
+        "side_anchors_px": {},
+        "anchor_world": [
+          0.2549896,
+          -21.25,
+          49.2599945
+        ],
+        "anchor_px": [
+          905.91,
+          586.41
+        ],
+        "sampled_clearance_px": 12.0
+      },
+      {
+        "id": "back_nose_cheek",
+        "label": "后加载挡板",
+        "material": "powder_coated_metal",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "visible",
+        "anchor_source": "mesh_first_hit",
+        "side_anchors_px": {},
+        "anchor_world": [
+          8.697113,
+          16.2499695,
+          46.7583313
+        ],
+        "anchor_px": [
+          1151.01,
+          485.01
+        ],
+        "sampled_clearance_px": 12.0
+      },
+      {
+        "id": "back_nose_bearing",
+        "label": "后加载轴套",
+        "material": "copper",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "unconfirmed",
+        "anchor_source": "projected_center",
+        "side_anchors_px": {},
+        "anchor_world": [
+          0.0,
+          19.75,
+          49.0
+        ],
+        "anchor_px": [
+          1089.56,
+          435.05
+        ],
+        "sampled_clearance_px": null
+      },
+      {
+        "id": "back_nose_pin",
+        "label": "后加载轴端",
+        "material": "steel",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "unconfirmed",
+        "anchor_source": "projected_center",
+        "side_anchors_px": {},
+        "anchor_world": [
+          0.0,
+          20.75,
+          49.0
+        ],
+        "anchor_px": [
+          1094.09,
+          431.31
+        ],
+        "sampled_clearance_px": null
+      },
+      {
+        "id": "flange",
+        "label": "加载法兰",
+        "material": "aluminum",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "visible",
+        "anchor_source": "mesh_first_hit",
+        "side_anchors_px": {},
+        "anchor_world": [
+          5.4499969,
+          -10.6862793,
+          70.5787811
+        ],
+        "anchor_px": [
+          1000.0,
+          363.76
+        ],
+        "sampled_clearance_px": 20.0
+      },
+      {
+        "id": "ram",
+        "label": "加载杆",
+        "material": "brushed_steel",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "visible",
+        "anchor_source": "mesh_first_hit",
+        "side_anchors_px": {},
+        "anchor_world": [
+          3.40625,
+          -6.6789551,
+          86.473053
+        ],
+        "anchor_px": [
+          1000.0,
+          200.95
+        ],
+        "sampled_clearance_px": 32.0
+      },
+      {
+        "id": "lf_fastener",
+        "label": "固定螺钉",
+        "material": "brushed_steel",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "visible",
+        "anchor_source": "mesh_first_hit",
+        "side_anchors_px": {},
+        "anchor_world": [
+          -72.4166412,
+          -14.8544006,
+          16.3744812
+        ],
+        "anchor_px": [
+          288.78,
+          721.81
+        ],
+        "sampled_clearance_px": 20.0
+      },
+      {
+        "id": "lf_drive",
+        "label": "螺钉端面",
+        "material": "graphite",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "visible",
+        "anchor_source": "mesh_first_hit",
+        "side_anchors_px": {},
+        "anchor_world": [
+          -72.9019318,
+          -11.1923218,
+          17.8000031
+        ],
+        "anchor_px": [
+          301.07,
+          694.29
+        ],
+        "sampled_clearance_px": 8.0
+      },
+      {
+        "id": "lb_fastener",
+        "label": "固定螺钉",
+        "material": "brushed_steel",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "visible",
+        "anchor_source": "mesh_first_hit",
+        "side_anchors_px": {},
+        "anchor_world": [
+          -75.7251892,
+          8.2118225,
+          16.3770599
+        ],
+        "anchor_px": [
+          363.95,
+          629.28
+        ],
+        "sampled_clearance_px": 0.0
+      },
+      {
+        "id": "lb_drive",
+        "label": "螺钉端面",
+        "material": "graphite",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "unconfirmed",
+        "anchor_source": "projected_center",
+        "side_anchors_px": {},
+        "anchor_world": [
+          -73.0,
+          11.0,
+          17.7000008
+        ],
+        "anchor_px": [
+          400.83,
+          612.07
+        ],
+        "sampled_clearance_px": null
+      },
+      {
+        "id": "rf_fastener",
+        "label": "固定螺钉",
+        "material": "brushed_steel",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "visible",
+        "anchor_source": "mesh_first_hit",
+        "side_anchors_px": {},
+        "anchor_world": [
+          73.5833588,
+          -14.8543701,
+          16.3744507
+        ],
+        "anchor_px": [
+          1586.88,
+          1000.08
+        ],
+        "sampled_clearance_px": 20.0
+      },
+      {
+        "id": "rf_drive",
+        "label": "螺钉端面",
+        "material": "graphite",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "visible",
+        "anchor_source": "mesh_first_hit",
+        "side_anchors_px": {},
+        "anchor_world": [
+          73.0980835,
+          -11.1923218,
+          17.8000031
+        ],
+        "anchor_px": [
+          1599.17,
+          972.56
+        ],
+        "sampled_clearance_px": 8.0
+      },
+      {
+        "id": "rb_fastener",
+        "label": "固定螺钉",
+        "material": "brushed_steel",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "visible",
+        "anchor_source": "mesh_first_hit",
+        "side_anchors_px": {},
+        "anchor_world": [
+          73.5833282,
+          7.1456604,
+          16.3744354
+        ],
+        "anchor_px": [
+          1686.64,
+          917.87
+        ],
+        "sampled_clearance_px": 20.0
+      },
+      {
+        "id": "rb_drive",
+        "label": "螺钉端面",
+        "material": "graphite",
+        "role": "structure",
+        "in_frame": true,
+        "visibility": "visible",
+        "anchor_source": "mesh_first_hit",
+        "side_anchors_px": {},
+        "anchor_world": [
+          73.0980835,
+          10.8077087,
+          17.8000031
+        ],
+        "anchor_px": [
+          1698.93,
+          890.34
+        ],
+        "sampled_clearance_px": 8.0
+      }
+    ],
+    "render_device": "CPU",
+    "render_style": "material",
+    "alpha": true,
+    "denoise": "bounded",
+    "denoise_stage": "export_only",
+    "blender_version": "4.5.18 LTS"
+  },
+  "mesh": {
+    "parts_expected": 37,
+    "parts_checked": 37,
+    "findings": [],
+    "surface_overlap_candidates": [],
+    "status": "pass",
+    "limits": "Checks manifest meshes, edge topology and candidate surface intersections. Does not prove CAD fit, visibility, coincident surfaces or containment without intersection."
+  },
+  "record_sha256": "2cff768e2871d304da9319de5610b745f06ccdbecf66849389a2bdd42dddd8f5"
+}

@@ -22,7 +22,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 NAME = "paper-figure-reference"
-VERSION = "2.1.0"
+VERSION = "2.2.0"
 FIGURE_COUNT = 191
 RENDER_COUNT = 216
 ROOT = Path(__file__).resolve().parent
@@ -35,6 +35,13 @@ LEGACY = {
     "43d6f81a8a3ef8ba630debf2205a4cb3d78b1fc84c1e93fdc9d73bafcdfeb5f3": "69c44b6",
     "7399eb3bb8ee7f3079f8d3ad46987992da84281c0c82c652d818a71a1cc5f660": "fc1a283",
     "6e8d8a1ee3140634937a55fda05e56548a725fce980e08e54fcb27ce8d57737d": "600cc5a",
+}
+
+
+# Verified releases that already support doctor/demo, including unmanaged copies.
+PREVIOUS = {
+    "c0b2fc9206bc2bfffb4ac9d5cb26da8f169a63b5610c393a8800fb9f0aca083e": "2.1.0",
+    "8ef2d911237e21af21c6f54d4ade8774ffdb28001cfba41494b9c1db0cff1a5a": "2.1.0",
 }
 
 
@@ -165,6 +172,8 @@ def current_version(folder, files, incoming=None):
                 meta.get("fingerprint") == key and isinstance(meta.get("version"), str)):
             return meta["version"]
         raise ValueError(f"检测到本地修改，已保护原目录。请另行保存并核对：{folder}")
+    if key in PREVIOUS:
+        return PREVIOUS[key]
     if key in LEGACY:
         return LEGACY[key]
     if key == incoming:
@@ -375,7 +384,10 @@ def verify_demo(folder, version, python, cache):
         result["legacy_search"] = "XRD-04"
         print("已恢复旧版，离线检索命中 XRD-04。此版本没有新版 demo。")
     else:
-        doctor = json.loads(execute(entry + ["doctor", "--workspace", run_dir], 90, cwd=folder, env=env))
+        auto_entry = (folder / "scripts/figure_auto.py").is_file()
+        full = auto_entry and (folder / "assets/renders").is_dir() and any((folder / "assets/renders").glob("*/*.png"))
+        command = ["doctor", "--workspace", run_dir] + (["--verify-assets"] if full else [])
+        doctor = json.loads(execute(entry + command, 120, cwd=folder, env=env))
         if not isinstance(doctor, dict) or doctor.get("write_readback") is not True:
             raise ValueError("doctor 的读写检查未通过")
         if not doctor.get("blender", {}).get("supports_workflow"):
@@ -383,7 +395,21 @@ def verify_demo(folder, version, python, cache):
         report = run_dir / "doctor.json"
         save_json(report, doctor)
         demo = run_dir / "demo"
-        execute(entry + ["demo", "--outdir", demo], 120, cwd=folder, env=env)
+        routes = {}
+        if auto_entry:
+            result["auto_entry"] = str(folder / "scripts/figure.py")
+            result["auto_routes"] = routes
+            if full and doctor["atlas"]["status"] != "verified":
+                raise ValueError("三维素材复核未通过")
+        if full:
+            run = execute(entry + ["auto", "--job", folder/"examples/compose-cell.json",
+                                   "--outdir", demo], 120, cwd=folder, env=env)
+            route = json.loads(run)
+            if route["route"] != "compose" or route["source"] != "prerender" or route["metrics"]["fallback_count"]:
+                raise ValueError("公开样例没有走完整的三维组合路径")
+            routes["cell"] = route["route"]
+        else:
+            execute(entry + ["demo", "--outdir", demo], 120, cwd=folder, env=env)
         svg = demo / "figure.svg"
         root = ET.parse(svg).getroot()
         if root.tag.split("}")[-1] != "svg" or not len(root):
@@ -418,7 +444,13 @@ def verify_demo(folder, version, python, cache):
         exercise=folder/"examples"/"annotate-job.json"
         if exercise.is_file() and available.get("annotate_raster"):
             edit=run_dir/"annotation"
-            execute(entry+["annotate","--job",exercise,"--outdir",edit],120,cwd=folder,env=env)
+            run = execute(entry+["auto" if auto_entry else "annotate","--job",exercise,"--outdir",edit],
+                          120,cwd=folder,env=env)
+            if auto_entry:
+                route = json.loads(run)
+                if route["route"]!="annotate" or route["source"]!="original_pixels":
+                    raise ValueError("图例样例没有使用原始像素")
+                routes["annotate"]=route["route"]
             qa=read_json(edit/"edit-check.json")
             if (qa.get("outside_changed_pixels") != 0 or qa.get("protected_pixels",0) <= 0 or
                     qa.get("texts") != 11 or qa.get("changed_pixels",0) <= 0 or
@@ -426,6 +458,17 @@ def verify_demo(folder, version, python, cache):
                 raise ValueError("保真标注样例未通过，检查原图保护区和 11 项图例")
             result.update(annotation=str(edit),outside_changed_pixels=0)
             print(f"保真样图：{edit / 'figure.png'}，11 项图例，保护区变化 0 像素。")
+        if auto_entry and available.get("compose_png"):
+            fixture = run_dir/"new-stage"
+            run = execute(entry+["auto","--job",folder/"examples/new-stage/draw.json","--no-blender",
+                                 "--outdir",fixture],120,cwd=folder,env=env)
+            route = json.loads(run)
+            if (route["route"]!="reuse_view" or route.get("model") or not route.get("png")
+                    or route["automatic"]!="pass" or route["layout_warnings"] or route["unconfirmed_labels"]):
+                raise ValueError("库外夹具复用核对未通过")
+            routes["new_stage"] = route["route"]
+            result["new_stage"]=str(fixture)
+            print(f"新装置样图：{fixture / 'figure.png'}，已复用配套视图，无需 Blender。")
         print(f"环境检测：{report}\n离线样图：{svg}")
         print(f"PNG：{png}" if png.is_file() else "本次仅生成 SVG，未验证 PNG 输出。")
         # A different renderer or font engine can change a PNG. Keep useful
@@ -456,7 +499,10 @@ def verify_demo(folder, version, python, cache):
         route = next((v.get("data-source") for v in root.iter()
                       if v.get("data-device") == "conductivity" and v.get("data-source")), None)
         summary = run_dir / "share-check.json"
-        save_json(summary, share_check(doctor, proofs, route, qa))
+        public = share_check(doctor, proofs, route, qa)
+        if auto_entry:
+            public["auto_routes"] = routes
+        save_json(summary, public)
         result["share_check"] = str(summary)
         print(f"可转发的公开样例验收摘要：{summary}")
     save_json(cache / "runtime.json", result)

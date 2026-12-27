@@ -259,7 +259,7 @@ def extract(archive, target, p):
     return target.joinpath(*binary)
 
 
-def smoke(binary, pin=False):
+def smoke(binary, pin=False, *, workflow=False):
     """Read version and start actual Blender, with no user Blender state."""
     demand(binary.is_file(),"Blender executable is not a file")
     if binary.is_symlink(): binary=binary.resolve(strict=True)
@@ -271,10 +271,13 @@ def smoke(binary, pin=False):
         def run(*args):
             return subprocess.run([str(binary),*args], cwd=d,env=env,capture_output=True,text=True,
                                   encoding="utf-8",errors="replace",timeout=45,check=True).stdout
-        version=re.search(r"^Blender (4\.5\.\d+)\b",run("--version"),re.M)
-        demand(version and (not pin or version.group(1)==VERSION),"Blender 4.5 LTS required (portable must match the pinned patch)")
+        version=re.search(r"^Blender (4\.[345]\.\d+)\b",run("--version"),re.M)
+        demand(version and (workflow or version.group(1).startswith("4.5.")) and
+               (not pin or version.group(1)==VERSION),"No compatible Blender build")
         call=run("--background","--factory-startup","--disable-autoexec","--python-exit-code","73","--python-expr",
-                 "import bpy; assert bpy.app.version[:2] == (4, 5); assert len(bpy.data.scenes); print('FIGURE_BLENDER_SMOKE_OK')")
+                 "import bpy; assert bpy.app.version[:2] in ((4,3),(4,4),(4,5)); "
+                 "assert bpy.app.build_options.cycles; assert len(bpy.data.scenes); "
+                 "print('FIGURE_BLENDER_SMOKE_OK')")
         demand("FIGURE_BLENDER_SMOKE_OK" in call.splitlines(),"Blender Python smoke test did not finish")
         return version.group(1)
 
@@ -283,16 +286,60 @@ def candidate_paths(explicit):
     if explicit:
         yield explicit.resolve(strict=True)
         return
-    found=shutil.which("blender")
-    if found:
-        candidate=Path(found).resolve()
-        if Path.cwd()!=candidate.parent and Path.cwd() not in candidate.parents:
-            yield candidate
-    if platform.system()=="Windows":
-        for key in ("ProgramFiles","ProgramW6432"):
+    # A project folder or attachment must never supply the auto-selected program.
+    system=platform.system()
+    exe="blender.exe" if system=="Windows" else "blender"
+    roots=[Path(v.strip('"')) for v in os.environ.get("PATH","").split(os.pathsep) if v]
+    if system=="Windows":
+        for key in ("ProgramFiles","ProgramW6432","ProgramFiles(x86)"):
             if os.getenv(key):
-                f=Path(os.environ[key])/"Blender Foundation"/"Blender 4.5"/"blender.exe"
-                if f.is_file(): yield f
+                base=Path(os.environ[key])/"Blender Foundation"
+                roots.extend(base/("Blender "+v) for v in ("4.5","4.4","4.3"))
+    elif system=="Darwin":
+        for folder in (Path("/Applications"),Path.home()/"Applications"):
+            roots.extend(folder/("Blender"+v+".app")/"Contents"/"MacOS"
+                         for v in (""," 4.5"," 4.4"," 4.3"))
+    elif system=="Linux":
+        roots.extend(Path(v) for v in ("/usr/bin","/usr/local/bin","/snap/bin","/opt/blender"))
+    seen=set()
+    for base in roots:
+        if not base.is_absolute():
+            continue
+        try:
+            candidate=base/exe
+            if not candidate.is_file() or (system!="Windows" and not os.access(candidate,os.X_OK)):
+                continue
+            real=candidate.resolve(strict=True)
+            if real in seen or any(Path.cwd() in path.parents for path in (candidate,real)):
+                continue
+            seen.add(real)
+            yield candidate
+        except (OSError,RuntimeError):
+            continue
+
+
+def portable_candidate():
+    """Inspect only the designated cache. Never unpack, download or install when probing."""
+    p=PACKAGES.get(platform.system().lower())
+    if not p or platform.machine().lower() not in ("amd64","x86_64","x64"):
+        return None
+    if platform.system()=="Windows":
+        root=Path(os.getenv("LOCALAPPDATA") or Path.home()/"AppData"/"Local")
+    else:
+        root=Path(os.getenv("XDG_CACHE_HOME") or Path.home()/".cache")
+    cache=root/"paper-figure-reference"/"blender"
+    target=cache/p.root
+    if not cache.is_absolute() or not target.is_dir():
+        return None
+    binary=target/p.binary
+    receipt=target/".figure-blender.json"
+    demand(not any(i.is_symlink() for i in (cache,target,binary,receipt))
+           and binary.is_file() and receipt.is_file() and receipt.stat().st_size<65536,
+           "Portable Blender cache is incomplete or linked")
+    meta=json.loads(receipt.read_text(encoding="utf-8"))
+    demand(isinstance(meta,dict) and meta.get("archive_sha256")==p.sha256 and
+           meta.get("binary_sha256")==sha256(binary),"Portable Blender receipt differs")
+    return binary
 
 
 def response(binary, version, source):

@@ -18,7 +18,7 @@
 python -B -X utf8 scripts/device_library.py --list
 python -B -X utf8 scripts/device_library.py --id shell_tube --style section --quality preview --outdir hx-input
 python -B -X utf8 scripts/figure.py validate-scene --scene hx-input/scene-input.json
-blender -b -noaudio --factory-startup --disable-autoexec --python-exit-code 1 --python -B -X utf8 scripts/science_scene.py -- --scene hx-input/scene-input.json --outdir hx-render
+blender -b -noaudio --factory-startup --disable-autoexec --python-exit-code 1 --python scripts/science_scene.py -- --scene hx-input/scene-input.json --outdir hx-render
 ```
 
 输入目录与渲染目录必须新建或为空。前者包含 `device.svg`（逐面矢量，可按 `data-part` 选取）、`scene-input.json`（每个零件可独立修改），以及 `device.json`（分类、名称、实际接口、示意声明）。后者包含 `scene.blend`（不同部件分别为命名网格对象，非单一合并网格）、`scene.png`（RGBA）和 `scene.json`（实际分辨率、单位和投影锚点）。旧版 `science-scene.json` 与基本图元仍可直接渲染。

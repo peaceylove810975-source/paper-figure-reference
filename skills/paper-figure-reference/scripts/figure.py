@@ -33,7 +33,8 @@ def render_svg(svg, png):
         raise FileExistsError(png)
     if importlib.util.find_spec("resvg_py") is not None:
         from resvg_py import svg_to_bytes
-        options = {"font_files": [str(CJK)], "font_family": "Noto Sans CJK SC"} if CJK.is_file() else {}
+        options = {"font_files": [str(CJK)], "font_family": "Noto Sans CJK SC",
+                   "skip_system_fonts":True, "sans_serif_family":"Noto Sans CJK SC"} if CJK.is_file() else {}
         encoded = svg_to_bytes(svg_path=str(svg), **options)
         if not bytes(encoded).startswith(b"\x89PNG\r\n\x1a\n"):
             raise ValueError("resvg 没有返回 PNG")
@@ -172,6 +173,9 @@ def doctor(folder, blender_path=None, verify_assets=False):
     caps["render_asset_pairs"] = caps["atlas"]["paired"]
     caps["requires_blender"] = {"demo": False, "inspect": False, "annotate": False, "compose": False,
                                 "compare": False, "validate-scene": False, "render": True}
+    caps["auto"] = {"entry":"auto","annotate":"original_only","compose":"prerender_only",
+                    "scene":"render_or_verified_view","unknown":"needs_structure",
+                    "startup":"on_demand","download":False}
     caps["render_route"] = caps.pop("route")
     if caps["atlas"]["status"] == "invalid":
         caps["route"] = "inspect-assets"
@@ -185,7 +189,7 @@ def doctor(folder, blender_path=None, verify_assets=False):
         "inspect_raster": caps["image_decode"] == "verified" and caps["bundled_cjk"],
         "render_new_scene": caps["blender"]["supports_workflow"] and caps["svg_render"]["status"] == "verified",
     }
-    caps["note"] = ("先核对任务。改原图用 annotate，组合现成视图用 compose。仅新建三维场景需要 Blender。"
+    caps["note"] = ("请用 auto 按任务选择。Blender 版本预检不保证能渲染，新建场景前会验证后台启动。"
                     "atlas 区分目录是否齐全和 PNG 摘要是否已核验。模型读图及客户端加载能力需实测。")
     return caps
 
@@ -211,54 +215,100 @@ def report(folder, outcome, context):
         handle.write("\n".join(messages) + "\n")
 
 def render(job, outdir, blender_path=None, threads=None, denoise="auto"):
-    spec = config(job, {"scene", "outdir", "label_side"})
+    spec = config(job, {"scene", "outdir", "label_side", "label_ids"})
     dest = outdir or relative(job, spec["outdir"])
-    if dest.exists():
+    scene = read_json(relative(job, spec["scene"]))
+    return render_scene(scene, dest, spec, blender_path, threads, denoise)
+
+
+def validate_labels(scene, spec):
+    preferred = spec.get("label_side", "direct" if spec.get("label_ids")==[] else "top")
+    if preferred not in ("left","right","top","bottom","direct"):
+        raise ValueError("label_side 必须为 left、right、top、bottom 或 direct")
+    selected = spec.get("label_ids")
+    if selected is not None and (not isinstance(selected,list) or len(selected)>80 or
+            not all(isinstance(n,str) for n in selected) or len(set(selected))!=len(selected)
+            or set(selected)-{p["id"] for p in scene["parts"]}):
+        raise ValueError("label_ids 应指定不重复的场景部件 ID，最多 80 个")
+    return preferred, selected
+
+
+def render_scene(scene, dest, spec, blender_path=None, threads=None, denoise="auto", prior=None):
+    """Use a single scene snapshot for validation, modelling, annotation and transfer."""
+    from figure_view import export
+    from scene_validation import validate
+    from figure_overlay import build
+    validate(scene)
+    if dest.exists() or dest.is_symlink():
         raise FileExistsError(dest)
-    src = relative(job, spec["scene"])
+    preferred, selected = validate_labels(scene, spec)
     if threads is None:
         threads = max(1, min(4, (os.cpu_count() or 2)-1))
     if type(threads) is not int or not 1 <= threads <= 1024:
         raise ValueError("--threads 需要 1 到 1024 之间的整数")
-    caps = probe("rebuild", "scene", blender_path)["blender"]
-    if not caps["supports_workflow"]:
-        if blender_path is not None or caps["status"] == "available":
-            raise ValueError("指定的 Blender 不可用或版本不兼容，请先运行 doctor --blender")
-        raise ValueError("新三维场景需要 Blender。已有视图可使用 compose，保留原图改标注用 annotate。"
-                         "如必须重建，请提供可信 Blender 路径，或经授权后用 setup_blender.py。")
-    blender = caps["path"]
+    if prior is None:
+        caps = probe("rebuild", "scene", blender_path)["blender"]
+        if not caps["supports_workflow"]:
+            raise ValueError("新场景需要可用的 Blender 4.3 至 4.5。请指定可信路径，或用 auto 检查可用视图。")
+        blender = caps["path"]
     dest.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix=".figure-", dir=dest.parent) as scratch:
         stage = Path(scratch) / "delivery"
         stage.mkdir()
-        work = Path(scratch) / "render"
-        run(blender, "-b", "-noaudio", "--factory-startup", "--disable-autoexec", "--threads", str(threads), "--python-exit-code", "1",
-            "--python", HERE / "science_scene.py", "--", "--scene", src, "--outdir", work,
-            "--denoise", denoise)
-        for old, new in (("scene.blend", "model.blend"), ("scene.png", "model.png"),
-                         ("scene.json", "scene-metadata.json")):
-            shutil.copyfile(work / old, stage / new)
-        metadata = read_json(stage / "scene-metadata.json")
-        run(blender, "-b", "-noaudio", "--factory-startup", "--disable-autoexec",
-            "--threads", str(threads), stage / "model.blend", "--python-exit-code", "1",
-            "--python", HERE / "mesh_check.py", "--", "--manifest", stage / "scene-metadata.json",
-            "--out", stage / "mesh-check.json")
-        mesh = read_json(stage / "mesh-check.json")
+        if prior is None:
+            src = Path(scratch) / "scene.json"
+            save(src, scene)
+            work = Path(scratch) / "render"
+            run(blender, "-b", "-noaudio", "--factory-startup", "--disable-autoexec",
+                "--threads", str(threads), "--python-exit-code", "1",
+                "--python", HERE / "science_scene.py", "--", "--scene", src, "--outdir", work,
+                "--denoise", denoise)
+            for old, new in (("scene.blend", "model.blend"), ("scene.json", "scene-metadata.json")):
+                shutil.copyfile(work / old, stage / new)
+            metadata = read_json(stage / "scene-metadata.json")
+            pixels = (work / "scene.png").read_bytes()
+            run(blender, "-b", "-noaudio", "--factory-startup", "--disable-autoexec",
+                "--threads", str(threads), stage / "model.blend", "--python-exit-code", "1",
+                "--python", HERE / "mesh_check.py", "--", "--manifest", stage / "scene-metadata.json",
+                "--out", stage / "mesh-check.json")
+            mesh = read_json(stage / "mesh-check.json")
+        else:
+            pixels, metadata, mesh = prior
+            save(stage / "scene-metadata.json", metadata)
+            save(stage / "mesh-check.json", mesh)
         if mesh["status"] == "fail":
             raise ValueError(f"网格检查失败：{mesh['findings']}")
-        preferred = spec.get("label_side", "top")
-        if preferred not in ("left", "right", "top", "bottom"):
-            raise ValueError("label_side 必须为 left、right、top 或 bottom")
+        (stage/"model.png").write_bytes(pixels)
+        # These three data files suffice for offline relabelling. No external paths.
+        export(stage/"scene.json", scene, pixels, metadata, mesh)
+        chosen_parts = dict(metadata)
+        if selected is not None:
+            indexed = {part["id"]:part for part in metadata["parts"]}
+            chosen_parts["parts"] = [indexed[k] for k in selected]
         attempts = []
-        for side in list(dict.fromkeys([preferred, "top", "right", "bottom", "left"]))[:3]:
+        sides = ["direct"] if preferred == "direct" else dict.fromkeys([preferred, "top", "right", "bottom", "left"])
+        for side in sides:
             candidate = Path(scratch) / f"layout-{side}"
             candidate.mkdir()
-            layout = labels_from_scene(metadata, side)
+            if side == "direct":
+                from figure_view import direct
+                layout, svg, details = direct(pixels, chosen_parts, metadata["parts"])
+            else:
+                layout = (labels_from_scene(chosen_parts, side) if selected != [] else
+                          {"mode":"preserve", "labels":[]})
+                svg, details = build(pixels, layout)
             save(candidate / "annotations.json", layout)
-            run(sys.executable, HERE / "figure_overlay.py", "--source", stage / "model.png",
-                "--spec", candidate / "annotations.json", "--out", candidate / "figure.svg",
-                "--report", candidate / "layout-check.json")
-            count = len(read_json(candidate / "layout-check.json")["warnings"])
+            # Retain the rendered resolution instead of shrinking a large model to 800 px.
+            from xml.etree import ElementTree as ET
+            doc = ET.fromstring(svg)
+            _,_,vw,vh = map(float, doc.get("viewBox").split())
+            factor = min(max(1, metadata["width"]/details["source_bbox_svg"][2]),
+                         (48_000_000/(vw*vh))**.5, 10000/max(vw,vh))
+            doc.set("width", str(round(vw*factor)))
+            doc.set("height", str(round(vh*factor)))
+            ET.ElementTree(doc).write(candidate/"figure.svg", encoding="utf-8", xml_declaration=True)
+            save(candidate / "layout-check.json", details)
+            count = len(details["warnings"])
             attempts.append((count, side, candidate))
             if not count:
                 break
@@ -267,30 +317,36 @@ def render(job, outdir, blender_path=None, threads=None, denoise="auto"):
             shutil.copyfile(candidate / name, stage / name)
         save(stage / "layout-attempts.json", {"attempts": [{"side": side, "warnings": n} for n, side, _ in attempts],
                                              "selected": chosen, "remaining_warnings": count})
-        engine = render_svg(stage / "figure.svg", stage / "figure.png")
-        save(stage / "job.json", {"mode": "rebuild", "scene_input": read_json(src),
-                                  "label_side": chosen, "svg_renderer": engine, "denoise": metadata["denoise"]})
+        engine = None
+        if importlib.util.find_spec("resvg_py") is not None or shutil.which("inkscape"):
+            engine = render_svg(stage / "figure.svg", stage / "figure.png")
+        mode = "rebuild" if prior is None else "reuse_view"
+        save(stage / "draw.json", dict({"scene":"scene.json","label_side":chosen},
+              **({"label_ids":selected} if selected is not None else {})))
+        save(stage / "job.json", {"mode":mode, "scene_input":scene, "label_ids":selected,
+                                  "label_side":chosen, "svg_renderer":engine,"denoise":metadata["denoise"]})
         outcome = review(stage / "figure.svg", {}, stage / "model.png")
         outcome["figure"] = "figure.svg"
-        outcome["checks"].append({"check": "mesh", "status": mesh["status"],
-                                  "evidence": "mesh-check.json；候选表面相交需逐处复核"})
-        outcome["checks"].append({"check": "layout", "status": "pending" if count else "pass",
-                                  "evidence": f"尝试 {len(attempts)} 轮，仍有 {count} 项布局算法告警"})
-        skipped = [p["id"] for p in metadata["parts"] if p["visibility"] != "visible"]
-        outcome["checks"].append({"check": "visible_anchors", "status": "pending" if skipped else "pass",
-            "evidence": ("以下部件未验证可见，已略去自动引线，请核对视角或剖面。" + ", ".join(skipped))
-                        if skipped else "各锚点的相机射线先命中目标网格，仍需核对实际图像及科学含义。"})
+        outcome["checks"].append({"check":"mesh", "status":mesh["status"],
+                "evidence":("本轮核验模型网格" if prior is None else "沿用原视图网格记录，本轮未建模") +
+                           "。候选表面相交需逐处复核。"})
+        outcome["checks"].append({"check":"layout", "status":"pending" if count else "pass",
+                                  "evidence":f"尝试 {len(attempts)} 轮，仍有 {count} 项布局告警"})
+        skipped = [p["id"] for p in chosen_parts["parts"] if p["visibility"] != "visible"]
+        outcome["checks"].append({"check":"visible_anchors", "status":"pending" if skipped else "pass",
+            "evidence": ("未核验可见性，略去引线，请核对视角或剖面。" + ", ".join(skipped))
+                        if skipped else "核对所选标注与实际图像及科学含义。"})
         outcome["files"] = {p.name:hashlib.sha256(p.read_bytes()).hexdigest()
                             for p in stage.iterdir() if p.is_file()}
-        report(stage, outcome, "SVG 中的模型图是位图，编号、引线和图例为独立矢量。"
-               "透明表面按遮挡处理，可能需人工核对。")
+        report(stage, outcome, ("本轮已生成三维模型。" if prior is None else "本轮复用已保存的相同视图，未新建模型。") +
+               "SVG 内嵌位图，标注为矢量。透明表面按遮挡处理，需人工核对。")
         if outcome["status"] == "fail":
             raise ValueError("自动检查失败，不交付本次导出")
-        # Exclusive directory creation prevents replacement if another job wins the name.
         dest.mkdir()
         for file in stage.iterdir():
             shutil.copyfile(file, dest / file.name)
-    return {"status": "rendered_pending_review", "outdir": str(dest)}
+    return {"status":("svg_only" if not engine else "rendered_pending_review" if prior is None else "reused_pending_review"),
+            "outdir":str(dest),"rendered":prior is None, "layout_warnings":count, "unconfirmed_labels":skipped}
 
 def device_key(value):
     from device_catalog import INDEX
@@ -385,8 +441,15 @@ def main():
             cmd.add_argument("--threads", type=int, help="Blender 渲染线程数，默认最多 4 个")
             cmd.add_argument("--denoise", choices=("auto","bounded","bilateral","off"), default="auto",
                              help="新建插图的降噪方式。auto 优先使用 Blender 自带的 OIDN 2")
+    from figure_auto import parser as auto_parser
+    auto_parser(sub)
     a = parser.parse_args()
     try:
+        if a.command == "auto":
+            from figure_auto import auto
+            result = auto(a)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 0 if result["status"] in ("generated_pending_review", "inspection_only", "svg_only") else 2
         if a.command == "doctor":
             result = doctor(a.workspace.resolve(), a.blender, a.verify_assets)
         elif a.command == "validate-scene":
@@ -454,7 +517,7 @@ def main():
                 dest.mkdir()
                 report(dest, result, "只对这次导出的文件生效。")
         print(json.dumps(result, ensure_ascii=False, indent=2))
-    except (OSError, ValueError, KeyError, TypeError, OverflowError, subprocess.CalledProcessError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, OverflowError, ImportError, RecursionError, subprocess.CalledProcessError) as exc:
         parser.error(str(exc))
     if a.command == "doctor" and a.verify_assets and result["atlas"]["status"] != "verified":
         return 2

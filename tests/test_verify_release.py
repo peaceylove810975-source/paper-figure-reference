@@ -197,7 +197,7 @@ class ReleaseTests(unittest.TestCase):
             self.put(name, png())
         self.put("scripts/new_entry.py", "pass")
         summary = "\n".join(self.indexed().errors)
-        self.assertEqual(summary.count("unexpected font or 3D template checksum"), 2)
+        self.assertEqual(summary.count("unexpected font or 3D template checksum"), len(vr.PUBLIC_BINARIES))
         for name in ("random.png", "unlisted.png", "extra.png"):
             self.assertIn(name, summary)
         for name in ("gallery/cell.png", "annotate-source.png", "new_entry.py"):
