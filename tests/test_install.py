@@ -34,6 +34,22 @@ else:
 '''
 
 
+class CollectionTests(unittest.TestCase):
+    def test_current_collection_pin(self):
+        files = install.inventory(install.SOURCE)
+        install.check_literature(install.SOURCE, files)
+        image = next(k for k in files if k.startswith(install.COLLECTION + "原图/"))
+        for name in ("scripts/literature.py", install.COLLECTION + "文献/11.jsonl",
+                     install.COLLECTION + "主图索引.jsonl", image):
+            with self.subTest(name=name):
+                partial = files.copy()
+                del partial[name]
+                with self.assertRaisesRegex(ValueError, "跨学科文献库"):
+                    install.check_literature(install.SOURCE, partial)
+        with self.assertRaisesRegex(ValueError, "跨学科文献库"):
+            install.check_literature(install.SOURCE, {**files, image: "0" * 64})
+
+
 class InstallTests(unittest.TestCase):
     def setUp(self):
         scratch = tempfile.TemporaryDirectory(prefix="test-figure-")
@@ -64,6 +80,7 @@ class InstallTests(unittest.TestCase):
                 print(json.dumps(row), file=index)
         for patch in (mock.patch.object(install, "SOURCE", source),
                       mock.patch.object(install, "FIGURE_COUNT", 3),
+                      mock.patch.object(install, "check_literature", return_value=None),
                       mock.patch.object(install, "RENDER_COUNT", 3),
                       mock.patch.object(install, "runtime", return_value=Path(sys.executable))):
             patch.start()

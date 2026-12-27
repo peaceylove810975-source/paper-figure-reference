@@ -1,4 +1,4 @@
 interface:
   display_name: "科研绘图与论文图参考"
-  short_description: "自动选择保真改图、已有三维视图或新建装置模型，检索论文图并核对实验信息"
-  default_prompt: "用 $paper-figure-reference 按我的要求处理科研图，自动判断本机绘图条件，核对结构与标注，再交付成图和检查结果。"
+  short_description: "跨学科查论文、找图例、核对图注和数据，保留原图改标注或自动选择三维出图方式"
+  default_prompt: "用 $paper-figure-reference 按我的学科和图形查找带出处的参考，核对原图与数据，按本机条件处理我的科研图并检查结果。"

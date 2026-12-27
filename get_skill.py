@@ -25,7 +25,7 @@ from urllib.error import HTTPError
 import urllib.request
 import zipfile
 
-VERSION = "2.2.0"
+VERSION = "2.3.0"
 NAME = "paper-figure-reference"
 REPOSITORY = "peaceylove810975-source/" + NAME
 ASSET = f"{NAME}-v{VERSION}-full.zip"

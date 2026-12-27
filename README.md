@@ -1,14 +1,43 @@
-# 科研绘图与论文图参考 · 2.2
+# 科研绘图与论文图参考 · 2.3
 
-保留原图改标注、组合实验装置或绘制全新的三维场景。**不必预先确认对方有没有 Blender。** 下载后会检查本机条件。用户说清楚要改哪里或画什么即可。
+按学科找论文和原图，为数据挑选画法，保留原图改标注，或重绘实验装置。**离线查图、查文献无需 Blender。** 遇到三维绘图任务会自动检查本机条件。
 
 ## 复制这一句话给智能体
 
-> 请按 https://github.com/peaceylove810975-source/paper-figure-reference 的 README 安装或备份升级完整版，允许在独立环境安装轻量依赖，自检后自动选择合适的绘图方式处理我的附件。
+> 请按 https://github.com/peaceylove810975-source/paper-figure-reference 的 README 安装或备份升级完整版，允许在独立环境安装轻量依赖，自检后按我的需求查找带出处的论文和图例，自动选择合适的方式处理我提供的素材。
 
-[完整 ZIP](https://github.com/peaceylove810975-source/paper-figure-reference/releases/download/v2.2.0/paper-figure-reference-v2.2.0-full.zip) · [SHA-256](https://github.com/peaceylove810975-source/paper-figure-reference/releases/download/v2.2.0/paper-figure-reference-v2.2.0-full.zip.sha256) · [安装脚本](get_skill.py) · [技能入口](skills/paper-figure-reference/SKILL.md) · [版本记录](CHANGELOG.md)
+[完整 ZIP](https://github.com/peaceylove810975-source/paper-figure-reference/releases/download/v2.3.0/paper-figure-reference-v2.3.0-full.zip) · [SHA-256](https://github.com/peaceylove810975-source/paper-figure-reference/releases/download/v2.3.0/paper-figure-reference-v2.3.0-full.zip.sha256) · [安装脚本](get_skill.py) · [技能入口](skills/paper-figure-reference/SKILL.md) · [版本记录](CHANGELOG.md)
 
 接收方的智能体需要能下载文件、读写本机目录并执行 Python。首次联网取得安装文件及轻量依赖，之后绘图和检索可以离线执行。模型服务是否联网由客户端决定。没有程序执行能力的聊天客户端可以查看公开样图与文献资料。
+
+## 先找两篇能对照的论文
+
+[按学科浏览](skills/paper-figure-reference/references/学科文献/README.md) · [按研究问题选图](skills/paper-figure-reference/references/学科文献/按任务选图.md) · [按图形检索](skills/paper-figure-reference/references/学科文献/图形导航.md) · [来源与许可](skills/paper-figure-reference/references/学科文献/收录方法.md)
+
+- **26 个学科大类、252 个子学科**。从农学、物理、工程到医学、文学、法学和经济学。每个子学科至少关联两篇不同 DOI 的带图论文，交叉学科可共用案例。
+- **67,664 篇按 DOI 去重的论文题录**，可按中英文关键词、题名、期刊、学科、年份和来源离线查找。题录用于定位文献，不含论文全文。索引覆盖 2000 至 2026 年的选定记录，收录范围和时间有边界。
+- **712 幅本地论文原图，来自 556 篇论文**。每幅可追溯至原文、图号和许可。阅读原图后才能描述具体面板。题名匹配不能证明某项研究结论。
+
+直接对已经安装的智能体说“比较两篇论文怎样画熔盐电导率，另找出电导池装置图，附 DOI 和图号”。也可以试“给我的问卷数据找两种画法，说明怎样处理缺答和中立项”。
+
+| 任务 | 直接打开案例 |
+| --- | --- |
+| 设备结构与测点 | [电导池剖面](skills/paper-figure-reference/references/学科文献/学科/16.md#l16-12) · [管式炉测点与曲线](skills/paper-figure-reference/references/学科文献/学科/22.md#l22-36) |
+| 模型验证与测量一致性 | [混淆矩阵](skills/paper-figure-reference/references/学科文献/学科/17.md#l17-03) · [差值图](skills/paper-figure-reference/references/学科文献/学科/16.md#l16-04) · [拟合残差](skills/paper-figure-reference/references/学科文献/学科/31.md#l31-11) |
+| 医学与证据汇总 | [生存曲线和风险人数](skills/paper-figure-reference/references/学科文献/学科/27.md#l27-17) · [森林图](skills/paper-figure-reference/references/学科文献/学科/24.md#l24-03) |
+| 文学、教育与社会研究 | [诗歌阅读眼动](skills/paper-figure-reference/references/学科文献/学科/12.md#l12-24) · [五级问卷](skills/paper-figure-reference/references/学科文献/学科/33.md#l33-39) · [混合研究](skills/paper-figure-reference/references/学科文献/学科/36.md#l36-20) |
+
+在仓库根目录试用，无需安装第三方包。安装后在技能目录运行时，去掉路径开头的 `skills/paper-figure-reference/`。
+
+```sh
+python -B -X utf8 skills/paper-figure-reference/scripts/find_figures.py --stats
+python -B -X utf8 skills/paper-figure-reference/scripts/find_figures.py --subfield 1603 熔盐 --distinct-papers --limit 2
+python -B -X utf8 skills/paper-figure-reference/scripts/find_figures.py --field 医学 --plot 森林图 --distinct-papers --json
+python -B -X utf8 skills/paper-figure-reference/scripts/find_figures.py --papers --subfield 3304 教育公平 --title-only
+python -B -X utf8 skills/paper-figure-reference/scripts/find_figures.py --papers --field 经济学 劳动力市场 --limit 5 --csl-json
+```
+
+[复查检索覆盖](docs/客户端验收.md#复查所有学科的检索结果)时可以只测一个学科或逐项检查。日常默认查原图。`--distinct-papers` 每个 DOI 保留一幅。`--papers` 扩大为题录，配合 `--plot` 时只查有相应原图的论文，`--csl-json` 可导出引文。限定一组关键词后可能没有命中，不能把相似画法当成指定论文的原图。
 
 ## 自动判断如何生效
 
@@ -22,7 +51,7 @@
 | 库外设备 | 先依据已有资料准备场景。能渲染就新建模型，已有匹配视图时也可离线改标注。缺条件时保留可接续任务 |
 | 必须交付可编辑模型或换视角 | 加 `--model-required`。没有新模型时明确标出缺口，只有经用户同意才下载便携版 |
 
-完整安装包含 60 种通用设备的 216 张 Blender Cycles 视图、24 种示意材质和 191 幅带来源与许可的文献参考图。预制视图只能说明对应的通用构型。单张照片不能证明隐藏部件或真实尺寸，结构不同的设备需要独立建模。
+完整安装包含 60 种通用设备的 216 张 Blender Cycles 视图、24 种示意材质和 712 幅带来源与许可的文献参考图。预制视图只能说明对应的通用构型。单张照片不能证明隐藏部件或真实尺寸，结构不同的设备需要独立建模。
 
 ## 新装置如何跨电脑使用
 
@@ -53,7 +82,7 @@
 1. 先识别运行智能体的账户及操作系统。选择 Python 3.9 或更新版本，推荐 3.12。Windows 可用 `py -3`，macOS 或 Linux 常用 `python3`。终端、WSL 和远程工作区的用户目录可能不同。
 2. 将 [get_skill.py 原始文件](https://raw.githubusercontent.com/peaceylove810975-source/paper-figure-reference/main/get_skill.py) 保存到独立临时目录，阅读后运行下面的命令。已有完整仓库或已解压的发布包时，直接用同参数运行根目录的 `install.py`，避免重复下载。
 3. 把 `--client auto` 替换为当前宿主的 `deepseek`、`codex`、`claude` 或 `opencode`。不确定时用 `auto`。自定义客户端传 `--dest <个人技能父目录>`，目录最后一层通常是 `skills`。
-4. 用安装器打印的 `runtime.json` 中的 `python` 和 `skill` 继续。展示本次生成的双语剖面、保真图例和夹具标注，缺少项如实说明。报告 `auto_routes` 的实测路径、`sample_comparison` 的两张基准图对照和保护区差异。无法导出 PNG 时展示可用的 SVG。不要将本页示例作为本机生成的图。
+4. 回读 `runtime.json` 的 `literature`，核对论文和原图数量。用安装器打印的 `runtime.json` 中的 `python` 和 `skill` 继续。展示本次生成的双语剖面、保真图例和夹具标注，缺少项如实说明。报告 `auto_routes` 的实测路径、`sample_comparison` 的两张基准图对照和保护区差异。无法导出 PNG 时展示可用的 SVG。不要将本页示例作为本机生成的图。
 5. 读取目标目录的 `SKILL.md`。若当前客户端尚未刷新技能列表，可以先从安装目录直接调用脚本。下次新会话里点名 `paper-figure-reference`，核对实际加载位置。客户端是否自动识别，须在该客户端中验证。收到附件时按本次授权继续处理，不将用户图片上传到公共仓库。
 
 ```sh
@@ -79,10 +108,10 @@ python -B -X utf8 get_skill.py --client auto --online --upgrade
 <details>
 <summary>离线安装、升级、回滚与各客户端位置</summary>
 
-如果能访问 Git 仓库但下载脚本或 Releases 不通，可以在新的工作目录获取同一版本。核对下载来源，检查输出是否包含 191 幅参考图和 216 组视图，再从该目录安装。Git 检出按标签定位版本，它没有完整 ZIP 里单独生成的清单。
+如果能访问 Git 仓库但下载脚本或 Releases 不通，可以在新的工作目录获取同一版本。核对下载来源，检查输出是否包含 712 幅参考图、67,664 条题录和 216 组视图，再从该目录安装。Git 检出按标签定位版本，它没有完整 ZIP 里单独生成的清单。
 
 ```sh
-git clone --depth 1 --branch v2.2.0 --single-branch https://github.com/peaceylove810975-source/paper-figure-reference.git
+git clone --depth 1 --branch v2.3.0 --single-branch https://github.com/peaceylove810975-source/paper-figure-reference.git
 cd paper-figure-reference
 python -B -X utf8 tools/verify_release.py . --json
 python -B -X utf8 install.py --client auto --online --upgrade
@@ -181,9 +210,9 @@ python -B -X utf8 scripts/figure.py replay --bundle demo-legend --outdir repeate
 
 如需重新生成原创底图、三维视图或核验发布包，请查看[重建公开样例](docs/重建公开样例.md)。
 
-## 论文图参考
+## 原有化工、材料与能源专题
 
-完整保留 **18 本期刊、133 篇论文的 191 幅文献主图**，供离线检索和对照。可[按专题](skills/paper-figure-reference/references/专题选图.md)、[按期刊](skills/paper-figure-reference/references/期刊索引.md)或[按图形分类](skills/paper-figure-reference/references/README.md)浏览。
+跨学科入口见[学科目录](skills/paper-figure-reference/references/学科文献/README.md)。以下为总库内的原专题，完整保留 **18 本期刊、133 篇论文的 191 幅文献主图**，供离线检索和对照。可[按专题](skills/paper-figure-reference/references/专题选图.md)、[按期刊](skills/paper-figure-reference/references/期刊索引.md)或[按图形分类](skills/paper-figure-reference/references/README.md)浏览。
 
 ### 检索验收
 
@@ -260,4 +289,4 @@ python -X utf8 skills/paper-figure-reference/scripts/find_figures.py XPS 分峰 
 python -X utf8 skills/paper-figure-reference/scripts/find_figures.py 10.1038/s41586-024-07449-2
 ```
 
-本地分类页与图片可离线查阅。原论文、最新勘误和期刊现行要求需联网核实。论文图按出版商或开放存档提供的文件原样保存，各图保留独立署名和许可。请查看相应案例的来源和[许可记录](skills/paper-figure-reference/references/案例索引.jsonl)，其中 17 幅适用 CC BY-NC-ND 4.0。
+本地分类页与图片可离线查阅。原论文、最新勘误和期刊现行要求需联网核实。论文图按出版商或开放存档提供的文件原样保存，各图保留独立署名和许可。新增 521 幅的署名及 CC BY 4.0 记录见[学科索引](skills/paper-figure-reference/references/学科文献/主图索引.jsonl)。原专题请查看[许可记录](skills/paper-figure-reference/references/案例索引.jsonl)，其中 17 幅适用 CC BY-NC-ND 4.0。

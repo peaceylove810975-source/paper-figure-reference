@@ -24,6 +24,8 @@ from urllib.parse import unquote, urlsplit
 NAME = "paper-figure-reference"
 RECEIPT = ".paper-figure-install.json"
 LIBRARY = "references/案例索引.jsonl"
+COLLECTION = "references/学科文献/"
+COLLECTION_SHA = "8b26b464c5003a69dc6777e6158b0443352a34cc44a2f997f44607ed394b5433"
 RENDERS = "assets/renders/"
 BASE_VIEWS = ("standard", "side", "isometric")
 EXTRA_VIEWS = ("section", "transparent", "exploded")
@@ -49,7 +51,8 @@ REQUIRED = {
     "references/装置绘图/README.md", "assets/fonts/LICENSE", "examples/compose-job.json",
 } | set(PUBLIC_BINARIES)
 REQUIRED.update({
-    "scripts/figure.py", "scripts/find_figures.py", "scripts/device_catalog.py",
+    "scripts/figure.py", "scripts/find_figures.py", "scripts/literature.py",
+    COLLECTION + "目录.json", COLLECTION + "主图索引.jsonl", COLLECTION + "README.md", "scripts/device_catalog.py",
     "scripts/device_geometry.py", "scripts/device_library.py", "scripts/device_materials.py",
     "scripts/figure_edit.py", "scripts/figure_overlay.py", "scripts/science_scene.py",
     "scripts/figure_compose.py", "scripts/compose_type.py", "scripts/compose_assets.py",
@@ -302,6 +305,7 @@ class Audit:
                 group = "/".join(rel.split("/")[:2]) if rel.startswith("assets/") else rel.split("/")[0]
                 allowed = (rel in PUBLIC_BINARIES or rel in REFERENCE_ART or rel in EXAMPLES
                            or re.fullmatch(r"scripts/[A-Za-z0-9_]+\.py", rel)
+                           or re.fullmatch(r"references/学科文献/原图/L[123]\d-\d{2,3}\.(?:jpg|png)", rel)
                            or re.fullmatch(r"references/原图/[A-Z0-9]+-\d+\.(?:jpg|png)", rel)
                            or re.fullmatch(r"references/装置绘图/设备素材/[a-z0-9-]+\.svg", rel)
                            or rel in ("SKILL.md", "README.md", "LICENSE", "LICENSE.md", "VERSION",
@@ -325,7 +329,8 @@ class Audit:
                     self.problem(name, "missing font licence text")
                 if PRIVATE.search(text) or ("%" in text and PRIVATE.search(unquote(text))):
                     self.problem(name, "possible secret, private marker or personal path")
-                self.texts[name] = text
+                if not (rel and rel.startswith(COLLECTION + "文献/")):
+                    self.texts[name] = text
                 self.digests[name] = sha(data)
                 if ext in TEXT - {".csv", ".tsv"} and b"\r\n" in data:
                     self.normalized[name] = sha(data.replace(b"\r\n", b"\n"))
@@ -423,6 +428,142 @@ class Audit:
                 "expected 191 reviewed image, attribution and licence records")
 
 
+    def literature(self):
+        """Check the full collection without running the downloaded skill."""
+        files = {}
+        for rel in self.files:
+            if rel.startswith(COLLECTION):
+                name = self.prefix + rel
+                files[rel] = self.normalized.get(name) or self.digest(name)
+        signature = sha(json.dumps(files, sort_keys=True, separators=(",", ":")).encode())
+        require(signature == COLLECTION_SHA, "literature file list or checksum mismatch")
+
+        def doc(name):
+            return parse_json(self.skill_text(COLLECTION + name))
+
+        def entries(name):
+            # Read one shard at a time. Large JSONL files are not cached by inspect().
+            data = self.read(self.prefix + COLLECTION + name)
+            for record in data.splitlines():
+                yield parse_json(record.decode("utf-8"))
+
+        catalog = doc("目录.json")
+        summary = catalog["summary"]
+        fields = {f["id"]: f for f in catalog["fields"]}
+        subfields = {s["id"]: s for f in fields.values() for s in f["subfields"]}
+        topics = doc("主题.json")
+        require(catalog["schema"] == 1 and len(fields) == len(catalog["fields"]) == 26
+                and len(subfields) == 252 and sorted(fields) == [str(i) for i in range(11, 37)],
+                "unexpected subject taxonomy")
+        require(all(s["id"][:2] == k and s["zh"] and s["en"]
+                    for k, f in fields.items() for s in f["subfields"]), "wrong subfield parent")
+        linked, previews, images = {}, set(), set()
+        for line in self.skill_text(LIBRARY).splitlines():
+            old = parse_json(line)
+            linked[old["id"]] = old["doi"]
+            images.add(old["sha256"])
+        self.counts["legacy_images"] = self.counts["images"]
+        count = Counter()
+        sub_sources = {k: set() for k in subfields}
+        field_sources, derived_subs = Counter(), Counter()
+        for r in entries("主图索引.jsonl"):
+            ident = r["id"]
+            require(all(r[k] for k in EVIDENCE + ["source_xml_sha256", "observation", "takeaway",
+                                                 "caution", "title", "journal", "fig", "subfields"]),
+                    "missing figure evidence")
+            require(re.fullmatch(r"L[123]\d-\d{2,3}", ident) and ident not in linked
+                    and ident[1:3] in fields and r["sha256"] not in images, "duplicate or invalid figure")
+            require(all(x in subfields for x in r["subfields"]) and r["field_ids"] ==
+                    list(dict.fromkeys(x[:2] for x in r["subfields"])) and ident[1:3] == r["field_ids"][0],
+                    "inconsistent figure field labels")
+            require(r["preview"] in [f"学科文献/原图/{ident}.{ext}" for ext in ("jpg", "png")] and
+                    r["guide"] == f"学科文献/学科/{ident[1:3]}.md", "unexpected gallery path")
+            name = "references/" + r["preview"]
+            guide = self.skill_text("references/" + r["guide"])
+            require(name in files and files[name] == r["sha256"] and ident in guide and
+                    f"../原图/{ident}." in guide and r["doi"] in guide, "missing image or guide evidence")
+            require(r["license_label"] == LICENCES.get(r["licence"]) == "CC BY 4.0"
+                    and isinstance(r["authors"], list) and all(isinstance(x, str) and x for x in r["authors"])
+                    and HEX.fullmatch(r["source_xml_sha256"]), "gallery licence or attribution mismatch")
+            for key in ("url", "img", "figure_url"):
+                url = urlsplit(r[key])
+                require(url.scheme == "https" and url.hostname in
+                        {"journals.plos.org", "pmc.ncbi.nlm.nih.gov", "pmc-oa-opendata.s3.amazonaws.com"},
+                        "unrecognized gallery source")
+            linked[ident] = r["doi"]
+            images.add(r["sha256"])
+            previews.add(name)
+            count.update(r["subfields"])
+            for sub in r["subfields"]:
+                sub_sources[sub].add(r["doi"])
+            self.licences[r["license_label"]] += 1
+        require(previews == {k for k in files if k.startswith(COLLECTION + "原图/")},
+                "unindexed gallery image")
+        self.counts["new_images"] = len(previews)
+        self.counts["images"] += len(previews)
+        seen, found, topic_ids = set(), set(), set()
+        primary, per_field, per_sub, sources = Counter(), Counter(), Counter(), Counter()
+        shards = {k: set() for k in fields}
+        oa_count = 0
+        for field in fields:
+            for row in entries(f"文献/{field}.jsonl"):
+                doi, origin = row["doi"], row["source"]
+                require(doi == doi.lower() and re.fullmatch(r"10\.\d{4,9}/\S+", doi)
+                        and doi not in seen and origin in {"figure", "openalex", "crossref"},
+                        "invalid or duplicate paper DOI")
+                require(type(row["year"]) is int and 2000 <= row["year"] <= 2026 and row["journal"]
+                        and row["title"] and isinstance(row["authors"], list) and row["authors"]
+                        and all(isinstance(n, str) and n.strip() for n in row["authors"]),
+                        "incomplete citation")
+                fs, ss = row["field_ids"], row["subfields"]
+                require(fs[0] == field and len(fs) == len(set(fs)) and len(ss) == len(set(ss))
+                        and all(k in fields for k in fs) and all(k in subfields and k[:2] in fs for k in ss),
+                        "inconsistent subject or shard")
+                if origin == "figure":
+                    require(row["cases"] and row["oa"] is True, "missing figure link")
+                    field_sources.update(fs)
+                    derived_subs.update(ss)
+                    require(all(doi in sub_sources[k] for k in ss), "unrelated subject on a figure paper")
+                    for case in row["cases"]:
+                        require(case not in found and linked[case] == doi, "figure DOI mismatch")
+                        found.add(case)
+                else:
+                    require(len(fs) == len(ss) == 1 and row["issn"] and not row.get("cases"),
+                            "unsupported bibliographic origin")
+                    if origin == "openalex":
+                        topic_ids.add(row["topic"])
+                        require(topics[row["topic"]][1] == ss[0] and type(row["oa"]) is bool
+                                and re.fullmatch(r"W\d+", row["work"]), "invalid OpenAlex link")
+                    else:
+                        require(row["query"] and row["oa"] is None, "invalid Crossref title query")
+                seen.add(doi)
+                oa_count += int(row["oa"] is True)
+                primary[field] += 1
+                sources[origin] += 1
+                per_field.update(fs)
+                per_sub.update(ss)
+                for fid in fs:
+                    shards[fid].add(field)
+        require(found == set(linked) and topic_ids == set(topics), "unlinked cases or topics")
+        require(all(f["papers"] == per_field[k] and f["primary_papers"] == primary[k]
+                    and f["figure_papers"] == field_sources[k]
+                    and f["shards"] == sorted(shards[k]) for k, f in fields.items()),
+                "incorrect subject counts or shard routing")
+        require(all(0 < s["papers"] == per_sub[k] and s["figures"] == count[k]
+                    and s["figure_papers"] == derived_subs[k] == len(sub_sources[k]) >= 2
+                    for k, s in subfields.items()), "incorrect subfield coverage")
+        require(summary["min_figure_papers_per_subfield"] == min(derived_subs.values())
+                and summary["min_papers_per_subfield"] == min(per_sub.values()), "incorrect coverage floor")
+        require(summary["papers"] == len(seen) and summary["source_counts"] == dict(sources)
+                and summary["figures"] == len(linked) and summary["new_figures"] == len(previews)
+                and summary["figure_papers"] == sources["figure"] and summary["topics"] == len(topic_ids)
+                and summary["fields"] == len(fields) and summary["subfields"] == len(subfields)
+                and summary["oa_known"] == oa_count and summary["illustrated_subfields"] == len(count),
+                "collection totals do not match")
+        self.counts.update(papers=len(seen), figure_papers=sources["figure"], fields=len(fields),
+                           subfields=len(subfields), illustrated_subfields=len(count), topics=len(topics),
+                           min_figure_papers_per_subfield=min(derived_subs.values()))
+
     def render(self, stem, device, view):
         item = parse_json(self.skill_text(stem + ".json"))
         devices = [item[k] for k in ("device", "device_id") if k in item]
@@ -503,10 +644,10 @@ class Audit:
         try:
             self.index(root)
             self.inspect()
-            for action in (self.references, self.renders, self.manifest):
+            for action in (self.references, self.literature, self.renders, self.manifest):
                 try:
                     action()
-                except (ValueError, KeyError, TypeError, SyntaxError, AttributeError) as exc:
+                except (ValueError, KeyError, TypeError, SyntaxError, AttributeError, IndexError) as exc:
                     detail = str(exc) if type(exc) is ValueError else "invalid structure or missing file"
                     self.problem(action.__name__, detail)
         except (OSError, ValueError, RuntimeError, OverflowError, zipfile.BadZipFile, zlib.error,

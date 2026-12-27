@@ -1,0 +1,3609 @@
+{
+  "schema": 1,
+  "summary": {
+    "as_of": "2026-12-27",
+    "fields": 26,
+    "subfields": 252,
+    "topics": 3669,
+    "papers": 67664,
+    "source_counts": {
+      "figure": 556,
+      "openalex": 55612,
+      "crossref": 11496
+    },
+    "oa_known": 24955,
+    "min_year": 2000,
+    "max_year": 2026,
+    "figures": 712,
+    "figure_papers": 556,
+    "legacy_figures": 191,
+    "new_figures": 521,
+    "new_figure_papers": 423,
+    "new_journals": 74,
+    "illustrated_subfields": 252,
+    "distinct_plots": 544,
+    "min_papers_per_subfield": 65,
+    "min_figure_papers_per_subfield": 2,
+    "bilingual_groups": 915
+  },
+  "fields": [
+    {
+      "id": "11",
+      "zh": "农业与生物科学",
+      "en": "Agricultural and Biological Sciences",
+      "domain": "Life Sciences",
+      "aliases": [
+        "农学",
+        "农林",
+        "生物学",
+        "植物学",
+        "动物学",
+        "渔业",
+        "食品科学",
+        "农业"
+      ],
+      "method": "同一地块的多年观测用配对点或时间线，比较品种在不同条件下的表现可用分面交互图。",
+      "caution": "说明实验单位是地块、植株还是重复测量。给出季节、地点、面积或产量单位，不能把同一地块内多次取样计成独立重复。",
+      "subfields": [
+        {
+          "id": "1100",
+          "zh": "农业与生物科学综合",
+          "en": "General Agricultural and Biological Sciences",
+          "aliases": [],
+          "papers": 109,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1102",
+          "zh": "农学与作物科学",
+          "en": "Agronomy and Crop Science",
+          "aliases": [
+            "作物学",
+            "农艺学"
+          ],
+          "papers": 155,
+          "figures": 3,
+          "figure_papers": 3
+        },
+        {
+          "id": "1103",
+          "zh": "动物科学与动物学",
+          "en": "Animal Science and Zoology",
+          "aliases": [
+            "动物学"
+          ],
+          "papers": 166,
+          "figures": 7,
+          "figure_papers": 5
+        },
+        {
+          "id": "1104",
+          "zh": "水生科学",
+          "en": "Aquatic Science",
+          "aliases": [
+            "水产",
+            "水生生态"
+          ],
+          "papers": 129,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "1105",
+          "zh": "生态、进化、行为与系统分类",
+          "en": "Ecology, Evolution, Behavior and Systematics",
+          "aliases": [
+            "进化生物学"
+          ],
+          "papers": 357,
+          "figures": 4,
+          "figure_papers": 2
+        },
+        {
+          "id": "1106",
+          "zh": "食品科学",
+          "en": "Food Science",
+          "aliases": [
+            "食品工程"
+          ],
+          "papers": 364,
+          "figures": 5,
+          "figure_papers": 5
+        },
+        {
+          "id": "1107",
+          "zh": "林学",
+          "en": "Forestry",
+          "aliases": [
+            "森林"
+          ],
+          "papers": 108,
+          "figures": 4,
+          "figure_papers": 3
+        },
+        {
+          "id": "1108",
+          "zh": "园艺学",
+          "en": "Horticulture",
+          "aliases": [
+            "园艺"
+          ],
+          "papers": 109,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1109",
+          "zh": "昆虫科学",
+          "en": "Insect Science",
+          "aliases": [
+            "昆虫学"
+          ],
+          "papers": 137,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1110",
+          "zh": "植物科学",
+          "en": "Plant Science",
+          "aliases": [
+            "植物学"
+          ],
+          "papers": 896,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1111",
+          "zh": "土壤科学",
+          "en": "Soil Science",
+          "aliases": [
+            "土壤学"
+          ],
+          "papers": 246,
+          "figures": 2,
+          "figure_papers": 2
+        }
+      ],
+      "shards": [
+        "11",
+        "12",
+        "15",
+        "17",
+        "19",
+        "23",
+        "24",
+        "31",
+        "34"
+      ],
+      "papers": 2775,
+      "figures": 35,
+      "figure_papers": 29,
+      "primary_papers": 2765
+    },
+    {
+      "id": "12",
+      "zh": "艺术与人文",
+      "en": "Arts and Humanities",
+      "domain": "Social Sciences",
+      "aliases": [
+        "人文",
+        "艺术",
+        "艺术史",
+        "历史",
+        "历史学",
+        "文学",
+        "考古",
+        "语言学",
+        "音乐",
+        "艺术与人文科学"
+      ],
+      "method": "遗址或文本有先后关系时先交代年代和来源。并排呈现原始证据、编码规则与聚合结果，亮出未定年代。",
+      "caution": "区分实物年代、成文年代和版本年代。比较语料先给出语料量和分期，避免把材料留存差异解释成历史趋势。",
+      "subfields": [
+        {
+          "id": "1200",
+          "zh": "艺术与人文综合",
+          "en": "General Arts and Humanities",
+          "aliases": [],
+          "papers": 108,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "1202",
+          "zh": "历史学",
+          "en": "History",
+          "aliases": [
+            "历史"
+          ],
+          "papers": 150,
+          "figures": 4,
+          "figure_papers": 3
+        },
+        {
+          "id": "1203",
+          "zh": "语言与语言学",
+          "en": "Language and Linguistics",
+          "aliases": [
+            "语言学",
+            "语言研究"
+          ],
+          "papers": 228,
+          "figures": 4,
+          "figure_papers": 4
+        },
+        {
+          "id": "1204",
+          "zh": "考古学",
+          "en": "Archeology",
+          "aliases": [
+            "考古",
+            "Archaeology"
+          ],
+          "papers": 144,
+          "figures": 4,
+          "figure_papers": 4
+        },
+        {
+          "id": "1205",
+          "zh": "古典学",
+          "en": "Classics",
+          "aliases": [],
+          "papers": 109,
+          "figures": 3,
+          "figure_papers": 3
+        },
+        {
+          "id": "1206",
+          "zh": "遗产保护",
+          "en": "Conservation",
+          "aliases": [
+            "文物保护"
+          ],
+          "papers": 109,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1207",
+          "zh": "科学史与科学哲学",
+          "en": "History and Philosophy of Science",
+          "aliases": [
+            "科学史"
+          ],
+          "papers": 117,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1208",
+          "zh": "文学与文艺理论",
+          "en": "Literature and Literary Theory",
+          "aliases": [
+            "文学"
+          ],
+          "papers": 228,
+          "figures": 4,
+          "figure_papers": 3
+        },
+        {
+          "id": "1209",
+          "zh": "博物馆学",
+          "en": "Museology",
+          "aliases": [
+            "博物馆"
+          ],
+          "papers": 108,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1210",
+          "zh": "音乐学",
+          "en": "Music",
+          "aliases": [
+            "音乐"
+          ],
+          "papers": 108,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "1211",
+          "zh": "哲学",
+          "en": "Philosophy",
+          "aliases": [],
+          "papers": 175,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1212",
+          "zh": "宗教学",
+          "en": "Religious studies",
+          "aliases": [],
+          "papers": 109,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1213",
+          "zh": "视觉艺术与表演艺术",
+          "en": "Visual Arts and Performing Arts",
+          "aliases": [
+            "美术",
+            "艺术设计",
+            "绘画",
+            "视觉艺术",
+            "表演艺术"
+          ],
+          "papers": 148,
+          "figures": 2,
+          "figure_papers": 2
+        }
+      ],
+      "shards": [
+        "12",
+        "17",
+        "19",
+        "26",
+        "32",
+        "33"
+      ],
+      "papers": 1836,
+      "figures": 31,
+      "figure_papers": 28,
+      "primary_papers": 1831
+    },
+    {
+      "id": "13",
+      "zh": "生物化学、遗传学与分子生物学",
+      "en": "Biochemistry, Genetics and Molecular Biology",
+      "domain": "Life Sciences",
+      "aliases": [
+        "生化",
+        "遗传",
+        "生化与分子生物学",
+        "生物化学",
+        "生物物理",
+        "分子生物学"
+      ],
+      "method": "多特征比较可并排放样本分布、组间估计和不确定区间。高维矩阵先说明行列定义、排序和缺失值。",
+      "caution": "核对样本来源、独立个体数量、批次和归一化方向。显微图标尺与完整对照需保留，关联不能直接写成机制。",
+      "subfields": [
+        {
+          "id": "1302",
+          "zh": "衰老研究",
+          "en": "Aging",
+          "aliases": [
+            "老龄化"
+          ],
+          "papers": 129,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1303",
+          "zh": "生物化学",
+          "en": "Biochemistry",
+          "aliases": [
+            "生化"
+          ],
+          "papers": 108,
+          "figures": 5,
+          "figure_papers": 4
+        },
+        {
+          "id": "1304",
+          "zh": "生物物理学",
+          "en": "Biophysics",
+          "aliases": [
+            "生物物理"
+          ],
+          "papers": 122,
+          "figures": 5,
+          "figure_papers": 4
+        },
+        {
+          "id": "1305",
+          "zh": "生物技术",
+          "en": "Biotechnology",
+          "aliases": [],
+          "papers": 109,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1306",
+          "zh": "肿瘤研究",
+          "en": "Cancer Research",
+          "aliases": [
+            "癌症研究"
+          ],
+          "papers": 308,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1307",
+          "zh": "细胞生物学",
+          "en": "Cell Biology",
+          "aliases": [],
+          "papers": 199,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1308",
+          "zh": "临床生物化学",
+          "en": "Clinical Biochemistry",
+          "aliases": [],
+          "papers": 108,
+          "figures": 3,
+          "figure_papers": 3
+        },
+        {
+          "id": "1309",
+          "zh": "发育生物学",
+          "en": "Developmental Biology",
+          "aliases": [],
+          "papers": 108,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1310",
+          "zh": "内分泌学",
+          "en": "Endocrinology",
+          "aliases": [],
+          "papers": 105,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1311",
+          "zh": "遗传学与基因组关联",
+          "en": "Genetics",
+          "aliases": [
+            "遗传学",
+            "基因组学"
+          ],
+          "papers": 680,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1312",
+          "zh": "分子生物学",
+          "en": "Molecular Biology",
+          "aliases": [],
+          "papers": 1928,
+          "figures": 3,
+          "figure_papers": 3
+        },
+        {
+          "id": "1313",
+          "zh": "分子医学",
+          "en": "Molecular Medicine",
+          "aliases": [],
+          "papers": 101,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1314",
+          "zh": "生理学",
+          "en": "Physiology",
+          "aliases": [],
+          "papers": 102,
+          "figures": 3,
+          "figure_papers": 3
+        },
+        {
+          "id": "1315",
+          "zh": "结构生物学",
+          "en": "Structural Biology",
+          "aliases": [],
+          "papers": 105,
+          "figures": 4,
+          "figure_papers": 3
+        }
+      ],
+      "shards": [
+        "13",
+        "15",
+        "27",
+        "33"
+      ],
+      "papers": 4205,
+      "figures": 31,
+      "figure_papers": 29,
+      "primary_papers": 4200
+    },
+    {
+      "id": "14",
+      "zh": "商业、管理与会计",
+      "en": "Business, Management and Accounting",
+      "domain": "Social Sciences",
+      "aliases": [
+        "商学",
+        "商科",
+        "商业",
+        "管理学",
+        "工商管理",
+        "经管",
+        "会计学",
+        "市场营销",
+        "旅游管理",
+        "管理"
+      ],
+      "method": "多维量表用分组点图或发散堆积图，路径关系用规范化系数图。把样本筛选和最终模型分开。",
+      "caution": "列明量表端点、反向编码、参照组和估计口径。区分组织级和员工级观测，主效应与交互效应分别解释。",
+      "subfields": [
+        {
+          "id": "1402",
+          "zh": "会计学",
+          "en": "Accounting",
+          "aliases": [
+            "财务会计",
+            "审计"
+          ],
+          "papers": 175,
+          "figures": 4,
+          "figure_papers": 4
+        },
+        {
+          "id": "1403",
+          "zh": "商业与国际管理",
+          "en": "Business and International Management",
+          "aliases": [
+            "国际商务"
+          ],
+          "papers": 128,
+          "figures": 3,
+          "figure_papers": 3
+        },
+        {
+          "id": "1404",
+          "zh": "管理信息系统",
+          "en": "Management Information Systems",
+          "aliases": [],
+          "papers": 179,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1405",
+          "zh": "技术与创新管理",
+          "en": "Management of Technology and Innovation",
+          "aliases": [
+            "创新管理"
+          ],
+          "papers": 183,
+          "figures": 5,
+          "figure_papers": 4
+        },
+        {
+          "id": "1406",
+          "zh": "市场营销",
+          "en": "Marketing",
+          "aliases": [
+            "营销",
+            "消费者行为"
+          ],
+          "papers": 145,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1407",
+          "zh": "组织行为与人力资源管理",
+          "en": "Organizational Behavior and Human Resource Management",
+          "aliases": [
+            "组织行为",
+            "人力资源"
+          ],
+          "papers": 228,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1408",
+          "zh": "战略与管理",
+          "en": "Strategy and Management",
+          "aliases": [
+            "战略管理"
+          ],
+          "papers": 320,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1409",
+          "zh": "旅游休闲与酒店管理",
+          "en": "Tourism, Leisure and Hospitality Management",
+          "aliases": [
+            "旅游",
+            "旅游管理"
+          ],
+          "papers": 108,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1410",
+          "zh": "劳动关系",
+          "en": "Industrial relations",
+          "aliases": [
+            "劳资关系"
+          ],
+          "papers": 109,
+          "figures": 2,
+          "figure_papers": 2
+        }
+      ],
+      "shards": [
+        "13",
+        "14",
+        "15",
+        "18",
+        "20",
+        "27",
+        "30"
+      ],
+      "papers": 1574,
+      "figures": 23,
+      "figure_papers": 22,
+      "primary_papers": 1568
+    },
+    {
+      "id": "15",
+      "zh": "化学工程",
+      "en": "Chemical Engineering",
+      "domain": "Physical Sciences",
+      "aliases": [
+        "化工",
+        "化学工程与技术",
+        "化工过程",
+        "过程工程",
+        "分离工程"
+      ],
+      "method": "先用流程图固定物流编号，再并列设备剖面、边界条件与性能曲线。需要守恒关系时使用按量缩放的桑基带。",
+      "caution": "逐项核对进出口、回流、温压基准和物料衡算。截面颜色、线宽和设备三维外观都不能暗示未经核实的实测值。",
+      "subfields": [
+        {
+          "id": "1502",
+          "zh": "生物工程",
+          "en": "Bioengineering",
+          "aliases": [],
+          "papers": 105,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1503",
+          "zh": "催化",
+          "en": "Catalysis",
+          "aliases": [
+            "催化工程"
+          ],
+          "papers": 172,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "1504",
+          "zh": "化工健康与安全",
+          "en": "Chemical Health and Safety",
+          "aliases": [
+            "化工安全"
+          ],
+          "papers": 134,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1506",
+          "zh": "过滤与分离",
+          "en": "Filtration and Separation",
+          "aliases": [
+            "分离工程"
+          ],
+          "papers": 128,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "1507",
+          "zh": "流动与传递过程",
+          "en": "Fluid Flow and Transfer Processes",
+          "aliases": [
+            "流体力学",
+            "传热传质"
+          ],
+          "papers": 218,
+          "figures": 11,
+          "figure_papers": 7
+        },
+        {
+          "id": "1508",
+          "zh": "过程化学与工艺",
+          "en": "Process Chemistry and Technology",
+          "aliases": [
+            "化工工艺",
+            "过程工程"
+          ],
+          "papers": 178,
+          "figures": 3,
+          "figure_papers": 3
+        }
+      ],
+      "shards": [
+        "11",
+        "15",
+        "16",
+        "21",
+        "22",
+        "23",
+        "25",
+        "30"
+      ],
+      "papers": 1059,
+      "figures": 206,
+      "figure_papers": 142,
+      "primary_papers": 1013
+    },
+    {
+      "id": "16",
+      "zh": "化学",
+      "en": "Chemistry",
+      "domain": "Physical Sciences",
+      "aliases": [
+        "化学分析",
+        "光谱学",
+        "电化学",
+        "分析化学",
+        "有机化学",
+        "无机化学"
+      ],
+      "method": "谱图按同一横轴对齐，必要时加原始信号、拟合和残差。结构编号应贯穿谱图、反应示意与定量比较。",
+      "caution": "保留坐标方向、基线及归一化说明。区分峰位实测与归属推断，未给出可比条件时不按峰高比较含量。",
+      "subfields": [
+        {
+          "id": "1602",
+          "zh": "分析化学",
+          "en": "Analytical Chemistry",
+          "aliases": [],
+          "papers": 276,
+          "figures": 4,
+          "figure_papers": 4
+        },
+        {
+          "id": "1603",
+          "zh": "电化学",
+          "en": "Electrochemistry",
+          "aliases": [],
+          "papers": 192,
+          "figures": 11,
+          "figure_papers": 5
+        },
+        {
+          "id": "1604",
+          "zh": "无机化学",
+          "en": "Inorganic Chemistry",
+          "aliases": [],
+          "papers": 348,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1605",
+          "zh": "有机化学",
+          "en": "Organic Chemistry",
+          "aliases": [],
+          "papers": 970,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1606",
+          "zh": "物理化学与理论化学",
+          "en": "Physical and Theoretical Chemistry",
+          "aliases": [
+            "物理化学",
+            "理论化学"
+          ],
+          "papers": 169,
+          "figures": 7,
+          "figure_papers": 6
+        },
+        {
+          "id": "1607",
+          "zh": "光谱学",
+          "en": "Spectroscopy",
+          "aliases": [
+            "光谱"
+          ],
+          "papers": 278,
+          "figures": 6,
+          "figure_papers": 5
+        }
+      ],
+      "shards": [
+        "15",
+        "16",
+        "19",
+        "21",
+        "25",
+        "26",
+        "30"
+      ],
+      "papers": 2275,
+      "figures": 77,
+      "figure_papers": 66,
+      "primary_papers": 2221
+    },
+    {
+      "id": "17",
+      "zh": "计算机科学",
+      "en": "Computer Science",
+      "domain": "Physical Sciences",
+      "aliases": [
+        "计算机",
+        "计算机科学与技术",
+        "人工智能",
+        "AI",
+        "ML",
+        "机器学习",
+        "计算机视觉",
+        "深度学习",
+        "软件工程",
+        "信息技术"
+      ],
+      "method": "先用架构图标明输入输出和维度，再按固定数据集给主结果、消融与典型失败案例。类别不平衡时补充精确率–召回率曲线。",
+      "caution": "核对训练验证测试划分、数据泄漏、类别占比和阈值。写清混淆矩阵按行还是按列归一化，说明重复训练方差和算力条件。",
+      "subfields": [
+        {
+          "id": "1702",
+          "zh": "人工智能",
+          "en": "Artificial Intelligence",
+          "aliases": [
+            "机器学习",
+            "深度学习",
+            "AI"
+          ],
+          "papers": 659,
+          "figures": 20,
+          "figure_papers": 20
+        },
+        {
+          "id": "1703",
+          "zh": "计算理论与数学",
+          "en": "Computational Theory and Mathematics",
+          "aliases": [
+            "计算理论"
+          ],
+          "papers": 358,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1704",
+          "zh": "计算机图形学与辅助设计",
+          "en": "Computer Graphics and Computer-Aided Design",
+          "aliases": [
+            "计算机图形学",
+            "CAD"
+          ],
+          "papers": 101,
+          "figures": 6,
+          "figure_papers": 5
+        },
+        {
+          "id": "1705",
+          "zh": "计算机网络与通信",
+          "en": "Computer Networks and Communications",
+          "aliases": [
+            "通信网络"
+          ],
+          "papers": 363,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1706",
+          "zh": "计算机科学应用",
+          "en": "Computer Science Applications",
+          "aliases": [
+            "计算机应用"
+          ],
+          "papers": 109,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1707",
+          "zh": "计算机视觉与模式识别",
+          "en": "Computer Vision and Pattern Recognition",
+          "aliases": [
+            "计算机视觉",
+            "模式识别",
+            "图像分割"
+          ],
+          "papers": 446,
+          "figures": 7,
+          "figure_papers": 6
+        },
+        {
+          "id": "1708",
+          "zh": "硬件与体系结构",
+          "en": "Hardware and Architecture",
+          "aliases": [
+            "计算机体系结构"
+          ],
+          "papers": 109,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1709",
+          "zh": "人机交互",
+          "en": "Human-Computer Interaction",
+          "aliases": [
+            "HCI"
+          ],
+          "papers": 108,
+          "figures": 4,
+          "figure_papers": 4
+        },
+        {
+          "id": "1710",
+          "zh": "信息系统",
+          "en": "Information Systems",
+          "aliases": [
+            "信息检索",
+            "资讯系统"
+          ],
+          "papers": 349,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "1711",
+          "zh": "信号处理",
+          "en": "Signal Processing",
+          "aliases": [
+            "数字信号处理"
+          ],
+          "papers": 113,
+          "figures": 9,
+          "figure_papers": 8
+        },
+        {
+          "id": "1712",
+          "zh": "软件与软件工程",
+          "en": "Software",
+          "aliases": [
+            "软件工程"
+          ],
+          "papers": 108,
+          "figures": 3,
+          "figure_papers": 2
+        }
+      ],
+      "shards": [
+        "11",
+        "12",
+        "13",
+        "15",
+        "16",
+        "17",
+        "20",
+        "21",
+        "22",
+        "23",
+        "25",
+        "26",
+        "27",
+        "30",
+        "31",
+        "33",
+        "35",
+        "36"
+      ],
+      "papers": 2817,
+      "figures": 57,
+      "figure_papers": 49,
+      "primary_papers": 2783
+    },
+    {
+      "id": "18",
+      "zh": "决策科学",
+      "en": "Decision Sciences",
+      "domain": "Social Sciences",
+      "aliases": [
+        "运筹学",
+        "运筹",
+        "管理科学",
+        "决策",
+        "优化",
+        "多目标优化",
+        "决策分析"
+      ],
+      "method": "路线或作业计划用网络、甘特图，目标冲突用帕累托图，参数扰动用敏感性图。突出基线与可行区域。",
+      "caution": "核对每个目标的优劣方向、约束、场景权重和单位。启发式算法给出重复运行分布，未证明最优时避免宣称全局最优。",
+      "subfields": [
+        {
+          "id": "1800",
+          "zh": "决策科学综合",
+          "en": "General Decision Sciences",
+          "aliases": [],
+          "papers": 109,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1802",
+          "zh": "信息系统与管理",
+          "en": "Information Systems and Management",
+          "aliases": [],
+          "papers": 109,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1803",
+          "zh": "管理科学与运筹学",
+          "en": "Management Science and Operations Research",
+          "aliases": [
+            "运筹学",
+            "运筹优化",
+            "调度优化"
+          ],
+          "papers": 440,
+          "figures": 13,
+          "figure_papers": 11
+        },
+        {
+          "id": "1804",
+          "zh": "统计、概率与不确定性",
+          "en": "Statistics, Probability and Uncertainty",
+          "aliases": [
+            "不确定性分析",
+            "决策统计"
+          ],
+          "papers": 151,
+          "figures": 3,
+          "figure_papers": 2
+        }
+      ],
+      "shards": [
+        "18",
+        "22",
+        "25",
+        "27",
+        "33",
+        "36"
+      ],
+      "papers": 808,
+      "figures": 19,
+      "figure_papers": 16,
+      "primary_papers": 802
+    },
+    {
+      "id": "19",
+      "zh": "地球与行星科学",
+      "en": "Earth and Planetary Sciences",
+      "domain": "Physical Sciences",
+      "aliases": [
+        "地学",
+        "地球科学",
+        "地质学",
+        "气象学",
+        "海洋学",
+        "遥感",
+        "气象",
+        "地球物理",
+        "行星科学"
+      ],
+      "method": "把区域定位图、主场图与剖面对应起来。用同一颜色范围比较时段或模型，单独显示异常值和观测位置。",
+      "caution": "注明投影、坐标、时区、垂向基准、空间分辨率和时间平均方式。找不到有效测点的网格留空或另标，不能当作零值。",
+      "subfields": [
+        {
+          "id": "1902",
+          "zh": "大气科学",
+          "en": "Atmospheric Science",
+          "aliases": [
+            "气象学",
+            "气象"
+          ],
+          "papers": 291,
+          "figures": 7,
+          "figure_papers": 6
+        },
+        {
+          "id": "1904",
+          "zh": "地表过程",
+          "en": "Earth-Surface Processes",
+          "aliases": [
+            "地貌学"
+          ],
+          "papers": 120,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1906",
+          "zh": "地球化学与岩石学",
+          "en": "Geochemistry and Petrology",
+          "aliases": [
+            "岩石学",
+            "地球化学"
+          ],
+          "papers": 108,
+          "figures": 4,
+          "figure_papers": 3
+        },
+        {
+          "id": "1907",
+          "zh": "地质学",
+          "en": "Geology",
+          "aliases": [
+            "地质"
+          ],
+          "papers": 108,
+          "figures": 5,
+          "figure_papers": 3
+        },
+        {
+          "id": "1908",
+          "zh": "地球物理学",
+          "en": "Geophysics",
+          "aliases": [
+            "地震学"
+          ],
+          "papers": 332,
+          "figures": 6,
+          "figure_papers": 3
+        },
+        {
+          "id": "1910",
+          "zh": "海洋学",
+          "en": "Oceanography",
+          "aliases": [
+            "海洋科学"
+          ],
+          "papers": 207,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "1911",
+          "zh": "古生物学",
+          "en": "Paleontology",
+          "aliases": [
+            "化石"
+          ],
+          "papers": 162,
+          "figures": 3,
+          "figure_papers": 3
+        },
+        {
+          "id": "1912",
+          "zh": "空间与行星科学",
+          "en": "Space and Planetary Science",
+          "aliases": [
+            "行星科学"
+          ],
+          "papers": 105,
+          "figures": 3,
+          "figure_papers": 2
+        }
+      ],
+      "shards": [
+        "12",
+        "19",
+        "21",
+        "23",
+        "26",
+        "31",
+        "33"
+      ],
+      "papers": 1429,
+      "figures": 27,
+      "figure_papers": 20,
+      "primary_papers": 1422
+    },
+    {
+      "id": "20",
+      "zh": "经济学、计量经济与金融",
+      "en": "Economics, Econometrics and Finance",
+      "domain": "Social Sciences",
+      "aliases": [
+        "经济",
+        "经济学",
+        "计量经济学",
+        "经济金融",
+        "财经",
+        "金融",
+        "金融学",
+        "经济管理"
+      ],
+      "method": "动态政策效应用带基期的事件研究图，比较模型用系数点图，分布不均用分位数或洛伦兹曲线。",
+      "caution": "标出实施时间、基准期、区间构造和样本范围。说明名义价与实际价、聚类层级和是否加权，不能单靠趋势图确定因果。",
+      "subfields": [
+        {
+          "id": "2000",
+          "zh": "经济、计量与金融综合",
+          "en": "General Economics, Econometrics and Finance",
+          "aliases": [],
+          "papers": 152,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2002",
+          "zh": "经济学与计量经济学",
+          "en": "Economics and Econometrics",
+          "aliases": [
+            "计量经济学",
+            "政策评估",
+            "经济学"
+          ],
+          "papers": 579,
+          "figures": 10,
+          "figure_papers": 10
+        },
+        {
+          "id": "2003",
+          "zh": "金融学",
+          "en": "Finance",
+          "aliases": [
+            "金融",
+            "金融市场"
+          ],
+          "papers": 274,
+          "figures": 3,
+          "figure_papers": 3
+        }
+      ],
+      "shards": [
+        "14",
+        "15",
+        "20",
+        "21",
+        "23",
+        "27",
+        "35"
+      ],
+      "papers": 1005,
+      "figures": 15,
+      "figure_papers": 15,
+      "primary_papers": 999
+    },
+    {
+      "id": "21",
+      "zh": "能源",
+      "en": "Energy",
+      "domain": "Physical Sciences",
+      "aliases": [
+        "能源动力",
+        "能源工程",
+        "新能源",
+        "能源系统",
+        "电力",
+        "储能",
+        "光伏",
+        "风能",
+        "电池"
+      ],
+      "method": "调度图按时序对齐负荷、出力、充放电与库存。多情景先给能量或成本构成，再展示负荷波动和关键时段。",
+      "caution": "核对功率与能量单位、正负号、典型日权重、跨期储量和功能单位。比较平准化成本时核实贴现率和价格年。",
+      "subfields": [
+        {
+          "id": "2100",
+          "zh": "能源综合",
+          "en": "General Energy",
+          "aliases": [],
+          "papers": 146,
+          "figures": 4,
+          "figure_papers": 4
+        },
+        {
+          "id": "2102",
+          "zh": "能源工程与电力技术",
+          "en": "Energy Engineering and Power Technology",
+          "aliases": [
+            "电力系统",
+            "发电"
+          ],
+          "papers": 156,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "2103",
+          "zh": "燃料技术",
+          "en": "Fuel Technology",
+          "aliases": [
+            "燃料"
+          ],
+          "papers": 108,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2104",
+          "zh": "核能工程",
+          "en": "Nuclear Energy and Engineering",
+          "aliases": [
+            "核电"
+          ],
+          "papers": 108,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2105",
+          "zh": "可再生能源、可持续性与环境",
+          "en": "Renewable Energy, Sustainability and the Environment",
+          "aliases": [
+            "可再生能源",
+            "新能源"
+          ],
+          "papers": 685,
+          "figures": 8,
+          "figure_papers": 6
+        }
+      ],
+      "shards": [
+        "15",
+        "20",
+        "21",
+        "22",
+        "25"
+      ],
+      "papers": 1335,
+      "figures": 209,
+      "figure_papers": 148,
+      "primary_papers": 1211
+    },
+    {
+      "id": "22",
+      "zh": "工程技术",
+      "en": "Engineering",
+      "domain": "Physical Sciences",
+      "aliases": [
+        "工程",
+        "工学",
+        "机械",
+        "机械工程",
+        "电气工程",
+        "土木",
+        "建筑",
+        "航空航天",
+        "自动化",
+        "电子工程",
+        "控制工程",
+        "工程学"
+      ],
+      "method": "装置先给外观或剖视和量测位置，再把工况、响应、误差对齐。结构变化可用同视角分图和同步标尺。",
+      "caution": "说明几何比例、边界、载荷、传感器方向和采样频率。变形放大倍数、仿真和实测差异需要清晰标注。",
+      "subfields": [
+        {
+          "id": "2200",
+          "zh": "工程综合",
+          "en": "General Engineering",
+          "aliases": [],
+          "papers": 109,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2202",
+          "zh": "航空航天工程",
+          "en": "Aerospace Engineering",
+          "aliases": [
+            "航空",
+            "航天"
+          ],
+          "papers": 552,
+          "figures": 4,
+          "figure_papers": 2
+        },
+        {
+          "id": "2203",
+          "zh": "车辆工程",
+          "en": "Automotive Engineering",
+          "aliases": [
+            "汽车工程",
+            "汽车"
+          ],
+          "papers": 193,
+          "figures": 3,
+          "figure_papers": 3
+        },
+        {
+          "id": "2204",
+          "zh": "生物医学工程",
+          "en": "Biomedical Engineering",
+          "aliases": [
+            "医学工程"
+          ],
+          "papers": 1308,
+          "figures": 3,
+          "figure_papers": 3
+        },
+        {
+          "id": "2205",
+          "zh": "土木与结构工程",
+          "en": "Civil and Structural Engineering",
+          "aliases": [
+            "土木工程",
+            "结构工程"
+          ],
+          "papers": 710,
+          "figures": 7,
+          "figure_papers": 5
+        },
+        {
+          "id": "2206",
+          "zh": "计算力学",
+          "en": "Computational Mechanics",
+          "aliases": [
+            "有限元"
+          ],
+          "papers": 546,
+          "figures": 9,
+          "figure_papers": 6
+        },
+        {
+          "id": "2207",
+          "zh": "控制与系统工程",
+          "en": "Control and Systems Engineering",
+          "aliases": [
+            "自动控制",
+            "控制工程"
+          ],
+          "papers": 506,
+          "figures": 3,
+          "figure_papers": 3
+        },
+        {
+          "id": "2208",
+          "zh": "电气与电子工程",
+          "en": "Electrical and Electronic Engineering",
+          "aliases": [
+            "电气",
+            "电子",
+            "电路"
+          ],
+          "papers": 2153,
+          "figures": 7,
+          "figure_papers": 4
+        },
+        {
+          "id": "2209",
+          "zh": "工业与制造工程",
+          "en": "Industrial and Manufacturing Engineering",
+          "aliases": [
+            "制造业",
+            "增材制造"
+          ],
+          "papers": 171,
+          "figures": 6,
+          "figure_papers": 3
+        },
+        {
+          "id": "2210",
+          "zh": "机械工程",
+          "en": "Mechanical Engineering",
+          "aliases": [
+            "机械"
+          ],
+          "papers": 1305,
+          "figures": 10,
+          "figure_papers": 6
+        },
+        {
+          "id": "2211",
+          "zh": "材料力学",
+          "en": "Mechanics of Materials",
+          "aliases": [],
+          "papers": 575,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2212",
+          "zh": "海洋工程",
+          "en": "Ocean Engineering",
+          "aliases": [
+            "船舶工程"
+          ],
+          "papers": 222,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "2213",
+          "zh": "安全风险、可靠性与质量",
+          "en": "Safety, Risk, Reliability and Quality",
+          "aliases": [
+            "可靠性工程"
+          ],
+          "papers": 153,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "2214",
+          "zh": "媒体技术",
+          "en": "Media Technology",
+          "aliases": [
+            "多媒体"
+          ],
+          "papers": 146,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "2215",
+          "zh": "建筑与施工",
+          "en": "Building and Construction",
+          "aliases": [
+            "建筑工程",
+            "工程管理"
+          ],
+          "papers": 356,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "2216",
+          "zh": "建筑学",
+          "en": "Architecture",
+          "aliases": [
+            "建筑设计",
+            "建筑"
+          ],
+          "papers": 108,
+          "figures": 2,
+          "figure_papers": 2
+        }
+      ],
+      "shards": [
+        "13",
+        "15",
+        "17",
+        "18",
+        "21",
+        "22",
+        "25",
+        "26",
+        "36"
+      ],
+      "papers": 9103,
+      "figures": 57,
+      "figure_papers": 39,
+      "primary_papers": 9086
+    },
+    {
+      "id": "23",
+      "zh": "环境科学",
+      "en": "Environmental Science",
+      "domain": "Physical Sciences",
+      "aliases": [
+        "环境",
+        "环境工程",
+        "生态",
+        "环保",
+        "水文",
+        "水资源",
+        "气候变化",
+        "环境与生态"
+      ],
+      "method": "按污染源、传播路径和受体组织图组。空间分布配监测点与缺测图，时序另给季节变化和长期趋势。",
+      "caution": "核对采样密度、检测下限、基准期和暴露定义。插值区与实测点要分清，颜色和单位在多幅图间保持可比。",
+      "subfields": [
+        {
+          "id": "2302",
+          "zh": "生态建模",
+          "en": "Ecological Modeling",
+          "aliases": [
+            "生态模型"
+          ],
+          "papers": 109,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2303",
+          "zh": "生态学",
+          "en": "Ecology",
+          "aliases": [],
+          "papers": 493,
+          "figures": 6,
+          "figure_papers": 4
+        },
+        {
+          "id": "2304",
+          "zh": "环境化学",
+          "en": "Environmental Chemistry",
+          "aliases": [],
+          "papers": 155,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2305",
+          "zh": "环境工程",
+          "en": "Environmental Engineering",
+          "aliases": [],
+          "papers": 255,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "2306",
+          "zh": "全球与行星变化",
+          "en": "Global and Planetary Change",
+          "aliases": [
+            "全球变化",
+            "气候变化"
+          ],
+          "papers": 498,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2307",
+          "zh": "环境健康、毒理与致突变研究",
+          "en": "Health, Toxicology and Mutagenesis",
+          "aliases": [
+            "环境健康"
+          ],
+          "papers": 337,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2308",
+          "zh": "环境管理、监测、政策与法规",
+          "en": "Management, Monitoring, Policy and Law",
+          "aliases": [
+            "环境监测"
+          ],
+          "papers": 155,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2309",
+          "zh": "自然与景观保护",
+          "en": "Nature and Landscape Conservation",
+          "aliases": [
+            "自然保护"
+          ],
+          "papers": 188,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "2310",
+          "zh": "环境污染",
+          "en": "Pollution",
+          "aliases": [
+            "污染",
+            "空气污染"
+          ],
+          "papers": 232,
+          "figures": 3,
+          "figure_papers": 3
+        },
+        {
+          "id": "2311",
+          "zh": "废物管理与处置",
+          "en": "Waste Management and Disposal",
+          "aliases": [
+            "固废"
+          ],
+          "papers": 112,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2312",
+          "zh": "水科学与技术",
+          "en": "Water Science and Technology",
+          "aliases": [
+            "水文",
+            "水资源",
+            "水文学"
+          ],
+          "papers": 522,
+          "figures": 5,
+          "figure_papers": 5
+        }
+      ],
+      "shards": [
+        "11",
+        "19",
+        "23",
+        "33"
+      ],
+      "papers": 3050,
+      "figures": 25,
+      "figure_papers": 22,
+      "primary_papers": 3045
+    },
+    {
+      "id": "24",
+      "zh": "免疫学与微生物学",
+      "en": "Immunology and Microbiology",
+      "domain": "Life Sciences",
+      "aliases": [
+        "免疫",
+        "免疫学",
+        "微生物",
+        "微生物学",
+        "过敏"
+      ],
+      "method": "群组差异可用分布与区间图，丰度分布用比例图并列总量信息。纵向观察用分面曲线或配对点展示个体差异。",
+      "caution": "说明检测口径、计量单位、组别和缺失情况。相对丰度变化与绝对数量要区分，观察性关联不能证明作用路径。",
+      "subfields": [
+        {
+          "id": "2402",
+          "zh": "应用微生物与生物技术",
+          "en": "Applied Microbiology and Biotechnology",
+          "aliases": [
+            "应用微生物学"
+          ],
+          "papers": 101,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2403",
+          "zh": "免疫学",
+          "en": "Immunology",
+          "aliases": [
+            "免疫",
+            "过敏"
+          ],
+          "papers": 329,
+          "figures": 4,
+          "figure_papers": 3
+        },
+        {
+          "id": "2404",
+          "zh": "微生物学",
+          "en": "Microbiology",
+          "aliases": [
+            "微生物"
+          ],
+          "papers": 103,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2405",
+          "zh": "寄生虫学",
+          "en": "Parasitology",
+          "aliases": [],
+          "papers": 101,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2406",
+          "zh": "病毒学",
+          "en": "Virology",
+          "aliases": [],
+          "papers": 123,
+          "figures": 2,
+          "figure_papers": 2
+        }
+      ],
+      "shards": [
+        "24"
+      ],
+      "papers": 757,
+      "figures": 12,
+      "figure_papers": 11,
+      "primary_papers": 757
+    },
+    {
+      "id": "25",
+      "zh": "材料科学",
+      "en": "Materials Science",
+      "domain": "Physical Sciences",
+      "aliases": [
+        "材料",
+        "材料工程",
+        "材料学",
+        "金属",
+        "高分子",
+        "复合材料",
+        "纳米材料"
+      ],
+      "method": "常按结构表征、性能测试、文献对标组成图组。显微图与局部放大、元素分布、力学曲线使用一致样品编号。",
+      "caution": "保留标尺、对照图和测试方向。核对材料状态、加载条件、取样位置与参数来源，警惕文献间测试条件不一致。",
+      "subfields": [
+        {
+          "id": "2500",
+          "zh": "材料科学综合",
+          "en": "General Materials Science",
+          "aliases": [],
+          "papers": 146,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2502",
+          "zh": "生物材料",
+          "en": "Biomaterials",
+          "aliases": [],
+          "papers": 321,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "2503",
+          "zh": "陶瓷与复合材料",
+          "en": "Ceramics and Composites",
+          "aliases": [
+            "陶瓷",
+            "复合材料"
+          ],
+          "papers": 146,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "2504",
+          "zh": "电子、光学与磁性材料",
+          "en": "Electronic, Optical and Magnetic Materials",
+          "aliases": [
+            "光电材料",
+            "磁性材料"
+          ],
+          "papers": 594,
+          "figures": 5,
+          "figure_papers": 4
+        },
+        {
+          "id": "2505",
+          "zh": "材料化学",
+          "en": "Materials Chemistry",
+          "aliases": [],
+          "papers": 1871,
+          "figures": 5,
+          "figure_papers": 4
+        },
+        {
+          "id": "2506",
+          "zh": "金属与合金",
+          "en": "Metals and Alloys",
+          "aliases": [
+            "金属材料"
+          ],
+          "papers": 128,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2507",
+          "zh": "高分子与塑料",
+          "en": "Polymers and Plastics",
+          "aliases": [
+            "聚合物",
+            "高分子材料"
+          ],
+          "papers": 355,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2508",
+          "zh": "表面、涂层与薄膜",
+          "en": "Surfaces, Coatings and Films",
+          "aliases": [
+            "涂层",
+            "薄膜"
+          ],
+          "papers": 136,
+          "figures": 7,
+          "figure_papers": 5
+        }
+      ],
+      "shards": [
+        "15",
+        "16",
+        "19",
+        "21",
+        "25"
+      ],
+      "papers": 3780,
+      "figures": 138,
+      "figure_papers": 106,
+      "primary_papers": 3721
+    },
+    {
+      "id": "26",
+      "zh": "数学",
+      "en": "Mathematics",
+      "domain": "Physical Sciences",
+      "aliases": [
+        "数学与统计",
+        "应用数学",
+        "统计",
+        "统计学",
+        "概率论",
+        "数值计算",
+        "数学建模",
+        "计算数学",
+        "图论"
+      ],
+      "method": "将概念图、可验证的数值实例和误差分析分开。比较算法可并列收敛曲线、运行时间和规模变化。",
+      "caution": "说明参数范围、边界条件、范数、误差参照与坐标变换。有限样本的图示不能证明一般性结论。",
+      "subfields": [
+        {
+          "id": "2602",
+          "zh": "代数与数论",
+          "en": "Algebra and Number Theory",
+          "aliases": [
+            "代数",
+            "数论"
+          ],
+          "papers": 135,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2604",
+          "zh": "应用数学",
+          "en": "Applied Mathematics",
+          "aliases": [
+            "应用数学研究"
+          ],
+          "papers": 350,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2605",
+          "zh": "计算数学",
+          "en": "Computational Mathematics",
+          "aliases": [],
+          "papers": 107,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2607",
+          "zh": "离散数学与组合数学",
+          "en": "Discrete Mathematics and Combinatorics",
+          "aliases": [
+            "组合学",
+            "图论"
+          ],
+          "papers": 128,
+          "figures": 7,
+          "figure_papers": 5
+        },
+        {
+          "id": "2608",
+          "zh": "几何与拓扑",
+          "en": "Geometry and Topology",
+          "aliases": [
+            "几何学",
+            "拓扑学"
+          ],
+          "papers": 231,
+          "figures": 5,
+          "figure_papers": 4
+        },
+        {
+          "id": "2610",
+          "zh": "数学物理",
+          "en": "Mathematical Physics",
+          "aliases": [],
+          "papers": 236,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2611",
+          "zh": "建模与仿真",
+          "en": "Modeling and Simulation",
+          "aliases": [
+            "数学建模"
+          ],
+          "papers": 107,
+          "figures": 11,
+          "figure_papers": 10
+        },
+        {
+          "id": "2612",
+          "zh": "数值分析",
+          "en": "Numerical Analysis",
+          "aliases": [
+            "数值计算"
+          ],
+          "papers": 128,
+          "figures": 3,
+          "figure_papers": 3
+        },
+        {
+          "id": "2613",
+          "zh": "统计与概率",
+          "en": "Statistics and Probability",
+          "aliases": [
+            "概率论",
+            "统计学"
+          ],
+          "papers": 338,
+          "figures": 14,
+          "figure_papers": 12
+        },
+        {
+          "id": "2614",
+          "zh": "理论计算机科学",
+          "en": "Theoretical Computer Science",
+          "aliases": [],
+          "papers": 108,
+          "figures": 3,
+          "figure_papers": 2
+        }
+      ],
+      "shards": [
+        "12",
+        "13",
+        "15",
+        "16",
+        "18",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "36"
+      ],
+      "papers": 1860,
+      "figures": 42,
+      "figure_papers": 36,
+      "primary_papers": 1843
+    },
+    {
+      "id": "27",
+      "zh": "医学",
+      "en": "Medicine",
+      "domain": "Health Sciences",
+      "aliases": [
+        "临床医学",
+        "医疗",
+        "医学研究",
+        "临床",
+        "公共卫生",
+        "流行病学",
+        "医学影像",
+        "临床研究"
+      ],
+      "method": "按研究设计选图。队列给人群筛选和随访，生存分析列风险人数，诊断研究给阈值与外部验证，综述交代纳排流程。",
+      "caution": "核对样本单位、分母、失访、删失、时间起点、效应尺度与区间。隐去可识别信息，模型表现不能替代个体诊疗判断。",
+      "subfields": [
+        {
+          "id": "2702",
+          "zh": "解剖学",
+          "en": "Anatomy",
+          "aliases": [],
+          "papers": 100,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "2703",
+          "zh": "麻醉与疼痛医学",
+          "en": "Anesthesiology and Pain Medicine",
+          "aliases": [
+            "麻醉学"
+          ],
+          "papers": 129,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2704",
+          "zh": "医学生物化学",
+          "en": "Medical Biochemistry",
+          "aliases": [
+            "Biochemistry"
+          ],
+          "source_en": "Biochemistry",
+          "papers": 126,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2705",
+          "zh": "心脏与心血管医学",
+          "en": "Cardiology and Cardiovascular Medicine",
+          "aliases": [
+            "心血管",
+            "心内科"
+          ],
+          "papers": 752,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2706",
+          "zh": "危重症与重症监护",
+          "en": "Critical Care and Intensive Care Medicine",
+          "aliases": [
+            "重症医学"
+          ],
+          "papers": 109,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "2707",
+          "zh": "补充与替代医学",
+          "en": "Complementary and alternative medicine",
+          "aliases": [],
+          "papers": 166,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2708",
+          "zh": "皮肤病学",
+          "en": "Dermatology",
+          "aliases": [
+            "皮肤科"
+          ],
+          "papers": 183,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2711",
+          "zh": "急诊医学",
+          "en": "Emergency Medicine",
+          "aliases": [
+            "急诊科"
+          ],
+          "papers": 137,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2712",
+          "zh": "内分泌、糖尿病与代谢",
+          "en": "Endocrinology, Diabetes and Metabolism",
+          "aliases": [
+            "糖尿病",
+            "内分泌"
+          ],
+          "papers": 366,
+          "figures": 3,
+          "figure_papers": 3
+        },
+        {
+          "id": "2713",
+          "zh": "流行病学",
+          "en": "Epidemiology",
+          "aliases": [],
+          "papers": 769,
+          "figures": 26,
+          "figure_papers": 20
+        },
+        {
+          "id": "2714",
+          "zh": "家庭医学",
+          "en": "Family Practice",
+          "aliases": [
+            "全科医学"
+          ],
+          "papers": 108,
+          "figures": 3,
+          "figure_papers": 3
+        },
+        {
+          "id": "2715",
+          "zh": "消化病学",
+          "en": "Gastroenterology",
+          "aliases": [
+            "消化内科"
+          ],
+          "papers": 151,
+          "figures": 4,
+          "figure_papers": 4
+        },
+        {
+          "id": "2716",
+          "zh": "医学遗传学",
+          "en": "Medical Genetics",
+          "aliases": [
+            "Genetics"
+          ],
+          "source_en": "Genetics",
+          "papers": 199,
+          "figures": 5,
+          "figure_papers": 5
+        },
+        {
+          "id": "2717",
+          "zh": "老年医学与老年学",
+          "en": "Geriatrics and Gerontology",
+          "aliases": [
+            "老年医学"
+          ],
+          "papers": 108,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2718",
+          "zh": "健康信息学",
+          "en": "Health Informatics",
+          "aliases": [
+            "医学信息学",
+            "医疗信息学"
+          ],
+          "papers": 108,
+          "figures": 5,
+          "figure_papers": 5
+        },
+        {
+          "id": "2720",
+          "zh": "血液学",
+          "en": "Hematology",
+          "aliases": [],
+          "papers": 306,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "2721",
+          "zh": "肝病学",
+          "en": "Hepatology",
+          "aliases": [],
+          "papers": 125,
+          "figures": 4,
+          "figure_papers": 3
+        },
+        {
+          "id": "2723",
+          "zh": "免疫与过敏",
+          "en": "Immunology and Allergy",
+          "aliases": [
+            "变态反应"
+          ],
+          "papers": 119,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2724",
+          "zh": "内科学",
+          "en": "Internal Medicine",
+          "aliases": [],
+          "papers": 109,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "2725",
+          "zh": "传染病学",
+          "en": "Infectious Diseases",
+          "aliases": [
+            "感染性疾病"
+          ],
+          "papers": 109,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "2726",
+          "zh": "医学微生物学",
+          "en": "Medical Microbiology",
+          "aliases": [
+            "Microbiology"
+          ],
+          "source_en": "Microbiology",
+          "papers": 65,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2727",
+          "zh": "肾脏病学",
+          "en": "Nephrology",
+          "aliases": [
+            "肾内科"
+          ],
+          "papers": 230,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2728",
+          "zh": "临床神经病学",
+          "en": "Clinical Neurology",
+          "aliases": [
+            "神经内科",
+            "Neurology"
+          ],
+          "source_en": "Neurology",
+          "papers": 347,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2729",
+          "zh": "妇产科学",
+          "en": "Obstetrics and Gynecology",
+          "aliases": [
+            "妇产科"
+          ],
+          "papers": 201,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2730",
+          "zh": "肿瘤学",
+          "en": "Oncology",
+          "aliases": [
+            "肿瘤科"
+          ],
+          "papers": 648,
+          "figures": 4,
+          "figure_papers": 3
+        },
+        {
+          "id": "2731",
+          "zh": "眼科学",
+          "en": "Ophthalmology",
+          "aliases": [
+            "眼科"
+          ],
+          "papers": 207,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2732",
+          "zh": "骨科与运动医学",
+          "en": "Orthopedics and Sports Medicine",
+          "aliases": [
+            "骨科",
+            "运动医学"
+          ],
+          "papers": 222,
+          "figures": 3,
+          "figure_papers": 3
+        },
+        {
+          "id": "2733",
+          "zh": "耳鼻咽喉科学",
+          "en": "Otorhinolaryngology",
+          "aliases": [
+            "耳鼻喉"
+          ],
+          "papers": 129,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "2734",
+          "zh": "病理与法医学",
+          "en": "Pathology and Forensic Medicine",
+          "aliases": [
+            "病理学",
+            "法医学"
+          ],
+          "papers": 431,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "2735",
+          "zh": "儿科、围产期与儿童健康",
+          "en": "Pediatrics, Perinatology and Child Health",
+          "aliases": [
+            "儿科",
+            "儿科学"
+          ],
+          "papers": 241,
+          "figures": 6,
+          "figure_papers": 6
+        },
+        {
+          "id": "2736",
+          "zh": "临床药理学",
+          "en": "Clinical Pharmacology",
+          "aliases": [
+            "Pharmacology"
+          ],
+          "source_en": "Pharmacology",
+          "papers": 252,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2737",
+          "zh": "医学生理学",
+          "en": "Medical Physiology",
+          "aliases": [
+            "Physiology"
+          ],
+          "source_en": "Physiology",
+          "papers": 790,
+          "figures": 3,
+          "figure_papers": 3
+        },
+        {
+          "id": "2738",
+          "zh": "精神病学与心理健康",
+          "en": "Psychiatry and Mental health",
+          "aliases": [
+            "精神医学",
+            "精神健康"
+          ],
+          "papers": 542,
+          "figures": 5,
+          "figure_papers": 4
+        },
+        {
+          "id": "2739",
+          "zh": "公共、环境与职业卫生",
+          "en": "Public Health, Environmental and Occupational Health",
+          "aliases": [
+            "公共卫生",
+            "职业卫生"
+          ],
+          "papers": 889,
+          "figures": 5,
+          "figure_papers": 5
+        },
+        {
+          "id": "2740",
+          "zh": "呼吸与肺部医学",
+          "en": "Pulmonary and Respiratory Medicine",
+          "aliases": [
+            "呼吸科"
+          ],
+          "papers": 1010,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "2741",
+          "zh": "放射、核医学与影像",
+          "en": "Radiology, Nuclear Medicine and Imaging",
+          "aliases": [
+            "放射学",
+            "核医学",
+            "医学影像"
+          ],
+          "papers": 512,
+          "figures": 6,
+          "figure_papers": 5
+        },
+        {
+          "id": "2742",
+          "zh": "康复医学",
+          "en": "Rehabilitation",
+          "aliases": [
+            "康复"
+          ],
+          "papers": 139,
+          "figures": 5,
+          "figure_papers": 4
+        },
+        {
+          "id": "2743",
+          "zh": "生殖医学",
+          "en": "Reproductive Medicine",
+          "aliases": [],
+          "papers": 225,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2745",
+          "zh": "风湿病学",
+          "en": "Rheumatology",
+          "aliases": [],
+          "papers": 318,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "2746",
+          "zh": "外科学",
+          "en": "Surgery",
+          "aliases": [
+            "外科"
+          ],
+          "papers": 1495,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "2747",
+          "zh": "移植医学",
+          "en": "Transplantation",
+          "aliases": [],
+          "papers": 101,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "2748",
+          "zh": "泌尿外科学",
+          "en": "Urology",
+          "aliases": [
+            "泌尿外科"
+          ],
+          "papers": 128,
+          "figures": 3,
+          "figure_papers": 2
+        }
+      ],
+      "shards": [
+        "13",
+        "16",
+        "17",
+        "20",
+        "23",
+        "24",
+        "25",
+        "27",
+        "28",
+        "29",
+        "30",
+        "33",
+        "34",
+        "35",
+        "36"
+      ],
+      "papers": 13367,
+      "figures": 115,
+      "figure_papers": 96,
+      "primary_papers": 13334
+    },
+    {
+      "id": "28",
+      "zh": "神经科学",
+      "en": "Neuroscience",
+      "domain": "Life Sciences",
+      "aliases": [
+        "脑科学",
+        "神经",
+        "脑成像",
+        "认知神经科学",
+        "脑电"
+      ],
+      "method": "脑区图旁保留定量汇总或时间响应。脑电波形、头皮分布和分析窗应可对应，网络图给节点定义和阈值。",
+      "caution": "区分被试数和试次数。交代空间模板、左右方向、基线、颜色阈值和多重比较校正，连接强度不等同于因果方向。",
+      "subfields": [
+        {
+          "id": "2802",
+          "zh": "行为神经科学",
+          "en": "Behavioral Neuroscience",
+          "aliases": [],
+          "papers": 100,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "2803",
+          "zh": "生物精神病学",
+          "en": "Biological Psychiatry",
+          "aliases": [],
+          "papers": 105,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "2804",
+          "zh": "细胞与分子神经科学",
+          "en": "Cellular and Molecular Neuroscience",
+          "aliases": [],
+          "papers": 266,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "2805",
+          "zh": "认知神经科学",
+          "en": "Cognitive Neuroscience",
+          "aliases": [
+            "脑功能连接"
+          ],
+          "papers": 595,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2806",
+          "zh": "发育神经科学",
+          "en": "Developmental Neuroscience",
+          "aliases": [],
+          "papers": 103,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2807",
+          "zh": "内分泌与自主神经系统",
+          "en": "Endocrine and Autonomic Systems",
+          "aliases": [],
+          "papers": 108,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "2808",
+          "zh": "神经病学",
+          "en": "Neurology",
+          "aliases": [],
+          "papers": 148,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "2809",
+          "zh": "感觉系统",
+          "en": "Sensory Systems",
+          "aliases": [
+            "感觉神经"
+          ],
+          "papers": 108,
+          "figures": 2,
+          "figure_papers": 2
+        }
+      ],
+      "shards": [
+        "13",
+        "28"
+      ],
+      "papers": 1533,
+      "figures": 20,
+      "figure_papers": 16,
+      "primary_papers": 1532
+    },
+    {
+      "id": "29",
+      "zh": "护理学",
+      "en": "Nursing",
+      "domain": "Health Sciences",
+      "aliases": [
+        "护理",
+        "护士",
+        "护理管理",
+        "营养学",
+        "膳食"
+      ],
+      "method": "人员分组与工作负荷适合分层分布图。问卷使用有序响应图，随访用分时点的配对估计和有效样本数。",
+      "caution": "核对病区层级、班次与调查应答率。交代量表范围、缺失值和时间窗口，避免忽略同一机构内的相关性。",
+      "subfields": [
+        {
+          "id": "2910",
+          "zh": "护理伦理与法律问题",
+          "en": "Issues, ethics and legal aspects",
+          "aliases": [
+            "护理伦理"
+          ],
+          "papers": 108,
+          "figures": 3,
+          "figure_papers": 3
+        },
+        {
+          "id": "2911",
+          "zh": "护理领导与管理",
+          "en": "Leadership and Management",
+          "aliases": [
+            "护理管理"
+          ],
+          "papers": 116,
+          "figures": 3,
+          "figure_papers": 3
+        },
+        {
+          "id": "2916",
+          "zh": "营养与膳食",
+          "en": "Nutrition and Dietetics",
+          "aliases": [
+            "营养学",
+            "膳食"
+          ],
+          "papers": 263,
+          "figures": 4,
+          "figure_papers": 3
+        },
+        {
+          "id": "2922",
+          "zh": "护理研究与理论",
+          "en": "Research and Theory",
+          "aliases": [
+            "护理教育"
+          ],
+          "papers": 108,
+          "figures": 3,
+          "figure_papers": 3
+        }
+      ],
+      "shards": [
+        "24",
+        "27",
+        "29",
+        "33"
+      ],
+      "papers": 595,
+      "figures": 13,
+      "figure_papers": 12,
+      "primary_papers": 591
+    },
+    {
+      "id": "30",
+      "zh": "药理学、毒理学与药剂学",
+      "en": "Pharmacology, Toxicology and Pharmaceutics",
+      "domain": "Life Sciences",
+      "aliases": [
+        "药学",
+        "药理",
+        "药理学",
+        "毒理学",
+        "制药",
+        "药物科学",
+        "药剂学"
+      ],
+      "method": "观察药物利用或安全性时先明确人群、时间与暴露定义。分层效应用区间图，时间趋势图注明分母和统计周期。",
+      "caution": "区分报告例数、暴露人数、人时和发生率。主动监测与自发报告的分母不同，观察性图表不作个体用药依据。",
+      "subfields": [
+        {
+          "id": "3002",
+          "zh": "药物发现",
+          "en": "Drug Discovery",
+          "aliases": [],
+          "papers": 108,
+          "figures": 4,
+          "figure_papers": 2
+        },
+        {
+          "id": "3003",
+          "zh": "药剂学与制药科学",
+          "en": "Pharmaceutical Science",
+          "aliases": [
+            "药剂学"
+          ],
+          "papers": 154,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "3004",
+          "zh": "药理学",
+          "en": "Pharmacology",
+          "aliases": [],
+          "papers": 149,
+          "figures": 5,
+          "figure_papers": 5
+        },
+        {
+          "id": "3005",
+          "zh": "毒理学",
+          "en": "Toxicology",
+          "aliases": [],
+          "papers": 109,
+          "figures": 2,
+          "figure_papers": 2
+        }
+      ],
+      "shards": [
+        "23",
+        "27",
+        "30"
+      ],
+      "papers": 520,
+      "figures": 14,
+      "figure_papers": 11,
+      "primary_papers": 518
+    },
+    {
+      "id": "31",
+      "zh": "物理与天文学",
+      "en": "Physics and Astronomy",
+      "domain": "Physical Sciences",
+      "aliases": [
+        "物理",
+        "天文",
+        "天文学",
+        "物理学",
+        "光学",
+        "声学",
+        "凝聚态",
+        "天体物理"
+      ],
+      "method": "时序和频谱可配合时频图，观测曲线可与理论和残差同轴对照。天体图像注明波段、角距与方向。",
+      "caution": "说明分辨率、曝光、滤波、噪声、标定、强度尺度和对数底。不同波段的伪彩不能误作肉眼可见颜色。",
+      "subfields": [
+        {
+          "id": "3102",
+          "zh": "声学与超声",
+          "en": "Acoustics and Ultrasonics",
+          "aliases": [
+            "声学"
+          ],
+          "papers": 108,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "3103",
+          "zh": "天文与天体物理",
+          "en": "Astronomy and Astrophysics",
+          "aliases": [
+            "天文学",
+            "天体物理学",
+            "天文",
+            "天体物理",
+            "astronomy",
+            "astrophysics"
+          ],
+          "papers": 668,
+          "figures": 6,
+          "figure_papers": 4
+        },
+        {
+          "id": "3104",
+          "zh": "凝聚态物理",
+          "en": "Condensed Matter Physics",
+          "aliases": [
+            "凝聚态"
+          ],
+          "papers": 286,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "3105",
+          "zh": "仪器与测量",
+          "en": "Instrumentation",
+          "aliases": [
+            "仪器仪表"
+          ],
+          "papers": 111,
+          "figures": 9,
+          "figure_papers": 6
+        },
+        {
+          "id": "3106",
+          "zh": "核与高能物理",
+          "en": "Nuclear and High Energy Physics",
+          "aliases": [
+            "粒子物理"
+          ],
+          "papers": 399,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "3107",
+          "zh": "原子、分子物理与光学",
+          "en": "Atomic and Molecular Physics, and Optics",
+          "aliases": [
+            "光学",
+            "原子物理"
+          ],
+          "papers": 814,
+          "figures": 6,
+          "figure_papers": 5
+        },
+        {
+          "id": "3108",
+          "zh": "辐射物理",
+          "en": "Radiation",
+          "aliases": [
+            "辐射"
+          ],
+          "papers": 195,
+          "figures": 5,
+          "figure_papers": 3
+        },
+        {
+          "id": "3109",
+          "zh": "统计与非线性物理",
+          "en": "Statistical and Nonlinear Physics",
+          "aliases": [
+            "非线性物理"
+          ],
+          "papers": 259,
+          "figures": 4,
+          "figure_papers": 4
+        }
+      ],
+      "shards": [
+        "11",
+        "16",
+        "17",
+        "22",
+        "25",
+        "26",
+        "31",
+        "33",
+        "36"
+      ],
+      "papers": 2836,
+      "figures": 33,
+      "figure_papers": 24,
+      "primary_papers": 2826
+    },
+    {
+      "id": "32",
+      "zh": "心理学",
+      "en": "Psychology",
+      "domain": "Social Sciences",
+      "aliases": [
+        "心理",
+        "认知心理学",
+        "应用心理学",
+        "社会心理学",
+        "实验心理学"
+      ],
+      "method": "展示任务时序与刺激条件，再给个体点、组别估计和不确定性。量表结构用载荷图或路径图，反应时适合展示偏态分布。",
+      "caution": "交代参与者、试次、剔除规则和反向计分。区分组内与组间区间，核查样本量、效应量和预设比较。",
+      "subfields": [
+        {
+          "id": "3200",
+          "zh": "心理学综合",
+          "en": "General Psychology",
+          "aliases": [],
+          "papers": 109,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "3202",
+          "zh": "应用心理学",
+          "en": "Applied Psychology",
+          "aliases": [],
+          "papers": 128,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "3203",
+          "zh": "临床心理学",
+          "en": "Clinical Psychology",
+          "aliases": [],
+          "papers": 558,
+          "figures": 5,
+          "figure_papers": 4
+        },
+        {
+          "id": "3204",
+          "zh": "发展与教育心理学",
+          "en": "Developmental and Educational Psychology",
+          "aliases": [
+            "教育心理学",
+            "发展心理学"
+          ],
+          "papers": 253,
+          "figures": 3,
+          "figure_papers": 3
+        },
+        {
+          "id": "3205",
+          "zh": "实验与认知心理学",
+          "en": "Experimental and Cognitive Psychology",
+          "aliases": [
+            "认知心理学",
+            "实验心理学"
+          ],
+          "papers": 309,
+          "figures": 4,
+          "figure_papers": 3
+        },
+        {
+          "id": "3206",
+          "zh": "神经与生理心理学",
+          "en": "Neuropsychology and Physiological Psychology",
+          "aliases": [
+            "神经心理学"
+          ],
+          "papers": 108,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "3207",
+          "zh": "社会心理学",
+          "en": "Social Psychology",
+          "aliases": [],
+          "papers": 443,
+          "figures": 2,
+          "figure_papers": 2
+        }
+      ],
+      "shards": [
+        "12",
+        "14",
+        "18",
+        "22",
+        "27",
+        "32",
+        "33"
+      ],
+      "papers": 1907,
+      "figures": 19,
+      "figure_papers": 17,
+      "primary_papers": 1897
+    },
+    {
+      "id": "33",
+      "zh": "社会科学",
+      "en": "Social Sciences",
+      "domain": "Social Sciences",
+      "aliases": [
+        "社科",
+        "人文社科",
+        "社会学",
+        "教育",
+        "教育学",
+        "法学",
+        "法律",
+        "地理学",
+        "政治学",
+        "新闻传播",
+        "人口学",
+        "交通",
+        "城市规划"
+      ],
+      "method": "调查先说明抽样框和样本构成，再展示组间差异和加权估计。地域或网络研究补充分区、连接定义及时间跨度。",
+      "caution": "说明抽样权重、分层、地区变化和缺访。跨群体比较要核对统计口径，避免从地区均值直接推断个人。",
+      "subfields": [
+        {
+          "id": "3300",
+          "zh": "社会科学综合",
+          "en": "General Social Sciences",
+          "aliases": [],
+          "papers": 109,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "3302",
+          "zh": "社会考古学",
+          "en": "Social Archaeology",
+          "aliases": [
+            "Archeology",
+            "Social Archeology"
+          ],
+          "source_en": "Archeology",
+          "papers": 108,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "3303",
+          "zh": "发展研究",
+          "en": "Development",
+          "aliases": [],
+          "papers": 150,
+          "figures": 5,
+          "figure_papers": 3
+        },
+        {
+          "id": "3304",
+          "zh": "教育学",
+          "en": "Education",
+          "aliases": [
+            "教育",
+            "学习科学",
+            "教育学研究"
+          ],
+          "papers": 857,
+          "figures": 15,
+          "figure_papers": 15
+        },
+        {
+          "id": "3305",
+          "zh": "地理、规划与发展",
+          "en": "Geography, Planning and Development",
+          "aliases": [
+            "地理学",
+            "城乡规划"
+          ],
+          "papers": 125,
+          "figures": 6,
+          "figure_papers": 5
+        },
+        {
+          "id": "3306",
+          "zh": "健康社会研究",
+          "en": "Health",
+          "aliases": [],
+          "papers": 173,
+          "figures": 6,
+          "figure_papers": 5
+        },
+        {
+          "id": "3307",
+          "zh": "人因与工效学",
+          "en": "Human Factors and Ergonomics",
+          "aliases": [
+            "人因工程",
+            "人体工程学"
+          ],
+          "papers": 108,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "3308",
+          "zh": "法学",
+          "en": "Law",
+          "aliases": [
+            "法律"
+          ],
+          "papers": 216,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "3309",
+          "zh": "图书馆与信息科学",
+          "en": "Library and Information Sciences",
+          "aliases": [
+            "文献计量",
+            "科学计量",
+            "情报学"
+          ],
+          "papers": 144,
+          "figures": 6,
+          "figure_papers": 6
+        },
+        {
+          "id": "3310",
+          "zh": "语言学与语言",
+          "en": "Linguistics and Language",
+          "aliases": [
+            "应用语言学"
+          ],
+          "papers": 108,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "3311",
+          "zh": "安全研究",
+          "en": "Safety Research",
+          "aliases": [],
+          "papers": 194,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "3312",
+          "zh": "社会学与政治研究",
+          "en": "Sociology and Political Science",
+          "aliases": [
+            "社会学"
+          ],
+          "papers": 1243,
+          "figures": 5,
+          "figure_papers": 4
+        },
+        {
+          "id": "3313",
+          "zh": "交通运输",
+          "en": "Transportation",
+          "aliases": [
+            "交通",
+            "交通工程"
+          ],
+          "papers": 128,
+          "figures": 3,
+          "figure_papers": 3
+        },
+        {
+          "id": "3314",
+          "zh": "人类学",
+          "en": "Anthropology",
+          "aliases": [],
+          "papers": 121,
+          "figures": 4,
+          "figure_papers": 3
+        },
+        {
+          "id": "3315",
+          "zh": "传播学",
+          "en": "Communication",
+          "aliases": [
+            "新闻传播"
+          ],
+          "papers": 167,
+          "figures": 6,
+          "figure_papers": 6
+        },
+        {
+          "id": "3316",
+          "zh": "文化研究",
+          "en": "Cultural Studies",
+          "aliases": [],
+          "papers": 108,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "3317",
+          "zh": "人口学",
+          "en": "Demography",
+          "aliases": [
+            "人口统计"
+          ],
+          "papers": 135,
+          "figures": 4,
+          "figure_papers": 4
+        },
+        {
+          "id": "3318",
+          "zh": "性别研究",
+          "en": "Gender Studies",
+          "aliases": [],
+          "papers": 185,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "3319",
+          "zh": "生命历程研究",
+          "en": "Life-span and Life-course Studies",
+          "aliases": [],
+          "papers": 108,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "3320",
+          "zh": "政治学与国际关系",
+          "en": "Political Science and International Relations",
+          "aliases": [
+            "政治学",
+            "国际关系"
+          ],
+          "papers": 626,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "3321",
+          "zh": "公共管理",
+          "en": "Public Administration",
+          "aliases": [
+            "公共行政"
+          ],
+          "papers": 135,
+          "figures": 3,
+          "figure_papers": 3
+        },
+        {
+          "id": "3322",
+          "zh": "城市研究",
+          "en": "Urban Studies",
+          "aliases": [
+            "城市规划"
+          ],
+          "papers": 139,
+          "figures": 5,
+          "figure_papers": 4
+        }
+      ],
+      "shards": [
+        "11",
+        "12",
+        "13",
+        "14",
+        "18",
+        "19",
+        "20",
+        "22",
+        "23",
+        "24",
+        "25",
+        "27",
+        "29",
+        "32",
+        "33",
+        "36"
+      ],
+      "papers": 5374,
+      "figures": 75,
+      "figure_papers": 68,
+      "primary_papers": 5342
+    },
+    {
+      "id": "34",
+      "zh": "兽医学",
+      "en": "Veterinary",
+      "domain": "Health Sciences",
+      "aliases": [
+        "兽医",
+        "动物医学",
+        "宠物医学"
+      ],
+      "method": "群体观察用分组分布，步态或活动度用步态周期归一化曲线。纵向比较保留个体配对关系。",
+      "caution": "说明动物数量、品种、年龄和重复测量。区分动物、肢体、步次及观察时段，报告研究范围和伦理审核出处。",
+      "subfields": [
+        {
+          "id": "3402",
+          "zh": "马属动物研究",
+          "en": "Equine",
+          "aliases": [
+            "马学"
+          ],
+          "papers": 106,
+          "figures": 4,
+          "figure_papers": 3
+        },
+        {
+          "id": "3404",
+          "zh": "小动物医学",
+          "en": "Small Animals",
+          "aliases": [
+            "犬猫"
+          ],
+          "papers": 127,
+          "figures": 2,
+          "figure_papers": 2
+        }
+      ],
+      "shards": [
+        "27",
+        "34"
+      ],
+      "papers": 233,
+      "figures": 6,
+      "figure_papers": 5,
+      "primary_papers": 232
+    },
+    {
+      "id": "35",
+      "zh": "口腔医学",
+      "en": "Dentistry",
+      "domain": "Health Sciences",
+      "aliases": [
+        "牙科",
+        "牙医学",
+        "口腔",
+        "正畸",
+        "牙周"
+      ],
+      "method": "测量图保留方向、参照平面和标志点。治疗前后同尺度展示，附配对变化和测量一致性图。",
+      "caution": "区分患者、牙齿、牙面与观察次数。明确影像标尺、左右方向、分级标准和测量者一致性，保护患者隐私。",
+      "subfields": [
+        {
+          "id": "3500",
+          "zh": "口腔医学综合",
+          "en": "General Dentistry",
+          "aliases": [
+            "口腔健康"
+          ],
+          "papers": 107,
+          "figures": 3,
+          "figure_papers": 3
+        },
+        {
+          "id": "3504",
+          "zh": "口腔外科学",
+          "en": "Oral Surgery",
+          "aliases": [
+            "口腔外科"
+          ],
+          "papers": 159,
+          "figures": 6,
+          "figure_papers": 3
+        },
+        {
+          "id": "3505",
+          "zh": "正畸学",
+          "en": "Orthodontics",
+          "aliases": [
+            "正畸"
+          ],
+          "papers": 185,
+          "figures": 4,
+          "figure_papers": 2
+        },
+        {
+          "id": "3506",
+          "zh": "牙周病学",
+          "en": "Periodontics",
+          "aliases": [
+            "牙周"
+          ],
+          "papers": 141,
+          "figures": 2,
+          "figure_papers": 2
+        }
+      ],
+      "shards": [
+        "22",
+        "25",
+        "35"
+      ],
+      "papers": 592,
+      "figures": 15,
+      "figure_papers": 10,
+      "primary_papers": 590
+    },
+    {
+      "id": "36",
+      "zh": "健康相关专业",
+      "en": "Health Professions",
+      "domain": "Health Sciences",
+      "aliases": [
+        "健康科学",
+        "康复治疗学",
+        "医技",
+        "物理治疗",
+        "听力学",
+        "言语治疗",
+        "运动康复"
+      ],
+      "method": "功能评估适合将个体轨迹与组平均并列。仪器比对用差值一致性图，信号图标注测试姿势、阶段与时标。",
+      "caution": "核对测量者、可重复性、单位、量表边界和标准化方式。相关性与一致性分别判断，保留原始数值及不确定性。",
+      "subfields": [
+        {
+          "id": "3600",
+          "zh": "健康相关专业综合",
+          "en": "General Health Professions",
+          "aliases": [],
+          "papers": 409,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "3603",
+          "zh": "补充与手法治疗",
+          "en": "Complementary and Manual Therapy",
+          "aliases": [
+            "手法治疗"
+          ],
+          "papers": 108,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "3604",
+          "zh": "急救医疗服务",
+          "en": "Emergency Medical Services",
+          "aliases": [
+            "院前急救"
+          ],
+          "papers": 124,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "3605",
+          "zh": "健康信息管理",
+          "en": "Health Information Management",
+          "aliases": [
+            "病案管理"
+          ],
+          "papers": 133,
+          "figures": 5,
+          "figure_papers": 5
+        },
+        {
+          "id": "3607",
+          "zh": "医学检验技术",
+          "en": "Medical Laboratory Technology",
+          "aliases": [
+            "医学检验"
+          ],
+          "papers": 121,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "3608",
+          "zh": "医学术语学",
+          "en": "Medical Terminology",
+          "aliases": [
+            "医学术语"
+          ],
+          "papers": 108,
+          "figures": 4,
+          "figure_papers": 3
+        },
+        {
+          "id": "3609",
+          "zh": "作业治疗",
+          "en": "Occupational Therapy",
+          "aliases": [
+            "职业治疗"
+          ],
+          "papers": 108,
+          "figures": 3,
+          "figure_papers": 2
+        },
+        {
+          "id": "3611",
+          "zh": "药房与药事管理",
+          "en": "Pharmacy",
+          "aliases": [
+            "药事管理"
+          ],
+          "papers": 106,
+          "figures": 2,
+          "figure_papers": 2
+        },
+        {
+          "id": "3612",
+          "zh": "物理治疗、运动治疗与康复",
+          "en": "Physical Therapy, Sports Therapy and Rehabilitation",
+          "aliases": [
+            "物理治疗",
+            "运动康复"
+          ],
+          "papers": 120,
+          "figures": 3,
+          "figure_papers": 3
+        },
+        {
+          "id": "3614",
+          "zh": "放射与超声技术",
+          "en": "Radiological and Ultrasound Technology",
+          "aliases": [
+            "超声影像"
+          ],
+          "papers": 105,
+          "figures": 4,
+          "figure_papers": 4
+        },
+        {
+          "id": "3616",
+          "zh": "言语与听力",
+          "en": "Speech and Hearing",
+          "aliases": [
+            "听力学",
+            "言语治疗"
+          ],
+          "papers": 108,
+          "figures": 6,
+          "figure_papers": 3
+        }
+      ],
+      "shards": [
+        "13",
+        "14",
+        "17",
+        "25",
+        "27",
+        "28",
+        "30",
+        "35",
+        "36"
+      ],
+      "papers": 1549,
+      "figures": 35,
+      "figure_papers": 29,
+      "primary_papers": 1535
+    }
+  ]
+}

@@ -60,10 +60,16 @@ class ReleaseTests(unittest.TestCase):
     def test_reviewed_library_and_local_links(self):
         result = vr.Audit(source_only=True).run(SKILL)
         self.assertTrue(result["ok"], result["errors"][:5])
-        self.assertEqual(result["counts"]["images"], 191)
+        counts = result["counts"]
+        self.assertEqual(counts["legacy_images"], 191)
+        self.assertEqual(counts["images"], 191 + counts["new_images"])
+        self.assertGreater(counts["new_images"], 300)
+        self.assertGreater(counts["papers"], 60000)
+        self.assertEqual((counts["fields"], counts["subfields"]), (26, 252))
+        self.assertGreater(counts["illustrated_subfields"], 200)
         self.assertEqual(result["counts"]["devices"], 60)
         self.assertEqual(result["counts"]["priority"], 12)
-        self.assertEqual(result["licences"], {"CC BY 4.0": 153, "CC BY 3.0": 21, "CC BY-NC-ND 4.0": 17})
+        self.assertEqual(result["licences"], {"CC BY 4.0": 153 + counts["new_images"], "CC BY 3.0": 21, "CC BY-NC-ND 4.0": 17})
         self.assertGreater(result["counts"]["links"], 1000)
 
     def test_corrupt_reference_and_missing_licence(self):

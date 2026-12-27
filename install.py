@@ -22,7 +22,9 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 NAME = "paper-figure-reference"
-VERSION = "2.2.0"
+VERSION = "2.3.0"
+COLLECTION = "references/学科文献/"
+COLLECTION_SHA = "8b26b464c5003a69dc6777e6158b0443352a34cc44a2f997f44607ed394b5433"
 FIGURE_COUNT = 191
 RENDER_COUNT = 216
 ROOT = Path(__file__).resolve().parent
@@ -40,6 +42,8 @@ LEGACY = {
 
 # Verified releases that already support doctor/demo, including unmanaged copies.
 PREVIOUS = {
+    "bc765f20484324daa6174fa6b6415651ca83d5f2b137dc63b80e3712ab9e6819": "2.2.0",
+    "3ecec961fd43f6c1a6a7c997d654ccf018ff74a50fa3b4cf90fbff1cf2c362cf": "2.2.0",
     "c0b2fc9206bc2bfffb4ac9d5cb26da8f169a63b5610c393a8800fb9f0aca083e": "2.1.0",
     "8ef2d911237e21af21c6f54d4ade8774ffdb28001cfba41494b9c1db0cff1a5a": "2.1.0",
 }
@@ -156,11 +160,17 @@ def check_library(folder, files):
     records = [json.loads(row) for row in rows if row.strip()]
     if any(n != FIGURE_COUNT for n in (len(records), len({r["id"] for r in records}),
                                         len({r["preview"] for r in records}))):
-        raise ValueError("参考库不完整，应包含 191 幅不同的论文原图")
+        raise ValueError("原有案例库不完整，应包含 191 幅不同的论文原图")
     for row in records:
         if ("references/" + row["guide"] not in files or
                 files.get("references/" + row["preview"]) != row["sha256"]):
             raise ValueError(f"分类页缺失或原图校验失败：{row['id']}")
+
+
+def check_literature(folder, files):
+    items = {path: key for path, key in files.items() if path.startswith(COLLECTION)}
+    if "scripts/literature.py" not in files or fingerprint(items) != COLLECTION_SHA:
+        raise ValueError(f"跨学科文献库缺少文件或校验失败，请重新获取完整发布包：{folder}")
 
 
 def current_version(folder, files, incoming=None):
@@ -376,6 +386,23 @@ def verify_demo(folder, version, python, cache):
     entry = [python, "-B", "-X", "utf8", folder / "scripts/figure.py"]
     result = {"python": str(python), "skill": str(folder), "version": version,
               "client_skill_activation": "unverified"}
+    if version == VERSION and (folder / COLLECTION / "目录.json").is_file():
+        find = [*entry[:4], folder / "scripts/find_figures.py", "--json", "--limit", "1"]
+        stats = json.loads(execute(find + ["--stats"], 60, cwd=folder, env=env))
+        linked = json.loads(execute(find + ["--papers", "--field", "医学", "--plot", "森林图"],
+                                    60, cwd=folder, env=env))["results"]
+        education = json.loads(execute(find + ["--papers", "--subfield", "3304", "--source", "openalex"],
+                                       60, cwd=folder, env=env))["results"]
+        pair = json.loads(execute([*find[:-1], "2", "--subfield", "1208", "--distinct-papers"],
+                                  60, cwd=folder, env=env))["results"]
+        if (len({r["doi"].lower() for r in pair}) != 2 or not all("1208" in r["subfields"] for r in pair)
+                or stats["min_figure_papers_per_subfield"] < 2
+                or not linked or not linked[0]["figures"] or not education or
+                "3304" not in education[0]["subfields"] or stats["fields"] != 26 or stats["subfields"] != 252):
+            raise ValueError("跨学科原图或书目检索未通过")
+        result["literature"] = stats
+        print(f"已核验 {stats['fields']} 个学科、{stats['subfields']} 个细分方向、"
+              f"{stats['papers']} 篇文献和 {stats['figures']} 幅论文原图。")
     if version in LEGACY.values():
         search = [*entry[:4], folder / "scripts/find_figures.py", "XRD-04"]
         output = execute(search, 60, cwd=folder, env=env)
@@ -577,6 +604,8 @@ def install(args):
             files = inventory(candidate)
             version = current_version(candidate, files)
             check_library(candidate, files)
+            if version == VERSION:
+                check_literature(candidate, files)
             backup = state / "replaced" / serial
             count = check_renders(candidate, files)
             action = "已回滚"
@@ -585,6 +614,7 @@ def install(args):
             version = VERSION
             files = inventory(SOURCE)
             check_library(SOURCE, files)
+            check_literature(SOURCE, files)
             if "scripts/figure.py" not in files:
                 raise ValueError("安装包缺少 scripts/figure.py")
             if args.renders_zip:
@@ -613,7 +643,7 @@ def install(args):
             verify_demo(target, version, python, cache)
         else:
             activate(candidate, target, old_files, backup, version, python, cache)
-    print(f"{action} {version}：{target}\n参考库已核验 191 幅原图。")
+    print(f"{action} {version}：{target}")
     print(f"已核验 {count} 组预渲染资源。" if count else "未附高清预渲染资源，本次使用基础包。")
     print(f"Python：{python}\n运行记录：{cache / 'runtime.json'}")
     print("客户端加载状态未核验。请在当前客户端显式调用 paper-figure-reference 并核对实际路径。")

@@ -1,0 +1,1429 @@
+{
+  "schema": 1,
+  "dates": {
+    "catalog": "2026-12-27",
+    "openalex_snapshot": "2026-10-14"
+  },
+  "openalex": {
+    "homepage": "https://openalex.org/",
+    "snapshot": "https://help.openalex.org/access/snapshot/",
+    "manifest": "https://openalex.s3.amazonaws.com/data/jsonl/works/manifest.json",
+    "license": "CC0",
+    "source_ranges": [
+      {
+        "source": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-07-01/part_0077.gz",
+        "start": 0,
+        "bytes": 16777216,
+        "sha256": "9b4d382c96f0bdd077ebbd7567f89ca04e39df738993ecfae37d1ac9cd12b29f",
+        "records": 28254,
+        "kept": 0
+      },
+      {
+        "source": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-08-13/part_0015.gz",
+        "start": 0,
+        "bytes": 37748736,
+        "sha256": "90b750e430ed676049d7a459ee6b0f8f840c58365ed7e3ed9259caebf8bfb686",
+        "records": 73823,
+        "kept": 17
+      },
+      {
+        "source": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-08-15/part_0000.gz",
+        "start": 0,
+        "bytes": 37748736,
+        "sha256": "087ef9ee546c07e3f43d98a4b82c196de78e620a113170bfb9fd22bbdc0f2146",
+        "records": 26770,
+        "kept": 5122
+      },
+      {
+        "source": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-08-21/part_0033.gz",
+        "start": 0,
+        "bytes": 27037512,
+        "sha256": "b2547fc2759a1e805d57a8eb388764c9600ea3795004b64e7d361652837be37e",
+        "records": 19059,
+        "kept": 2449
+      },
+      {
+        "source": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-08-21/part_0053.gz",
+        "start": 0,
+        "bytes": 16777216,
+        "sha256": "f4ca97533558759abef40793b51ec76069d5a8f7e0861de0545ead5a55f821a7",
+        "records": 15146,
+        "kept": 1062
+      },
+      {
+        "source": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-08-26/part_0011.gz",
+        "start": 0,
+        "bytes": 37748736,
+        "sha256": "cf1043e7da02c462e90bc29c07696b00e5fd5dcdb35dd950d8c0f733c47c8f11",
+        "records": 35411,
+        "kept": 64
+      },
+      {
+        "source": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-09-03/part_0004.gz",
+        "start": 0,
+        "bytes": 37748736,
+        "sha256": "5354a475711cc9e06bc3ca847fc1d32586d5a68f030d203c42c96d0dac16ed6e",
+        "records": 42483,
+        "kept": 1044
+      },
+      {
+        "source": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-09-14/part_0000.gz",
+        "start": 0,
+        "bytes": 37748736,
+        "sha256": "aef12406a45ce871fdb8ffbdd8edf988af051927af334faa2bd8846dc78e5468",
+        "records": 19550,
+        "kept": 1579
+      },
+      {
+        "source": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-09-22/part_0025.gz",
+        "start": 0,
+        "bytes": 37748736,
+        "sha256": "7e077e0bf9769bb079bfff5c29a97eba134b393f23cac1e152a0251677dbcd23",
+        "records": 22206,
+        "kept": 3091
+      },
+      {
+        "source": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-09-22/part_0042.gz",
+        "start": 0,
+        "bytes": 16777216,
+        "sha256": "d0d4b521a79766ae38f117ee3deea105b344ec129fc98395ca88ec294bfa9e53",
+        "records": 8753,
+        "kept": 1754
+      },
+      {
+        "source": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-09-25/part_0023.gz",
+        "start": 0,
+        "bytes": 37748736,
+        "sha256": "5b80a079f643cf567223795c9b523b626b1d6f072fbc476a6034a38335b52b73",
+        "records": 24184,
+        "kept": 2479
+      },
+      {
+        "source": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-09-27/part_0009.gz",
+        "start": 0,
+        "bytes": 37748736,
+        "sha256": "5849fc93b151186a35b9ae7da88faed6ba52efeb62be7cbb4939865f5af38c7b",
+        "records": 16594,
+        "kept": 5079
+      },
+      {
+        "source": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-09-29/part_0038.gz",
+        "start": 0,
+        "bytes": 37748736,
+        "sha256": "179ee3b896ef42ce5a89eb949ae4dca4335d03a5c703d93c756d70cfb585c755",
+        "records": 20644,
+        "kept": 3361
+      },
+      {
+        "source": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-10-03/part_0000.gz",
+        "start": 0,
+        "bytes": 37748736,
+        "sha256": "e0825991b5519ea8badc8073177d19f5e0828aed60e9470da0ea60a423345992",
+        "records": 17689,
+        "kept": 3784
+      },
+      {
+        "source": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-10-05/part_0010.gz",
+        "start": 0,
+        "bytes": 25165824,
+        "sha256": "7dcccf3833541e3d5ed1ab8d7d96d3612b3411304699aba41b96825a6c8fd090",
+        "records": 16980,
+        "kept": 265
+      },
+      {
+        "source": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-10-07/part_0001.gz",
+        "start": 0,
+        "bytes": 37748736,
+        "sha256": "b77b1d13e3c64d0b247e9c8ee9461ea0ebb82a822bd42f85b1de699765562401",
+        "records": 18235,
+        "kept": 1538
+      },
+      {
+        "source": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-10-10/part_0035.gz",
+        "start": 0,
+        "bytes": 37748736,
+        "sha256": "3f30a94d4f49ba08e45f4b1f9fc10b47c70c212d5a4097c016cf5a2637ff8ae4",
+        "records": 33215,
+        "kept": 395
+      },
+      {
+        "source": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-10-10/part_0061.gz",
+        "start": 0,
+        "bytes": 37748736,
+        "sha256": "9691006c8c13d032383b14921c56790485ff2807ea51dd4aa5e881f4027939e8",
+        "records": 34142,
+        "kept": 376
+      },
+      {
+        "source": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-10-10/part_0072.gz",
+        "start": 0,
+        "bytes": 37748736,
+        "sha256": "1e9c4c38bb4d662eb056a2abdba09f787545e4196305a06819354fbfec344b53",
+        "records": 36078,
+        "kept": 438
+      },
+      {
+        "source": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-10-12/part_0003.gz",
+        "start": 0,
+        "bytes": 25165824,
+        "sha256": "563bb8554363b10dbc1d774abe30ba4007f9b831243f932803382f06e744cd81",
+        "records": 16657,
+        "kept": 1947
+      },
+      {
+        "source": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-10-12/part_0031.gz",
+        "start": 0,
+        "bytes": 37748736,
+        "sha256": "3b96fdb5b5b7ace426f8ac1eea06dc49098dfcbba58d674a67eb6a8f535b0b2a",
+        "records": 23831,
+        "kept": 2314
+      },
+      {
+        "source": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-10-12/part_0051.gz",
+        "start": 0,
+        "bytes": 37748736,
+        "sha256": "cd70aa08855ccb854adaeb1f9880ba21e40c13f97cd6dfaee2a770ba2b114768",
+        "records": 21096,
+        "kept": 2319
+      },
+      {
+        "source": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-10-12/part_0068.gz",
+        "start": 0,
+        "bytes": 37748736,
+        "sha256": "962aa4782f08b9a731cf373cea61ccc5605ec29fb277cea9e95c1dcdc81ba387",
+        "records": 24242,
+        "kept": 2263
+      },
+      {
+        "source": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-10-12/part_0105.gz",
+        "start": 0,
+        "bytes": 37748736,
+        "sha256": "9cf512044133cdfddf17f08378ef76a24e3b7ca3e94fec15b75ac7b80ad85d82",
+        "records": 21522,
+        "kept": 2665
+      },
+      {
+        "source": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-10-12/part_0155.gz",
+        "start": 0,
+        "bytes": 37748736,
+        "sha256": "6a486ae7467c5b61637f801c7d95fa8bcf01e6fd96fc21bd78f52a1284484481",
+        "records": 23624,
+        "kept": 2475
+      },
+      {
+        "source": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-10-13/part_0005.gz",
+        "start": 0,
+        "bytes": 25165824,
+        "sha256": "2d6965f075537c2faf4383c8e4c35c409a7848d75110e3c61fa0c12b37193eab",
+        "records": 11437,
+        "kept": 2056
+      },
+      {
+        "source": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-10-13/part_0022.gz",
+        "start": 0,
+        "bytes": 37748736,
+        "sha256": "5fc8804943f60a3b213dbccbc90b5e93e9fd8c1ea540b6f9af40744ffb9e2657",
+        "records": 20236,
+        "kept": 1710
+      },
+      {
+        "source": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-10-14/part_0010.gz",
+        "start": 0,
+        "bytes": 37748736,
+        "sha256": "5c647cf6aec30a63715138868e62b70e71519e5878e05f06edb0c80b4280d2a2",
+        "records": 17315,
+        "kept": 3586
+      },
+      {
+        "source": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-10-14/part_0044.gz",
+        "start": 0,
+        "bytes": 37748736,
+        "sha256": "94bda66695e506e02f8bc3d9e1f344848fe613b887514d78071e83c6508281da",
+        "records": 17775,
+        "kept": 3910
+      },
+      {
+        "source": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-10-14/part_0104.gz",
+        "start": 0,
+        "bytes": 25165824,
+        "sha256": "6d3579a859634c798cf9e0ec12396bf019dd9191092b259fbbbe9f1e987617ef",
+        "records": 12977,
+        "kept": 1852
+      },
+      {
+        "source": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-10-14/part_0158.gz",
+        "start": 0,
+        "bytes": 37748736,
+        "sha256": "6dedfe90945e876cdddef2824de483acdf970fbd11b2e55f062ed455b3d31c4a",
+        "records": 20032,
+        "kept": 3225
+      }
+    ],
+    "doi_count": 55612
+  },
+  "crossref": {
+    "endpoint": "https://api.crossref.org/works",
+    "doi_count": 11496,
+    "filter": "type:journal-article,from-pub-date:2016-01-01,until-pub-date:2026-10-14,has-abstract:true",
+    "metadata_terms": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/rest-api-metadata-license-information/",
+    "included_query_title_counts": {
+      "1100": {
+        "sustainable agriculture": 18,
+        "agricultural sustainability": 24
+      },
+      "1102": {
+        "crop yield": 16
+      },
+      "1103": {
+        "animal behaviour": 16
+      },
+      "1104": {
+        "aquatic biodiversity": 16
+      },
+      "1105": {
+        "species diversity": 10,
+        "species richness": 20
+      },
+      "1106": {
+        "food quality": 10
+      },
+      "1107": {
+        "forest carbon stocks": 50,
+        "tree canopy cover": 31
+      },
+      "1108": {
+        "fruit quality": 50,
+        "fruit yield orchard": 13,
+        "horticulture fruit quality": 1,
+        "orchard management": 40
+      },
+      "1109": {
+        "insect pollinators": 16
+      },
+      "1110": {
+        "plant phenology": 10
+      },
+      "1111": {
+        "soil organic carbon": 10
+      },
+      "1200": {
+        "arts humanities": 36,
+        "digital humanities research": 27,
+        "humanities education": 19,
+        "digital humanities": 24
+      },
+      "1202": {
+        "historical demography": 35,
+        "Chinese history": 20,
+        "historical research": 20
+      },
+      "1203": {
+        "language evolution": 10,
+        "corpus linguistics": 20
+      },
+      "1204": {
+        "archaeological sites": 15,
+        "radiocarbon dating": 16
+      },
+      "1205": {
+        "Greek tragedy": 17,
+        "Roman poetry": 7,
+        "ancient Greek literature": 7,
+        "latin poetry": 11,
+        "Roman Empire": 23,
+        "ancient Greece": 18,
+        "ancient Rome": 19
+      },
+      "1206": {
+        "conservation of paintings": 21,
+        "cultural heritage conservation": 17,
+        "heritage preservation": 21
+      },
+      "1207": {
+        "history of science": 16
+      },
+      "1208": {
+        "literary criticism": 22,
+        "comparative literature": 20,
+        "Tang poetry": 20,
+        "Chinese literature": 20,
+        "poetry translation": 20
+      },
+      "1209": {
+        "museum exhibitions": 28,
+        "museum visitors": 39
+      },
+      "1210": {
+        "music listening": 33,
+        "music perception": 40
+      },
+      "1211": {
+        "philosophy of mind": 10,
+        "philosophy of science": 10
+      },
+      "1212": {
+        "religious identity": 33,
+        "religious beliefs": 24
+      },
+      "1213": {
+        "visual aesthetics art": 5,
+        "visual arts education": 16,
+        "performing arts": 13,
+        "art history": 20,
+        "visual culture": 20
+      },
+      "1302": {
+        "biological age": 45,
+        "healthy ageing": 60
+      },
+      "1303": {
+        "metabolic biomarkers": 36,
+        "metabolic profiles": 38
+      },
+      "1304": {
+        "tissue biomechanics": 16
+      },
+      "1305": {
+        "biotechnology education": 9,
+        "biotechnology industry": 24,
+        "biotechnology innovation": 23,
+        "biotechnology sector": 4,
+        "biotechnology students": 9
+      },
+      "1306": {
+        "cancer burden": 10
+      },
+      "1307": {
+        "cell morphology imaging": 10
+      },
+      "1308": {
+        "blood biomarkers": 48,
+        "serum biomarkers": 24
+      },
+      "1309": {
+        "developmental milestones": 48,
+        "human development stages": 17,
+        "embryonic development": 24
+      },
+      "1310": {
+        "endocrine disorders prevalence": 8,
+        "thyroid function": 52,
+        "thyroid hormones": 24
+      },
+      "1311": {
+        "genetic epidemiology": 10
+      },
+      "1312": {
+        "molecular biology education": 6
+      },
+      "1313": {
+        "precision medicine": 43
+      },
+      "1314": {
+        "heart rate variability": 40
+      },
+      "1315": {
+        "protein data bank": 52,
+        "structural classification proteins": 7,
+        "protein structure visualization": 7,
+        "structural biology education": 3
+      },
+      "1402": {
+        "financial reporting": 10
+      },
+      "1403": {
+        "multinational enterprises": 52,
+        "internationalization firms": 24,
+        "international business": 44
+      },
+      "1404": {
+        "management information systems": 10
+      },
+      "1405": {
+        "technological innovation": 16,
+        "firm innovation": 20,
+        "corporate innovation": 20
+      },
+      "1406": {
+        "consumer behaviour": 16,
+        "brand loyalty": 20
+      },
+      "1407": {
+        "job satisfaction": 10,
+        "organizational behavior": 20
+      },
+      "1408": {
+        "corporate strategy": 10,
+        "strategic management": 10,
+        "firm performance": 20
+      },
+      "1409": {
+        "hospitality management": 28,
+        "tourist satisfaction": 28,
+        "tourism development": 11,
+        "destination image": 24
+      },
+      "1410": {
+        "collective bargaining": 41,
+        "industrial relations": 40,
+        "employment relations": 24
+      },
+      "1502": {
+        "biomechanical modelling": 32,
+        "biomechanical properties": 40
+      },
+      "1503": {
+        "carbon dioxide hydrogenation": 16,
+        "heterogeneous catalysis": 10
+      },
+      "1504": {
+        "chemical accident prevention": 2,
+        "chemical industry safety": 19,
+        "chemical safety": 24,
+        "process safety culture": 5,
+        "process safety management": 22,
+        "chemical accidents": 23,
+        "chemical industry risk": 7,
+        "chemical process safety": 22,
+        "chemical safety education": 4
+      },
+      "1506": {
+        "membrane filtration": 52,
+        "membrane separation": 36,
+        "water treatment membrane": 26
+      },
+      "1507": {
+        "convective heat transfer": 16,
+        "heat exchanger": 16,
+        "mass transfer": 20,
+        "multiphase flow": 20,
+        "fluidized bed": 20
+      },
+      "1508": {
+        "drying kinetics": 28,
+        "process optimization": 12,
+        "chemical process optimization": 29,
+        "process intensification": 30,
+        "process simulation": 11,
+        "distillation optimization": 16,
+        "Aspen Plus": 20
+      },
+      "1602": {
+        "liquid chromatography": 10
+      },
+      "1603": {
+        "electrochemical impedance spectroscopy": 33,
+        "lithium ion battery": 27,
+        "molten salt electrochemistry": 7,
+        "molten salt": 20,
+        "electrolyte conductivity": 20,
+        "ionic conductivity": 20,
+        "electrical conductivity": 20
+      },
+      "1604": {
+        "coordination chemistry": 10
+      },
+      "1605": {
+        "organic light emitting": 10
+      },
+      "1606": {
+        "density functional theory": 16,
+        "molten salts": 20,
+        "transport properties": 3
+      },
+      "1607": {
+        "Raman spectroscopy": 10
+      },
+      "1702": {
+        "deep learning": 10,
+        "large language models": 30,
+        "neural network": 10,
+        "transformer neural network": 10,
+        "diffusion models": 20,
+        "self supervised learning": 20,
+        "generative artificial intelligence": 20
+      },
+      "1703": {
+        "computational complexity": 10
+      },
+      "1704": {
+        "3D reconstruction": 37,
+        "computer graphics": 24
+      },
+      "1705": {
+        "wireless communication": 20
+      },
+      "1706": {
+        "data visualization": 28,
+        "machine learning prediction": 16,
+        "computer applications": 18
+      },
+      "1707": {
+        "image segmentation": 10,
+        "object detection": 10,
+        "image recognition": 20
+      },
+      "1708": {
+        "processor architecture": 34
+      },
+      "1709": {
+        "human computer interaction": 37,
+        "user interface usability": 23
+      },
+      "1710": {
+        "recommender systems": 10
+      },
+      "1711": {
+        "signal processing": 16
+      },
+      "1712": {
+        "software engineering": 46,
+        "software maintenance": 40
+      },
+      "1800": {
+        "decision analysis": 41,
+        "decision science": 38
+      },
+      "1802": {
+        "decision support systems": 28
+      },
+      "1803": {
+        "job shop scheduling": 10,
+        "multi objective optimization": 30,
+        "vehicle routing": 10,
+        "operations research": 20,
+        "supply chain": 20
+      },
+      "1804": {
+        "uncertainty quantification": 16
+      },
+      "1902": {
+        "precipitation variability": 10
+      },
+      "1904": {
+        "soil erosion": 15
+      },
+      "1906": {
+        "geochemical composition": 21,
+        "geochemical characteristics": 24
+      },
+      "1907": {
+        "sedimentary environment": 45,
+        "geological evolution": 24
+      },
+      "1908": {
+        "seismic imaging": 10
+      },
+      "1910": {
+        "ocean circulation": 10
+      },
+      "1911": {
+        "fossil record": 10
+      },
+      "1912": {
+        "planetary atmospheres": 52,
+        "planetary science": 47
+      },
+      "2000": {
+        "economic development": 16,
+        "economic growth": 15,
+        "macroeconomic policy": 16
+      },
+      "2002": {
+        "difference in differences": 30,
+        "synthetic control method": 10,
+        "labor market": 20,
+        "income inequality": 20
+      },
+      "2003": {
+        "asset pricing": 10,
+        "stock prices": 20
+      },
+      "2100": {
+        "energy systems": 37,
+        "energy transition": 52,
+        "techno economic analysis": 20,
+        "energy scheduling": 20
+      },
+      "2102": {
+        "battery energy storage": 28,
+        "optimal dispatch energy": 16,
+        "power load forecasting": 16,
+        "power system scheduling": 16,
+        "energy dispatch": 20,
+        "power scheduling": 20
+      },
+      "2103": {
+        "fuel cells": 31,
+        "fuel consumption": 30,
+        "fuel properties": 40
+      },
+      "2104": {
+        "nuclear energy policy": 24,
+        "nuclear energy public acceptance": 2,
+        "nuclear power economics": 3,
+        "nuclear power sustainability": 5,
+        "nuclear energy sustainability": 16,
+        "nuclear energy economic": 23,
+        "nuclear energy public": 8,
+        "nuclear power public": 18,
+        "nuclear power cost": 7
+      },
+      "2105": {
+        "energy storage": 10,
+        "renewable energy": 30,
+        "solar photovoltaic": 10,
+        "carbon footprint": 20,
+        "hydrogen energy": 20
+      },
+      "2200": {
+        "engineering education": 30,
+        "engineering practice": 29,
+        "engineering curriculum": 24,
+        "engineering students": 24
+      },
+      "2202": {
+        "aircraft aerodynamics": 10,
+        "airfoil aerodynamics": 10
+      },
+      "2203": {
+        "electric vehicles": 10
+      },
+      "2204": {
+        "biomedical engineering": 10
+      },
+      "2205": {
+        "structural health monitoring": 10,
+        "structural analysis": 20,
+        "bridge engineering": 20
+      },
+      "2206": {
+        "finite element analysis": 10
+      },
+      "2207": {
+        "model predictive control": 10
+      },
+      "2208": {
+        "lithium ion battery": 10,
+        "power electronics": 10
+      },
+      "2209": {
+        "additive manufacturing": 10
+      },
+      "2210": {
+        "gear fault diagnosis": 10,
+        "mechanical design": 30,
+        "mechanical vibration": 10,
+        "experimental setup": 2
+      },
+      "2211": {
+        "fracture mechanics": 10
+      },
+      "2212": {
+        "offshore structures": 10
+      },
+      "2213": {
+        "reliability analysis": 16
+      },
+      "2214": {
+        "video quality": 16
+      },
+      "2215": {
+        "building information modelling": 10,
+        "building information modeling": 20,
+        "BIM": 20
+      },
+      "2216": {
+        "architectural design": 33,
+        "urban architecture": 32,
+        "architectural heritage": 24
+      },
+      "2302": {
+        "ecological modelling": 44,
+        "species distribution modelling": 39
+      },
+      "2303": {
+        "ecosystem services": 10
+      },
+      "2304": {
+        "environmental chemistry": 16
+      },
+      "2305": {
+        "wastewater treatment": 10
+      },
+      "2306": {
+        "climate change": 10
+      },
+      "2307": {
+        "environmental exposure": 10
+      },
+      "2308": {
+        "environmental policy": 16
+      },
+      "2309": {
+        "biodiversity conservation": 9
+      },
+      "2310": {
+        "air pollution": 10
+      },
+      "2311": {
+        "solid waste management": 16
+      },
+      "2312": {
+        "water quality monitoring": 10
+      },
+      "2402": {
+        "microbiology bibliometric": 3,
+        "microbiology curriculum": 19,
+        "microbiology education": 25,
+        "microbiology teaching": 18,
+        "microbiology students": 24,
+        "teaching microbiology": 4,
+        "undergraduate microbiology": 5,
+        "industrial biotechnology education": 1
+      },
+      "2403": {
+        "allergic diseases prevalence": 10
+      },
+      "2404": {
+        "environmental microbiome diversity": 6,
+        "microbiology literacy": 9,
+        "microbiome diversity": 51,
+        "microbiome studies": 24
+      },
+      "2405": {
+        "malaria burden": 58,
+        "malaria knowledge": 41
+      },
+      "2406": {
+        "hepatitis disease burden": 15,
+        "hepatitis knowledge": 17,
+        "hepatitis stigma": 11,
+        "hepatitis prevalence": 12,
+        "hepatitis burden": 24,
+        "hepatitis awareness": 25,
+        "hepatitis education": 5,
+        "hepatitis attitudes": 9,
+        "hepatitis perceptions": 2
+      },
+      "2500": {
+        "materials informatics": 52,
+        "materials science data": 45,
+        "materials characterization": 20,
+        "scanning electron microscopy": 20
+      },
+      "2502": {
+        "biomaterials mechanical properties": 10
+      },
+      "2503": {
+        "ceramic composites": 16,
+        "composite materials": 16
+      },
+      "2504": {
+        "semiconductor materials": 10
+      },
+      "2505": {
+        "battery cathode materials": 10,
+        "lithium ion battery materials": 9,
+        "materials chemistry": 10
+      },
+      "2506": {
+        "aluminium alloys": 38,
+        "mechanical properties alloys": 40,
+        "high entropy alloys": 20
+      },
+      "2507": {
+        "polymer composites": 10
+      },
+      "2508": {
+        "thin film deposition": 16,
+        "thin films": 16
+      },
+      "2602": {
+        "commutative algebra": 16,
+        "polynomial rings": 16,
+        "representation theory": 16
+      },
+      "2604": {
+        "partial differential equations": 10,
+        "differential equations": 20,
+        "numerical simulation": 20
+      },
+      "2605": {
+        "computational mathematics": 46,
+        "finite element approximation": 54
+      },
+      "2607": {
+        "graph coloring": 26,
+        "graph theory": 20
+      },
+      "2608": {
+        "persistent homology": 10,
+        "topological data analysis": 10
+      },
+      "2610": {
+        "mathematical physics": 10
+      },
+      "2611": {
+        "agent based modelling": 40
+      },
+      "2612": {
+        "numerical analysis": 23,
+        "error analysis": 20
+      },
+      "2613": {
+        "Bayesian inference": 10,
+        "confidence intervals": 10
+      },
+      "2614": {
+        "finite automata": 31,
+        "formal languages": 18,
+        "tree automata": 17,
+        "automata theory": 16,
+        "word automata": 5,
+        "context free grammars": 13
+      },
+      "2702": {
+        "anatomy education": 35,
+        "anatomy teaching": 35,
+        "anatomical variations": 27
+      },
+      "2703": {
+        "pain assessment": 16
+      },
+      "2704": {
+        "clinical chemistry": 16
+      },
+      "2705": {
+        "cardiovascular mortality": 10,
+        "cardiovascular risk": 10
+      },
+      "2706": {
+        "intensive care outcomes": 36,
+        "critical care": 24
+      },
+      "2707": {
+        "complementary medicine": 10
+      },
+      "2708": {
+        "dermatology education": 10,
+        "dermatology quality of life": 10
+      },
+      "2711": {
+        "emergency department waiting time": 16
+      },
+      "2712": {
+        "diabetes prevalence": 10
+      },
+      "2713": {
+        "meta analysis reporting": 10,
+        "systematic review methods": 10
+      },
+      "2714": {
+        "family medicine": 43,
+        "family practice": 36
+      },
+      "2715": {
+        "digestive disease burden": 13
+      },
+      "2716": {
+        "genetic counseling": 10
+      },
+      "2717": {
+        "frailty older adults": 30,
+        "healthy aging": 24
+      },
+      "2718": {
+        "electronic health records": 40,
+        "health informatics": 21
+      },
+      "2720": {
+        "anemia prevalence": 10
+      },
+      "2721": {
+        "liver disease burden": 16
+      },
+      "2723": {
+        "food allergy prevalence": 16
+      },
+      "2724": {
+        "internal medicine education": 24,
+        "internal medicine": 24
+      },
+      "2725": {
+        "communicable disease burden": 1,
+        "hepatitis stigma": 5,
+        "schistosomiasis knowledge": 24,
+        "communicable diseases": 9,
+        "hepatitis C quality of life": 24,
+        "hepatitis B knowledge": 22,
+        "communicable disease mortality": 1
+      },
+      "2726": {
+        "clinical microbiology education": 1,
+        "diagnostic stewardship": 54,
+        "medical microbiology": 4,
+        "microbiology education": 2,
+        "medical microbiology education": 1,
+        "medical microbiology learning": 1
+      },
+      "2727": {
+        "chronic kidney disease prevalence": 10
+      },
+      "2728": {
+        "stroke outcomes": 10
+      },
+      "2729": {
+        "maternal health": 10
+      },
+      "2730": {
+        "cancer survival": 10
+      },
+      "2731": {
+        "visual impairment": 10
+      },
+      "2732": {
+        "sports injuries": 10
+      },
+      "2733": {
+        "tinnitus prevalence": 4,
+        "hearing loss prevalence": 30
+      },
+      "2734": {
+        "digital pathology": 10
+      },
+      "2735": {
+        "child development": 10
+      },
+      "2736": {
+        "medication safety": 10
+      },
+      "2737": {
+        "exercise physiology": 10
+      },
+      "2738": {
+        "mental health": 10
+      },
+      "2739": {
+        "public health": 10
+      },
+      "2740": {
+        "lung function": 10
+      },
+      "2741": {
+        "medical imaging": 10
+      },
+      "2742": {
+        "rehabilitation outcomes": 16
+      },
+      "2743": {
+        "reproductive health": 10
+      },
+      "2745": {
+        "arthritis burden": 10
+      },
+      "2746": {
+        "surgical outcomes": 10
+      },
+      "2747": {
+        "transplant survival": 60
+      },
+      "2748": {
+        "urinary incontinence prevalence": 16
+      },
+      "2802": {
+        "behavioural neuroscience": 5,
+        "neural correlates of behaviour": 3,
+        "reward processing": 63
+      },
+      "2803": {
+        "biological psychiatry": 19,
+        "neuroimaging depression": 45,
+        "depression brain": 24
+      },
+      "2804": {
+        "neuronal development": 10,
+        "neuronal morphology": 10
+      },
+      "2805": {
+        "brain functional connectivity": 10
+      },
+      "2806": {
+        "brain development": 52
+      },
+      "2807": {
+        "autonomic function": 27
+      },
+      "2808": {
+        "neurological disorders burden": 9
+      },
+      "2809": {
+        "visual perception": 26
+      },
+      "2910": {
+        "ethical nursing care": 39,
+        "nursing ethics": 52
+      },
+      "2911": {
+        "nurse managers": 52,
+        "nursing leadership": 49,
+        "nurse workplace stress": 2,
+        "patient safety": 8
+      },
+      "2916": {
+        "dietary patterns": 10
+      },
+      "2922": {
+        "nursing research": 42,
+        "nursing theory": 46
+      },
+      "3002": {
+        "drug development costs": 3,
+        "drug development economics": 2,
+        "drug discovery trends": 16,
+        "pharmaceutical research development": 24,
+        "pharmaceutical innovation": 24,
+        "drug approvals": 24,
+        "drug development time": 12
+      },
+      "3003": {
+        "pharmaceutical quality": 16,
+        "pharmacy education": 16
+      },
+      "3004": {
+        "drug utilization": 15
+      },
+      "3005": {
+        "environmental toxicology": 31,
+        "environmental exposure": 24
+      },
+      "3102": {
+        "acoustic properties": 34,
+        "room acoustics": 36,
+        "acoustic performance": 24
+      },
+      "3103": {
+        "exoplanet transit": 10,
+        "stellar populations": 10,
+        "gravitational waves": 20,
+        "black holes": 20
+      },
+      "3104": {
+        "condensed matter physics": 10,
+        "condensed matter": 20
+      },
+      "3105": {
+        "instrument calibration": 52,
+        "measurement uncertainty": 46
+      },
+      "3106": {
+        "high energy physics": 10,
+        "particle physics": 10
+      },
+      "3107": {
+        "optical properties": 10,
+        "optical tweezers": 10
+      },
+      "3108": {
+        "radiation dosimetry": 10
+      },
+      "3109": {
+        "nonlinear dynamics": 10
+      },
+      "3200": {
+        "psychological science": 52,
+        "psychology research": 51
+      },
+      "3202": {
+        "job burnout": 28,
+        "mental fitness": 44,
+        "job satisfaction": 9
+      },
+      "3203": {
+        "clinical psychology": 10
+      },
+      "3204": {
+        "learning motivation": 10
+      },
+      "3205": {
+        "working memory": 10,
+        "eye tracking": 20
+      },
+      "3206": {
+        "neuropsychological assessment": 47,
+        "neuropsychological tests": 41
+      },
+      "3207": {
+        "social norms": 10
+      },
+      "3300": {
+        "computational social science": 36,
+        "social science research": 37,
+        "social research": 24
+      },
+      "3302": {
+        "archaeological evidence": 35,
+        "archaeological research": 28,
+        "archaeological sites": 24,
+        "prehistoric archaeology": 11
+      },
+      "3303": {
+        "human development index": 29,
+        "international development": 25,
+        "sustainable development goals": 24,
+        "rural revitalization": 20,
+        "rural development": 20
+      },
+      "3304": {
+        "education technology": 10,
+        "learning outcomes": 10,
+        "student achievement": 10,
+        "educational equity": 20,
+        "equity education": 20,
+        "educational assessment": 20,
+        "educational inequality": 20,
+        "higher education": 20
+      },
+      "3305": {
+        "geographic information systems": 16,
+        "remote sensing": 25,
+        "geographic information system": 23
+      },
+      "3306": {
+        "health inequalities": 10
+      },
+      "3307": {
+        "human factors ergonomics": 28,
+        "mental workload": 35,
+        "workload assessment": 24
+      },
+      "3308": {
+        "court decisions": 15,
+        "empirical legal studies": 12,
+        "judicial decisions": 16,
+        "right privacy": 20,
+        "privacy law": 20,
+        "judicial decision": 20
+      },
+      "3309": {
+        "bibliometric analysis": 43,
+        "scientometric analysis": 16,
+        "scientometrics": 16,
+        "citation analysis": 20
+      },
+      "3310": {
+        "second language acquisition": 38
+      },
+      "3311": {
+        "public safety": 10
+      },
+      "3312": {
+        "social mobility": 30,
+        "social stratification": 30
+      },
+      "3313": {
+        "public transport": 33,
+        "public transportation": 20
+      },
+      "3314": {
+        "cultural anthropology": 16
+      },
+      "3315": {
+        "media framing": 16,
+        "social media engagement": 16
+      },
+      "3316": {
+        "cultural identity": 21,
+        "cultural heritage": 24
+      },
+      "3317": {
+        "population ageing": 16
+      },
+      "3318": {
+        "gender inequality": 10
+      },
+      "3319": {
+        "life course trajectories": 39,
+        "life course transitions": 28,
+        "life course health": 24,
+        "life course epidemiology": 11
+      },
+      "3320": {
+        "political participation": 10
+      },
+      "3321": {
+        "government performance": 16,
+        "public administration": 16
+      },
+      "3322": {
+        "urban planning": 35,
+        "urban heat island": 20
+      },
+      "3402": {
+        "equine gait": 19,
+        "equine welfare": 34,
+        "horse behaviour": 13,
+        "horse locomotion": 6,
+        "equine motion": 5
+      },
+      "3404": {
+        "dog welfare": 16
+      },
+      "3500": {
+        "dental caries": 43,
+        "oral health": 37,
+        "oral hygiene": 24
+      },
+      "3504": {
+        "dental implants": 16,
+        "oral surgery": 16
+      },
+      "3505": {
+        "orthodontic quality of life": 10,
+        "orthodontic treatment": 10
+      },
+      "3506": {
+        "periodontal disease": 16,
+        "periodontal health": 16,
+        "periodontitis prevalence": 16
+      },
+      "3600": {
+        "allied health education": 10
+      },
+      "3603": {
+        "manual therapy": 42,
+        "physical therapy": 38
+      },
+      "3604": {
+        "ambulance response time": 15,
+        "emergency medical services response time": 4
+      },
+      "3605": {
+        "health information management": 16,
+        "medical records management": 15
+      },
+      "3607": {
+        "clinical laboratory quality": 24,
+        "laboratory accreditation": 23,
+        "laboratory medicine education": 5,
+        "medical laboratory science": 16,
+        "laboratory quality": 23,
+        "laboratory turnaround time": 15,
+        "laboratory quality management": 13
+      },
+      "3608": {
+        "clinical terminology": 34,
+        "medical language": 46,
+        "medical terminology": 25
+      },
+      "3609": {
+        "occupational therapy": 39
+      },
+      "3611": {
+        "community pharmacy": 48,
+        "community pharmacists": 24
+      },
+      "3612": {
+        "gait analysis": 16
+      },
+      "3614": {
+        "ultrasound imaging": 52
+      },
+      "3616": {
+        "hearing thresholds": 27,
+        "speech intelligibility": 23
+      }
+    }
+  },
+  "status_screen": {
+    "provider": "Retraction Watch via Crossref",
+    "guide": "https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/",
+    "source": "https://gitlab.com/crossref/retraction-watch-data/-/raw/main/retraction_watch.csv",
+    "snapshot_sha256": "1b425aa19dcc2cc109ae21a7ce875e04f5c3656b2c9ca57d242c149525a8fd41",
+    "rows": 50205,
+    "excluded_doi_pool_size": 80345,
+    "included_doi_overlap": 0
+  },
+  "images": {
+    "new": 521,
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "plos": 368,
+    "pmc": 153,
+    "journal_counts": {
+      "Advanced Science": 1,
+      "Ambio": 1,
+      "Animals : an Open Access Journal from MDPI": 1,
+      "Archives of Public Health": 1,
+      "BMC Ecology": 1,
+      "BMC Emergency Medicine": 1,
+      "BMC Geriatrics": 1,
+      "BMC Medical Education": 3,
+      "BMC Medicine": 1,
+      "BMC Nursing": 1,
+      "BMC Nutrition": 1,
+      "BMC Psychiatry": 3,
+      "BMC Public Health": 6,
+      "BMC Surgery": 1,
+      "BMJ Open": 1,
+      "Behavioral Sciences": 1,
+      "Biochemistry and Molecular Biology Education": 2,
+      "Cognitive Neurodynamics": 1,
+      "Communications Chemistry": 2,
+      "Communications Medicine": 1,
+      "Cureus": 3,
+      "Ear and Hearing": 1,
+      "Education and Information Technologies": 1,
+      "Frontiers in Bioengineering and Biotechnology": 1,
+      "Frontiers in Bioinformatics": 1,
+      "Frontiers in Chemistry": 2,
+      "Frontiers in Endocrinology": 1,
+      "Frontiers in Medicine": 1,
+      "Frontiers in Neuroscience": 3,
+      "Frontiers in Psychology": 2,
+      "Frontiers in Public Health": 3,
+      "Frontiers in Robotics and AI": 1,
+      "GeroScience": 1,
+      "Global Bioethics": 1,
+      "International Journal of Environmental Research and Public Health": 3,
+      "JMIR Medical Informatics": 5,
+      "JMIR Public Health and Surveillance": 1,
+      "Journal of Business Economics": 1,
+      "Journal of Eye Movement Research": 2,
+      "Journal of Imaging": 2,
+      "Journal of Mathematical Biology": 1,
+      "Journal of Medicinal Chemistry": 2,
+      "Journal of NeuroEngineering and Rehabilitation": 1,
+      "Journal of Neurodevelopmental Disorders": 1,
+      "Journal of the American Chemical Society": 1,
+      "Langenbeck's Archives of Surgery": 1,
+      "Materials": 10,
+      "Medical Science Educator": 1,
+      "Microsystems & Nanoengineering": 2,
+      "Molecules": 3,
+      "Nature": 3,
+      "Nature Communications": 7,
+      "Nature Methods": 1,
+      "Nutrients": 2,
+      "PLOS Climate": 2,
+      "PLOS Complex Systems": 1,
+      "PLOS Computational Biology": 7,
+      "PLOS Digital Health": 2,
+      "PLOS Genetics": 1,
+      "PLOS Global Public Health": 3,
+      "PLOS Mental Health": 1,
+      "PLOS ONE": 348,
+      "PLOS Water": 3,
+      "PeerJ": 1,
+      "PeerJ Computer Science": 3,
+      "Plants": 1,
+      "Respiratory Research": 1,
+      "Royal Society Open Science": 2,
+      "Science Advances": 1,
+      "Scientific Reports": 29,
+      "Sensors (Basel, Switzerland)": 7,
+      "The Journal of Headache and Pain": 2,
+      "The World Economy": 1,
+      "Tropical Medicine and Infectious Disease": 2
+    }
+  }
+}
