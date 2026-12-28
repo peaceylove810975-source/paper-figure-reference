@@ -189,6 +189,13 @@ def doctor(folder, blender_path=None, verify_assets=False):
         "inspect_raster": caps["image_decode"] == "verified" and caps["bundled_cjk"],
         "render_new_scene": caps["blender"]["supports_workflow"] and caps["svg_render"]["status"] == "verified",
     }
+    from studio_cpu import availability
+    version, kernel, reason = availability()
+    caps["studio_kernel"] = {"verified":kernel,"failure":reason,"parallel_compilation":False}
+    caps["packages"]["wasmtime"] = version
+    caps["available"]["studio_cpu"] = bool(kernel and caps["available"]["compose_png"] and CJK.is_file())
+    caps["requires_blender"].update({"measure":False,"validate-blueprint":False,"blueprint":False})
+    caps["auto"]["blueprint"] = "mesh_cpu_with_optional_blender"
     caps["note"] = ("请用 auto 按任务选择。Blender 版本预检不保证能渲染，新建场景前会验证后台启动。"
                     "atlas 区分目录是否齐全和 PNG 摘要是否已核验。模型读图及客户端加载能力需实测。")
     return caps
@@ -401,6 +408,17 @@ def main():
     doc.add_argument("--workspace", type=Path, default=Path.cwd())
     doc.add_argument("--verify-assets", action="store_true", help="逐个核对正式三维素材的 ID、尺寸和 SHA-256")
     doc.add_argument("--blender", type=Path, help="可信的便携版 Blender 可执行文件的绝对路径")
+    measurement = sub.add_parser("measure",help="读图定位、局部放大与尺寸候选，用于新素材建模")
+    measurement.add_argument("--source",type=Path,required=True)
+    measurement.add_argument("--outdir",type=Path,required=True)
+    measurement.add_argument("--rows",type=int,nargs="+",default=[])
+    measurement.add_argument("--columns",type=int,nargs="+",default=[])
+    measurement.add_argument("--crop",type=int,nargs=4,metavar=("LEFT","TOP","RIGHT","BOTTOM"))
+    measurement.add_argument("--zoom",type=int)
+    validate = sub.add_parser("validate-blueprint",help="从蓝图编译封闭几何，核对可测约束，不渲染")
+    validate.add_argument("--job",type=Path,required=True)
+    validate.add_argument("--candidates",type=Path,help="measure 生成的 candidates.json")
+    validate.add_argument("--reference",type=Path,help="只读核对校准原图的摘要")
     read = sub.add_parser("inspect", help="只读测量原图与底部图例候选区，输出像素标尺和复核草稿")
     read.add_argument("--source", type=Path, required=True)
     read.add_argument("--outdir", type=Path, required=True)
@@ -408,9 +426,10 @@ def main():
     compare = sub.add_parser("compare", help="逐像素复核独立运行的公开样图")
     compare.add_argument("--example", choices=("cell", "workflow", "annotate"), required=True)
     compare.add_argument("--bundle", type=Path, required=True)
-    replay = sub.add_parser("replay", help="从本地已验收的改图或组合目录复现 PNG，与上次逐像素对比")
+    replay = sub.add_parser("replay", help="从本地已验收的蓝图、改图或组合目录复现 PNG，与上次逐像素对比")
     replay.add_argument("--bundle", type=Path, required=True)
     replay.add_argument("--outdir", type=Path, required=True, help="原目录之外的新目录")
+    replay.add_argument("--reference",type=Path,help="仅蓝图已使用原图标定时，传入同一份原图")
     replay.add_argument("--font", type=Path, help="原任务自选字体时，提供当前本机核准的字体文件")
     scene = sub.add_parser("validate-scene", help="仅检查三维场景参数，无需 Blender")
     scene.add_argument("--scene", type=Path, required=True)
@@ -452,6 +471,24 @@ def main():
             return 0 if result["status"] in ("generated_pending_review", "inspection_only", "svg_only") else 2
         if a.command == "doctor":
             result = doctor(a.workspace.resolve(), a.blender, a.verify_assets)
+        elif a.command == "measure":
+            from blueprint_measure import measure,inspect_detail
+            from studio import propose
+            if a.zoom is not None and a.crop is None:
+                raise ValueError("--zoom 需要 --crop")
+            if a.rows or a.columns or a.crop:
+                info = inspect_detail(a.source,a.outdir,rows=a.rows,columns=a.columns,crop=a.crop,zoom=4 if a.zoom is None else a.zoom)
+                result = {k:info[k] for k in ("size_px","source_sha256","crop","zoom","modified_pixels")}
+                result.update(status="measurement_only",outdir=str(a.outdir),rows=len(info["rows"]),
+                              columns=len(info["columns"]),files=["detail.json"]+(["detail.png"] if a.crop else []))
+            else:
+                sample = measure(a.source,a.outdir)
+                result = propose(sample,a.outdir)
+        elif a.command == "validate-blueprint":
+            from studio import read_blueprint,validate_reference,resolve_candidates
+            from studio_geometry import compile_scene
+            plan = compile_scene(resolve_candidates(read_blueprint(a.job),a.candidates))
+            result = dict(status="checked",reference=validate_reference(plan,a.reference),**plan.summary())
         elif a.command == "validate-scene":
             from scene_validation import inspect_scene
             result = inspect_scene(read_json(a.scene))
@@ -467,7 +504,7 @@ def main():
             return 0 if result["exact"] else 2
         elif a.command == "replay":
             from figure_replay import replay as repeat
-            result = repeat(a.bundle, a.outdir, a.font)
+            result = repeat(a.bundle, a.outdir, a.font, a.reference)
             print(json.dumps(result, ensure_ascii=False, indent=2))
             return 0 if result["exact"] else 2
         elif a.command == "check" and a.bundle:
@@ -517,7 +554,7 @@ def main():
                 dest.mkdir()
                 report(dest, result, "只对这次导出的文件生效。")
         print(json.dumps(result, ensure_ascii=False, indent=2))
-    except (OSError, ValueError, KeyError, TypeError, OverflowError, ImportError, RecursionError, subprocess.CalledProcessError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, OverflowError, ImportError, RecursionError, MemoryError, RuntimeError, subprocess.SubprocessError) as exc:
         parser.error(str(exc))
     if a.command == "doctor" and a.verify_assets and result["atlas"]["status"] != "verified":
         return 2

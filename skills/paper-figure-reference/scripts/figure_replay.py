@@ -48,12 +48,47 @@ def prepare_edit(folder, job, font):
     return prior
 
 
-def replay(bundle, outdir, font=None):
+def replay_blueprint(folder,target,reference):
+    """Recompile measured geometry offline. No command or external asset from the bundle."""
+    from argparse import Namespace
+    from studio import generate,read_blueprint
+    before = passed(folder)
+    check(before["mode"]=="blueprint","原目录不是已核验蓝图")
+    prior = read(folder,"quality.json")
+    plan = read_blueprint(member(folder,"blueprint.json"))
+    args = Namespace(reference=reference,model_required=False,draft=before["draft"],blender=None,
+                     no_blender=True,threads=None)
+    target.parent.mkdir(parents=True,exist_ok=True)
+    with TemporaryDirectory(dir=target.parent,prefix=".replay-") as temp:
+        fresh = Path(temp)/"out"
+        result = generate(args,fresh,plan)
+        check(result.get("status")=="generated_pending_review","复现需要安装器的完整三项离线依赖")
+        after = passed(fresh)
+        check(all(after[k]==before[k] for k in ("triangles","parts","labels","relationships","draft")),
+              "重建后的数量不一致，请核对原任务和版本")
+        report = compare_png(member(folder,"figure.png"),fresh/"figure.png","local_bundle")
+        check(report["reference"]["sha256"]==prior["files"]["figure.png"],"原图在复现时发生变化")
+        matches = {name:prior["files"][name]==digest(fresh/name)
+                   for name in ("model.glb","model.png","parts.png","figure.svg")}
+        report.update(mode="blueprint",bundle_integrity="pass",visual_review="pending",
+                      file_matches=matches,triangles=after["triangles"],draft=after["draft"],
+                      original_blend=before["blend_reopened"],replay_blend=False)
+        (fresh/"replay.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
+        check(not target.is_symlink() and not target.exists(),"输出位置已被占用")
+        fresh.rename(target)
+    return report
+
+
+def replay(bundle, outdir, font=None, reference=None):
     """Re-run trusted local parameters and give an explicit pixel verdict, never overwrite."""
     folder = Path(bundle).resolve(strict=True)
     target = Path(outdir).resolve()
     check(not Path(outdir).is_symlink() and not target.exists() and folder not in target.parents,
           "请使用原任务目录之外的全新输出目录")
+    if (folder/"blueprint.json").is_file():
+        check(font is None,"蓝图复现使用随包字体")
+        return replay_blueprint(folder,target,reference)
+    check(reference is None,"--reference 只用于带原图标定的蓝图")
     job = read(folder, "job.json")
     check(isinstance(job, dict), "原任务格式无效")
     edit = (folder / "edit-check.json").is_file()

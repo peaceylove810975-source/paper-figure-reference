@@ -67,6 +67,16 @@ class InstallTests(unittest.TestCase):
         (self.entry.parent / "device_catalog.py").write_text(
             "GROUPS=[('test','pump:Pump')]\nPRIORITY=[]\n", encoding="utf-8")
         (self.entry.parent / "find_figures.py").write_text('print("XRD-04")', encoding="utf-8")
+        module = b"\x00asm\x01\x00\x00\x00"
+        for name in install.STUDIO_FILES:
+            path = source / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            if name == install.STUDIO_WASM:
+                path.write_bytes(module)
+            elif name == "scripts/studio_cpu.py":
+                path.write_text(f'WASM_SHA256 = "{install.digest(module)}"\n', encoding="utf-8")
+            else:
+                path.write_text("{}" if name.endswith(".json") else "# fixture", encoding="utf-8")
         (source / "SKILL.md").write_text(f"---\nname: {install.NAME}\ndescription: Test\n---\n", encoding="utf-8")
         refs = source / "references"
         (refs / "原图").mkdir(parents=True)
@@ -109,6 +119,8 @@ class InstallTests(unittest.TestCase):
         self.assertEqual(record["skill"], str(self.target.resolve()))
         self.assertTrue((Path(record["demo"]) / "figure.svg").is_file())
         self.assertFalse(record["png"])
+        self.assertEqual(record["studio_cpu"], "unavailable")
+        self.assertNotIn("studio_demo", record)
         summary = install.read_json(Path(record["share_check"]))
         self.assertEqual(summary["samples"]["annotate"], {"status": "not_compared"})
         self.assertEqual(summary["samples"]["cell"], {"status": "not_compared"})
@@ -130,7 +142,7 @@ class InstallTests(unittest.TestCase):
         self.assertNotIn(marker, str(summary))
         self.assertEqual(summary["render_asset_pairs"], 216)
         self.assertEqual(summary["cell_source"], "prerender")
-        self.assertEqual(summary["packages"], {"Pillow": "13.0.0", "resvg-py": None})
+        self.assertEqual(summary["packages"], {"Pillow": "13.0.0", "resvg-py": None, "wasmtime": None})
         self.assertEqual(summary["samples"]["cell"], {"status": "different", "changed_pixels": 57})
         self.assertEqual(summary["samples"]["annotate"]["outside_changed_pixels"], 0)
         self.assertEqual(summary["samples"]["annotate"]["protected_pixels"], 45)
@@ -175,6 +187,82 @@ class InstallTests(unittest.TestCase):
         self.assertIn("本地修改", self.run_install("--upgrade", ok=False))
         self.run_install("--rollback", ok=False)
         self.assertEqual(private.read_text(), "new")
+
+    def test_unmanaged_23_upgrade_and_rollback_does_not_require_30_assets(self):
+        shutil.copytree(self.source, self.target)
+        for name in install.STUDIO_FILES:
+            (self.target / name).unlink()
+        old = install.inventory(self.target)
+        with mock.patch.dict(install.PREVIOUS, {install.fingerprint(old): "2.3.0"}):
+            self.assertIn("2.3.0", self.run_install("--upgrade"))
+            self.assertTrue((self.target / install.STUDIO_WASM).is_file())
+            self.run_install("--rollback")
+            self.assertEqual(old, install.inventory(self.target))
+            record = install.read_json(self.cache / "runtime.json")
+            self.assertEqual(record["version"], "2.3.0")
+            self.assertNotIn("studio_cpu", record)
+            self.assertEqual(install.read_json(Path(record["share_check"]))["version"], "2.3.0")
+
+    def test_missing_or_damaged_cpu_module_and_extra_binary_refused(self):
+        module = self.source / install.STUDIO_WASM
+        data = module.read_bytes()
+        module.unlink()
+        self.assertIn("缺少", self.run_install(ok=False))
+        module.write_bytes(data + b"trailing")
+        self.assertIn("SHA-256", self.run_install(ok=False))
+        module.write_bytes(data)
+        for name in ("other.wasm", "other.dll", "assets/cpu/unexpected.txt"):
+            path = self.source / name
+            path.write_bytes(data)
+            self.assertIn("额外", self.run_install(ok=False))
+            path.unlink()
+        self.assertFalse(self.target.exists())
+
+    def test_cpu_self_test_requires_generated_mesh_and_verified_bundle(self):
+        demo = self.root / "studio-test"
+        demo.mkdir()
+        data = {"route": "studio_cpu", "source": "mesh_cpu", "status": "generated_pending_review",
+                "automatic": "pass", "mesh": True, "model": False, "png": True,
+                "metrics": {"triangles": 42}}
+        install.save_json(demo / "auto.json", data)
+        for name in ("quality.json", "blueprint.json"):
+            install.save_json(demo / name, {"fixture": True})
+        for name in ("model.png", "figure.png"):
+            (demo / name).write_bytes(install.PNG + struct.pack(">I4sII", 13, b"IHDR", 32, 32))
+        (demo / "figure.svg").write_text("<svg><rect/></svg>", encoding="utf-8")
+        binary = bytes(42 * 3 * 4)
+        gltf = {"asset": {"version": "2.0"}, "buffers": [{"byteLength": len(binary)}],
+                "meshes": [{"primitives": [{"indices": 0}]}], "accessors": [{"count": 42 * 3}]}
+        encoded = json.dumps(gltf).encode("utf8")
+        encoded += b" " * (-len(encoded) % 4)
+        header = struct.pack("<4sIII4s", b"glTF", 2, 28 + len(encoded) + len(binary), len(encoded), b"JSON")
+        (demo / "model.glb").write_bytes(header + encoded + struct.pack("<I4s", len(binary), b"BIN\0") + binary)
+
+        def check(automatic="pass"):
+            checked = json.dumps({"status": "pending", "automatic": automatic})
+            with mock.patch.object(install, "execute", side_effect=["", checked]) as run:
+                count = install.verify_studio(["figure.py"], self.source, demo, {})
+                generate, reread = run.call_args_list
+                self.assertIn("--no-blender", generate.args[0])
+                self.assertIn("--draft", generate.args[0])
+                self.assertEqual(reread.args[0][-3:], ["check", "--bundle", demo])
+                self.assertEqual(reread.kwargs["expected"], 2)
+                return count
+
+        self.assertEqual(check(), 42)
+        with self.assertRaisesRegex(ValueError, "自动复核"):
+            check("fail")
+        for wrong in ({"source": "prerender"}, {"mesh": False}, {"metrics": {"triangles": False}}):
+            install.save_json(demo / "auto.json", {**data, **wrong})
+            with self.assertRaisesRegex(ValueError, "网格模型"):
+                check()
+        install.save_json(demo / "auto.json", {**data, "metrics": {"triangles": 99}})
+        with self.assertRaisesRegex(ValueError, "三角形数"):
+            check()
+        install.save_json(demo / "auto.json", data)
+        (demo / "model.glb").write_bytes(b"empty")
+        with self.assertRaisesRegex(ValueError, "GLB"):
+            check()
 
     def test_failed_demo_restores_previous_version(self):
         self.run_install()
@@ -251,6 +339,25 @@ class InstallTests(unittest.TestCase):
 
 
 class RoutingTests(unittest.TestCase):
+    def test_kernel_retry_preserves_first_diagnosis_and_skips_missing_dependencies(self):
+        initial = {"write_readback": True, "bundled_cjk": True, "packages": {"wasmtime": "51.0.0"},
+                   "available": {"compose_png": True, "studio_cpu": False}}
+        ready = {**initial, "available": {"compose_png": True, "studio_cpu": True}}
+        missing = {**initial, "packages": {"wasmtime": None}}
+        for first, last, count in ((initial, ready, 2), (initial, initial, 2),
+                                   (missing, missing, 1), (ready, ready, 1)):
+            with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()), \
+                    mock.patch.object(install, "execute", side_effect=[json.dumps(first), json.dumps(last)]) as run:
+                folder = Path(tmp)
+                result = install.diagnose(["figure.py"], folder, folder, {}, install.VERSION, True)
+                self.assertEqual(result, last)
+                self.assertEqual(run.call_count, count)
+                self.assertTrue(all("--verify-assets" in call.args[0] for call in run.call_args_list))
+                path = folder / "doctor-initial.json"
+                self.assertEqual(path.exists(), count == 2)
+                if path.exists():
+                    self.assertEqual(install.read_json(path), first)
+
     def test_deepseek_alternate_agents_home(self):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(Path, "home", return_value=Path(tmp)):
             home = Path(tmp).resolve()
@@ -289,7 +396,7 @@ class RoutingTests(unittest.TestCase):
                 install.destination("auto", shared)
 
     def test_offline_is_default_and_wheels_do_not_use_pypi(self):
-        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(install, "usable", return_value=False), \
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(install, "capabilities", return_value=set()), \
                 mock.patch.object(install, "execute") as execute, contextlib.redirect_stdout(io.StringIO()), \
                 contextlib.redirect_stderr(io.StringIO()):
             cache = Path(tmp)
@@ -307,17 +414,60 @@ class RoutingTests(unittest.TestCase):
             self.assertNotEqual(str(command[0]), sys.executable)
 
     def test_online_install_only_invokes_pip_in_cache_venv(self):
-        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(install, "usable", side_effect=[False, False, True]), \
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(install, "capabilities", side_effect=[set(), set(), set(install.PACKAGES)]), \
                 mock.patch.object(install, "execute") as execute, contextlib.redirect_stdout(io.StringIO()):
             cache = Path(tmp)
             python = install.runtime(mock.Mock(online=True, wheel_dir=None), cache)
             self.assertIn(cache / "venvs", python.parents)
-            self.assertEqual(execute.call_count, 2)
-            create, pip = (call.args[0] for call in execute.call_args_list)
+            self.assertEqual(execute.call_count, 4)
+            create, *calls = (call.args[0] for call in execute.call_args_list)
             self.assertIn("venv", create)
-            self.assertEqual(pip[0], python)
-            self.assertIn("--require-virtualenv", pip)
-            self.assertNotIn("--no-index", pip)
+            for pip in calls:
+                self.assertEqual(pip[0], python)
+                self.assertIn("--require-virtualenv", pip)
+                self.assertNotIn("--no-index", pip)
+                self.assertIn("--only-binary=:all:", pip)
+            self.assertIn("wasmtime==51.0.0", calls[-1])
+
+    def test_offline_image_only_wheels_do_not_disable_annotation(self):
+        image = set(install.PACKAGES[:2])
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(install, "capabilities", side_effect=[set(), set(), image]), \
+                mock.patch.object(install, "execute", side_effect=["", "", ""]) as execute, \
+                contextlib.redirect_stdout(io.StringIO()) as log:
+            cache = Path(tmp)
+            python = install.runtime(mock.Mock(online=False, wheel_dir=cache), cache)
+            self.assertIn(cache / "venvs", python.parents)
+            self.assertIn("wasmtime", log.getvalue())
+            self.assertEqual(execute.call_count, 3)
+            for call in execute.call_args_list[1:]:
+                self.assertIn("--no-index", call.args[0])
+                self.assertEqual(call.kwargs["env"]["PIP_CONFIG_FILE"], os.devnull)
+
+    def test_broken_cpu_wheel_leaves_image_environment_available(self):
+        image = set(install.PACKAGES[:2])
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(install, "capabilities", side_effect=[set(), set(), image]), \
+                mock.patch.object(install, "execute", side_effect=["", "", "", ValueError("bad wheel")]), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as log:
+            cache = Path(tmp)
+            (cache / "wasmtime-51.0.0-broken.whl").touch()
+            python = install.runtime(mock.Mock(online=False, wheel_dir=cache), cache)
+            self.assertIn(cache / "venvs", python.parents)
+            self.assertIn("bad wheel", log.getvalue())
+
+    def test_offline_preserves_previous_private_environment(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(install, "execute") as execute:
+            cache = Path(tmp)
+            tag = f"py{sys.version_info.major}{sys.version_info.minor}-2.3.0"
+            old = cache / "venvs" / tag
+            old.mkdir(parents=True)
+            (old / "pyvenv.cfg").write_text("home = example\n")
+            with mock.patch.object(install, "capabilities", side_effect=[set(), set(), set(install.PACKAGES[:2])]):
+                python = install.runtime(mock.Mock(online=False, wheel_dir=None), cache)
+            self.assertIn(old, python.parents)
+            execute.assert_not_called()
 
     def test_subprocess_timeout_is_finite(self):
         with mock.patch.object(subprocess, "run", side_effect=subprocess.TimeoutExpired("doctor", 2)) as run:

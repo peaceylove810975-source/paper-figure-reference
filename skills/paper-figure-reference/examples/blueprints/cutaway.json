@@ -1,0 +1,62 @@
+{
+  "blueprint": 1,
+  "unit": "relative",
+  "evidence": "原创立式搅拌容器构造示意，前侧剖开以展示装配层次。",
+  "assumptions": [
+    "示意比例，无实际工况或数值。局部遮挡及紧固件省略。",
+    "液体采用半剖显示桨叶，外套和内胆采用较小开角。"
+  ],
+  "view": {
+    "elevation": 21,
+    "azimuth": -12
+  },
+  "opening": 112,
+  "parts": [
+    {"id":"jacket","kind":"vessel","radius":34,"z":[0,65],"material":"enamel","label":{"number":1,"text":"外套","side":"right","anchor":[0.955,0.41]},"inner":30.5,"floor":4,"opening":"section","surfaces":{"cut":"steel","inner":"navy"}},
+    {"id":"liner","kind":"vessel","radius":29.4,"z":[4,63],"material":"steel","label":{"number":2,"text":"内胆","side":"left","anchor":[0.12,0.26]},"inner":27,"floor":2.7,"opening":"section","surfaces":{"inner":"silver","cut":"silver"}},
+    {"id":"charge","kind":"liquid","radius":26.99,"z":[6.7,27],"material":"liquid","label":{"number":3,"text":"液体","side":"right","anchor":[0.69,0.41]},"opening":180},
+    {"id":"flange","kind":"tube","radius":36,"z":[62,65],"material":"silver","inner":34,"opening":"section"},
+    {"id":"cover","kind":"tube","radius":36,"z":[65,69],"material":"navy","label":{"number":4,"text":"上盖","side":"right","anchor":[0.88,0.57]},"inner":2.6,"opening":"section","surfaces":{"cut":"steel"}},
+    {"id":"spindle","kind":"cylinder","radius":1.8,"z":[13,78],"material":"silver","label":{"number":5,"text":"搅拌轴","side":"left","anchor":[0.53,0.52]}},
+    {"id":"hub","kind":"cylinder","radius":4,"z":[13,20],"material":"dark_metal"},
+    {"id":"blade0","kind":"box","center":[-10.8,0,16],"size":[16,2,5.6],"material":"silver","yaw":0},
+    {"id":"blade1","kind":"box","center":[10.8,0,16],"size":[16,2,5.6],"material":"silver","label":{"number":6,"text":"桨叶","side":"right"},"yaw":0},
+    {"id":"flange_top","kind":"tube","radius":9,"z":[69,72],"material":"steel","inner":2.4},
+    {"id":"coupling","kind":"tube","radius":6,"z":[72,76],"material":"dark_metal","inner":2.4},
+    {"id":"drive","kind":"cylinder","radius":11,"z":[76,89],"material":"teal","label":{"number":7,"text":"驱动单元","side":"left"}},
+    {"id":"cap","kind":"cylinder","radius":10,"z":[89,91],"material":"steel"},
+    {"id":"fin0","kind":"tube","radius":11.6,"z":[78,78.85],"material":"teal","inner":11,"segments":64},
+    {"id":"fin1","kind":"tube","radius":11.6,"z":[80.5,81.35],"material":"teal","inner":11,"segments":64},
+    {"id":"fin2","kind":"tube","radius":11.6,"z":[83,83.85],"material":"teal","inner":11,"segments":64},
+    {"id":"fin3","kind":"tube","radius":11.6,"z":[85.5,86.35],"material":"teal","inner":11,"segments":64},
+    {"id":"port","kind":"tube","radius":3.7,"z":[69,78],"material":"silver","label":{"number":8,"text":"接口","side":"right"},"inner":2.6,"xy":[22,0]},
+    {"id":"port_rim","kind":"tube","radius":4.7,"z":[77,79],"material":"dark_metal","inner":2.6,"xy":[22,0]}
+  ],
+  "relations": [
+    {
+      "a": "liner",
+      "b": "jacket",
+      "rule": "contained"
+    },
+    {
+      "a": "charge",
+      "b": "liner",
+      "rule": "contained"
+    },
+    {
+      "a": "spindle",
+      "b": "drive",
+      "rule": "coaxial"
+    },
+    {
+      "a": "spindle",
+      "b": "charge",
+      "rule": "immersed"
+    },
+    {
+      "a": "cover",
+      "b": "jacket",
+      "rule": "rests_on"
+    }
+  ]
+}

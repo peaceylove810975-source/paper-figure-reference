@@ -1,0 +1,61 @@
+{
+  "blueprint": 1,
+  "unit": "relative",
+  "evidence": "Original illustrative layout of a source, a lens and a detector on a common rail.",
+  "assumptions": [
+    "Illustrative positions and colors. The axis indicates alignment only. The lens is shown opaque. No optical simulation."
+  ],
+  "language": "en",
+  "view": {
+    "azimuth": 29,
+    "elevation": 23
+  },
+  "parts": [
+    {"id":"base","kind":"box","center":[0,0,1.6],"size":[120,24,3.2],"material":"navy","label":{"text":"Optical rail","side":"left","anchor":[0.18,0.455]}},
+    {"id":"slide0","kind":"box","center":[0,-6,3.65],"size":[118,2.8,0.9],"material":"silver"},
+    {"id":"slide1","kind":"box","center":[0,6,3.65],"size":[118,2.8,0.9],"material":"silver"},
+    {"id":"sled","kind":"box","center":[-40,0,5.6],"size":[34,18,3],"material":"steel"},
+    {"id":"block","kind":"box","center":[-40,0,12],"size":[26,13,9.8],"material":"silver"},
+    {"id":"head","kind":"box","center":[-40,0,24],"size":[32,17,16],"material":"enamel","label":{"text":"Source module","side":"left","anchor":[0.22,0.26]}},
+    {"id":"vent0","kind":"box","center":[-51,-8.55,24],"size":[1.3,0.4,10],"material":"navy"},
+    {"id":"vent1","kind":"box","center":[-48.5,-8.55,24],"size":[1.3,0.4,10],"material":"navy"},
+    {"id":"vent2","kind":"box","center":[-46,-8.55,24],"size":[1.3,0.4,10],"material":"navy"},
+    {"id":"vent3","kind":"box","center":[-43.5,-8.55,24],"size":[1.3,0.4,10],"material":"navy"},
+    {"id":"vent4","kind":"box","center":[-41,-8.55,24],"size":[1.3,0.4,10],"material":"navy"},
+    {"id":"vent5","kind":"box","center":[-38.5,-8.55,24],"size":[1.3,0.4,10],"material":"navy"},
+    {"id":"vent6","kind":"box","center":[-36,-8.55,24],"size":[1.3,0.4,10],"material":"navy"},
+    {"id":"vent7","kind":"box","center":[-33.5,-8.55,24],"size":[1.3,0.4,10],"material":"navy"},
+    {"id":"barrel","kind":"cylinder","start":[-24,0,24],"end":[-19,0,24],"radius":6,"material":"steel"},
+    {"id":"collar","kind":"tube","start":[-20,0,24],"end":[-17,0,24],"radius":5,"inner":2.2,"material":"navy"},
+    {"id":"aperture","kind":"tube","start":[-19,0,24],"end":[-16.8,0,24],"radius":2.2,"inner":1.1,"material":"brass"},
+    {"id":"axis","kind":"cylinder","start":[-17,0,24],"end":[41,0,24],"radius":0.45,"material":"signal","label":{"text":"Optical axis","side":"left","anchor":[0.046,0.07]}},
+    {"id":"carriage0","kind":"box","center":[-4,0,5.6],"size":[13.5,18,3],"material":"steel"},
+    {"id":"post0","kind":"cylinder","xy":[-4,0],"z":[7.1,14],"radius":3.2,"material":"silver"},
+    {"id":"knob0","kind":"cylinder","xy":[-4,0],"z":[9,10.5],"radius":3.8,"material":"teal"},
+    {"id":"stem0","kind":"cylinder","xy":[-4,0],"z":[14,16],"radius":2,"material":"dark_metal"},
+    {"id":"carriage1","kind":"box","center":[43,0,5.6],"size":[13.5,18,3],"material":"steel"},
+    {"id":"post1","kind":"cylinder","xy":[43,0],"z":[7.1,14],"radius":3.2,"material":"silver"},
+    {"id":"knob1","kind":"cylinder","xy":[43,0],"z":[9,10.5],"radius":3.8,"material":"teal"},
+    {"id":"stem1","kind":"cylinder","xy":[43,0],"z":[14,16],"radius":2,"material":"dark_metal"},
+    {"id":"holder","kind":"tube","start":[-6,0,24],"end":[-2,0,24],"radius":10,"inner":8.6,"material":"navy","label":{"text":"Lens mount","side":"right","anchor":[0.38,0.082]}},
+    {"id":"retainer","kind":"tube","start":[-2,0,24],"end":[-1.4,0,24],"radius":9.1,"inner":8.25,"material":"silver"},
+    {"id":"lens","kind":"cylinder","start":[-5,0,24],"end":[-1.7,0,24],"radius":8.6,"material":"lens","label":{"text":"Lens","side":"right","anchor":[0.7,0.3]}},
+    {"id":"sensor","kind":"box","center":[46,0,24],"size":[12,17.5,17.5],"material":"teal","label":{"text":"Detector","side":"right","anchor":[0.52,0.52]}},
+    {"id":"sensor_ring","kind":"tube","start":[37,0,24],"end":[40,0,24],"radius":6,"inner":3.5,"material":"navy"},
+    {"id":"window","kind":"cylinder","start":[38,0,24],"end":[40,0,24],"radius":3.5,"material":"glass"},
+    {"id":"rear","kind":"box","center":[53.2,0,24],"size":[2.4,15,15],"material":"silver"},
+    {"id":"jack","kind":"cylinder","start":[54.4,0,24],"end":[58,0,24],"radius":3,"material":"dark_metal"}
+  ],
+  "relations": [
+    {
+      "a": "post0",
+      "b": "carriage0",
+      "rule": "rests_on"
+    },
+    {
+      "a": "post1",
+      "b": "carriage1",
+      "rule": "rests_on"
+    }
+  ]
+}

@@ -15,6 +15,10 @@ import verify_release as vr
 SKILL = ROOT / "skills" / vr.NAME
 CATALOG = (SKILL / "scripts/device_catalog.py").read_text("utf-8-sig")
 
+# A complete WebAssembly module exporting a no-op function with no imports.
+MODULE = (b"\0asm\x01\0\0\0" + b"\x01\x04\x01\x60\0\0" + b"\x03\x02\x01\0"
+          + b"\x07\x05\x01\x01f\0\0" + b"\x0a\x04\x01\x02\0\x0b")
+
 
 def png(number=1):
     def chunk(tag, data):
@@ -63,14 +67,89 @@ class ReleaseTests(unittest.TestCase):
         counts = result["counts"]
         self.assertEqual(counts["legacy_images"], 191)
         self.assertEqual(counts["images"], 191 + counts["new_images"])
-        self.assertGreater(counts["new_images"], 300)
-        self.assertGreater(counts["papers"], 60000)
+        self.assertEqual(counts["images"], 712)
+        self.assertEqual(counts["papers"], 67664)
+        self.assertEqual((counts["studio_modules"], counts["studio_imports"]), (1, 0))
+        self.assertGreaterEqual(counts["blueprints"], 1)
         self.assertEqual((counts["fields"], counts["subfields"]), (26, 252))
         self.assertGreater(counts["illustrated_subfields"], 200)
         self.assertEqual(result["counts"]["devices"], 60)
         self.assertEqual(result["counts"]["priority"], 12)
         self.assertEqual(result["licences"], {"CC BY 4.0": 153 + counts["new_images"], "CC BY 3.0": 21, "CC BY-NC-ND 4.0": 17})
         self.assertGreater(result["counts"]["links"], 1000)
+
+    def test_wasm_header_sections_and_import_rejection(self):
+        vr.check_wasm(MODULE)
+        imported = MODULE[:14] + b"\x02\x07\x01\x01m\x01f\0\0" + MODULE[14:]
+        with self.assertRaisesRegex(ValueError, "imports"):
+            vr.check_wasm(imported)
+        for binary in (b"wrong", MODULE[:8], MODULE[:-1], MODULE + b"\0\x80",
+                       MODULE + b"\0\xff\xff\xff\xff\x10", MODULE + b"\x01\x00"):
+            with self.subTest(binary=binary), self.assertRaises(ValueError):
+                vr.check_wasm(binary)
+
+    def studio_fixture(self):
+        source = "void fixture(void) {}\n"
+        for name in vr.PACKAGE_CORE:
+            path = self.tmp / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            text = f'VERSION = "{vr.VERSION}"\n'
+            if name == "VERSION":
+                text = vr.VERSION + "\n"
+            elif name == vr.STUDIO_SOURCE:
+                text = source
+            elif name == "requirements.txt":
+                text = (ROOT / name).read_text(encoding="utf-8")
+            path.write_bytes(text.encode())
+        for name in vr.STUDIO_FILES:
+            if name == vr.STUDIO_WASM:
+                self.put(name, MODULE)
+            elif name == vr.STUDIO_CODE:
+                self.put(name, (f'WASM_SHA256 = "{vr.sha(MODULE)}"\nC_SHA256 = "{vr.sha(source.encode())}"\n'
+                                'raise AssertionError("must never execute")\n'))
+            elif name.endswith(".json"):
+                self.put(name, json.dumps({"blueprint": 1, "unit": "relative", "evidence": "Test fixture",
+                                           "parts": [{"id": "sample"}]}))
+            else:
+                self.put(name, "# fixture")
+
+    def test_studio_verifies_hash_pins_source_and_versions_without_imports(self):
+        self.studio_fixture()
+        audit = self.indexed(self.tmp)
+        audit.studio()
+        self.assertEqual(audit.counts["studio_sources"], 1)
+        self.assertEqual(audit.counts["studio_modules"], 1)
+        self.assertEqual(audit.counts["blueprints"], 2)
+        for path, data, error in ((self.skill / vr.STUDIO_WASM, MODULE + b"\0", "checksum"),
+                                  (self.tmp / vr.STUDIO_SOURCE, b"/* modified */", "checksum"),
+                                  (self.tmp / "get_skill.py", b'VERSION="2.3.0"', "version"),
+                                  (self.tmp / "requirements.txt", b"Pillow==13.0.0", "runtime")):
+            with self.subTest(path=path.name):
+                saved = path.read_bytes()
+                path.write_bytes(data)
+                with self.assertRaisesRegex(ValueError, error):
+                    self.indexed(self.tmp).studio()
+                path.write_bytes(saved)
+        # Installed skills only carry the verified module, not the build toolchain.
+        installed = self.indexed()
+        installed.studio()
+        self.assertIn("studio_modules", installed.counts)
+        self.assertNotIn("studio_sources", installed.counts)
+
+    def test_studio_rejects_other_binaries_and_non_blueprints(self):
+        self.studio_fixture()
+        for name in ("assets/cpu/other.wasm", "scripts/studio.dll", "examples/blueprints/hidden.png",
+                     "examples/blueprints/nested/file.json"):
+            self.put(name, MODULE)
+        self.put("examples/blueprints/new-public.json", "{}")
+        audit = self.indexed()
+        summary = "\n".join(audit.errors)
+        for name in ("other.wasm", "studio.dll", "hidden.png", "nested/file.json"):
+            self.assertIn(name, summary)
+        self.assertNotIn("new-public.json", summary)
+        self.put("examples/blueprints/new-public.json", "[]")
+        with self.assertRaisesRegex(ValueError, "blueprint"):
+            self.indexed().studio()
 
     def test_corrupt_reference_and_missing_licence(self):
         lines = (SKILL / vr.LIBRARY).read_text("utf-8-sig").splitlines()

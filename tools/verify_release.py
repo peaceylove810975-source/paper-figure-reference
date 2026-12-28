@@ -22,11 +22,23 @@ from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlsplit
 
 NAME = "paper-figure-reference"
+VERSION = "3.0.0"
 RECEIPT = ".paper-figure-install.json"
 LIBRARY = "references/案例索引.jsonl"
 COLLECTION = "references/学科文献/"
 COLLECTION_SHA = "8b26b464c5003a69dc6777e6158b0443352a34cc44a2f997f44607ed394b5433"
 RENDERS = "assets/renders/"
+STUDIO_WASM = "assets/cpu/studio.wasm"
+STUDIO_CODE = "scripts/studio_cpu.py"
+STUDIO_SOURCE = "tools/studio.c"
+BLUEPRINT = re.compile(r"examples/blueprints/[a-z0-9][a-z0-9_-]*\.json")
+STUDIO_FILES = {
+    STUDIO_WASM, STUDIO_CODE, "scripts/blueprint_measure.py", "scripts/studio.py",
+    "scripts/studio_geometry.py", "scripts/studio_layout.py", "scripts/studio_glb.py", "scripts/studio_blender.py",
+    "examples/blueprints/optical.json", "examples/blueprints/cutaway.json",
+}
+PACKAGE_CORE = {"VERSION", "install.py", "get_skill.py", "requirements.txt",
+                STUDIO_SOURCE, "tools/build_studio.py", "tools/verify_release.py", "tools/build_release.py"}
 BASE_VIEWS = ("standard", "side", "isometric")
 EXTRA_VIEWS = ("section", "transparent", "exploded")
 # A change in a published image, attribution, source or licence needs explicit review.
@@ -49,7 +61,7 @@ REQUIRED = {
     "SKILL.md", "agents/openai.yaml", LIBRARY, "references/README.md",
     "references/成稿核验.md", "references/专题索引.json", "references/期刊索引.md",
     "references/装置绘图/README.md", "assets/fonts/LICENSE", "examples/compose-job.json",
-} | set(PUBLIC_BINARIES)
+} | set(PUBLIC_BINARIES) | STUDIO_FILES
 REQUIRED.update({
     "scripts/figure.py", "scripts/find_figures.py", "scripts/literature.py",
     COLLECTION + "目录.json", COLLECTION + "主图索引.jsonl", COLLECTION + "README.md", "scripts/device_catalog.py",
@@ -75,8 +87,9 @@ EXAMPLES = {"examples/" + name for name in (
     "new-stage/draw.json", "new-stage/scene.json",
 )} | {"assets/gallery/" + name for name in (
     "cell.png", "workflow.png", "annotate.png", "devices.jpg", "views.jpg", "compare.png",
+    "optical.png", "cutaway.png",
 )}
-TEXT = {".md", ".txt", ".json", ".jsonl", ".py", ".yaml", ".yml", ".svg", ".csv", ".tsv"}
+TEXT = {".md", ".txt", ".json", ".jsonl", ".py", ".yaml", ".yml", ".svg", ".csv", ".tsv", ".c"}
 ALLOWED = {
     "agents": {".yaml"},
     "tests": {".py", ".json"},
@@ -124,6 +137,55 @@ def is_link(path):
 def require(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def constants(code, names):
+    """Only inspect module-level string literals. Never execute the inspected module."""
+    values = {}
+    for node in ast.parse(code).body:
+        if isinstance(node, ast.Assign) and len(node.targets) == 1:
+            key = getattr(node.targets[0], "id", None)
+            if key in names:
+                require(key not in values and isinstance(node.value, ast.Constant)
+                        and isinstance(node.value.value, str), "expected unique string literal")
+                values[key] = node.value.value
+    require(values.keys() == set(names), "missing version or checksum declaration")
+    return values
+
+
+def check_wasm(data):
+    """Inspect the section table offline, independently of the optional WASM engine."""
+    require(data.startswith(b"\0asm\x01\0\0\0") and len(data) <= 8 * 1024**2,
+            "invalid WebAssembly header or size")
+
+    def uint(pos, end):
+        value = 0
+        for shift in range(0, 35, 7):
+            require(pos < end, "truncated WebAssembly integer")
+            byte = data[pos]
+            pos += 1
+            value |= (byte & 127) << shift
+            if byte < 128:
+                require(value < 2**32, "invalid WebAssembly integer")
+                return value, pos
+        raise ValueError("invalid WebAssembly integer")
+
+    offset = 8
+    seen = set()
+    while offset < len(data):
+        tag = data[offset]
+        require(tag <= 13 and (not tag or tag not in seen), "invalid WebAssembly section")
+        seen.add(tag)
+        size, start = uint(offset + 1, len(data))
+        offset = start + size
+        require(offset <= len(data), "truncated WebAssembly section")
+        if tag == 2:
+            count, end = uint(start, offset)
+            require(count == 0 and end == offset, "WebAssembly host imports are not allowed")
+        elif tag == 10:
+            count, end = uint(start, offset)
+            require(count > 0 and end < offset, "empty WebAssembly code")
+    require({1, 3, 7, 10} <= seen, "missing WebAssembly definitions, exports or code")
 
 
 def parse_json(data):
@@ -247,9 +309,14 @@ class Audit:
                 require(not is_link(ancestor), "linked skill root")
                 if ancestor == root:
                     break
+            repository = None
             if prefix.startswith(NAME + "/") and (root / NAME / "SHA256SUMS.txt").is_file():
                 root = root / NAME
             elif not (root / "SHA256SUMS.txt").is_file():
+                # A checkout has no release manifest. Include just the release entry
+                # points and C source, without walking .git or local build directories.
+                if prefix == f"skills/{NAME}" and (root / "VERSION").is_file():
+                    repository = root
                 root = candidate
             staged = (root / "SHA256SUMS.txt").is_file()
             for directory, dirs, files in os.walk(root, onerror=raise_walk_error):
@@ -261,7 +328,13 @@ class Audit:
                 for child in files:
                     file = Path(directory) / child
                     require(file.is_file(), "non-regular package file")
-                    total += add(file.relative_to(root).as_posix(), file, file.stat().st_size)
+                    total += add(file.relative_to(repository or root).as_posix(), file, file.stat().st_size)
+            if repository:
+                for name in sorted(PACKAGE_CORE):
+                    file = repository / name
+                    require(file.is_file() and not is_link(file) and not is_link(file.parent),
+                            "missing or linked package entry point")
+                    total += add(name, file, file.stat().st_size)
         require(total <= 1024**3, "package larger than 1 GiB")
         roots = [s[:-len("SKILL.md")] for s in self.members if s.split("/")[-1] == "SKILL.md"]
         require(len(roots) == 1, "expected one SKILL.md")
@@ -304,6 +377,8 @@ class Audit:
             elif rel is not None:
                 group = "/".join(rel.split("/")[:2]) if rel.startswith("assets/") else rel.split("/")[0]
                 allowed = (rel in PUBLIC_BINARIES or rel in REFERENCE_ART or rel in EXAMPLES
+                           or rel == STUDIO_WASM
+                           or BLUEPRINT.fullmatch(rel)
                            or re.fullmatch(r"scripts/[A-Za-z0-9_]+\.py", rel)
                            or re.fullmatch(r"references/学科文献/原图/L[123]\d-\d{2,3}\.(?:jpg|png)", rel)
                            or re.fullmatch(r"references/原图/[A-Z0-9]+-\d+\.(?:jpg|png)", rel)
@@ -313,11 +388,14 @@ class Audit:
                            or ext in ALLOWED.get(group, set()))
             else:
                 folder = name.split("/")[0]
-                allowed = (name in PACKAGE_FILES or ext in {"docs": {".md", ".png", ".svg", ".json"},
+                allowed = (name in PACKAGE_FILES or name == STUDIO_SOURCE
+                           or ext in {"docs": {".md", ".svg", ".json"},
                            "tools": {".py", ".md"}, "tests": {".py", ".json"}}.get(folder, set()))
             if (not allowed or (rel != RECEIPT and DISALLOWED.search(name)) or PRIVATE.search(name)):
                 self.problem(name, "unexpected file or private filename")
                 continue
+            if rel in EXAMPLES and ext == ".png" and not self.read(name).startswith(b"\x89PNG\r\n\x1a\n"):
+                self.problem(name, "invalid example PNG signature")
             if ext not in TEXT and not name.endswith(("LICENSE", "VERSION")):
                 continue
             try:
@@ -359,6 +437,36 @@ class Audit:
                 if dest not in self.members and not any(n.startswith(dest + "/") for n in self.members):
                     self.problem(name, "broken local link" + (f" -> {path}" if safe_name(path) and not PRIVATE.search(path) else ""))
                 self.counts["links"] += 1
+
+    def studio(self):
+        pins = constants(self.skill_text(STUDIO_CODE), {"WASM_SHA256", "C_SHA256"})
+        require(all(HEX.fullmatch(v) for v in pins.values()), "invalid studio checksum")
+        binary = self.prefix + STUDIO_WASM
+        require(self.digest(binary) == pins["WASM_SHA256"], "WebAssembly checksum mismatch")
+        check_wasm(self.read(binary))
+        self.counts.update(studio_modules=1, studio_imports=0)
+        jobs = [n for n in self.files if BLUEPRINT.fullmatch(n)]
+        require(jobs, "missing 3D blueprint")
+        for name in jobs:
+            job = parse_json(self.skill_text(name))
+            require(isinstance(job, dict) and type(job.get("blueprint")) is int and job["blueprint"] == 1
+                    and job.get("unit") in ("relative", "mm") and isinstance(job.get("evidence"), str)
+                    and job["evidence"].strip() and isinstance(job.get("parts"), list) and job["parts"],
+                    "invalid 3D blueprint")
+        self.counts["blueprints"] = len(jobs)
+        if self.prefix:
+            require(PACKAGE_CORE <= self.members.keys(), "incomplete release tools or C source")
+            require((self.normalized.get(STUDIO_SOURCE) or self.digest(STUDIO_SOURCE)) == pins["C_SHA256"],
+                    "studio C source checksum mismatch")
+            self.counts["studio_sources"] = 1
+            require(self.texts["VERSION"].strip() == VERSION and all(
+                constants(self.texts[name], {"VERSION"})["VERSION"] == VERSION
+                for name in ("install.py", "get_skill.py", "tools/verify_release.py")),
+                "inconsistent release version")
+            dependencies = self.texts["requirements.txt"].splitlines()
+            require([row for row in dependencies if row.startswith("wasmtime")] == ["wasmtime==51.0.0"]
+                    and all(any(row.startswith(key + "==") for row in dependencies)
+                            for key in ("Pillow", "resvg-py")), "missing or unpinned image or CPU runtime")
 
     def manifest(self):
         if RECEIPT in self.files and not self.staged:
@@ -644,7 +752,7 @@ class Audit:
         try:
             self.index(root)
             self.inspect()
-            for action in (self.references, self.literature, self.renders, self.manifest):
+            for action in (self.studio, self.references, self.literature, self.renders, self.manifest):
                 try:
                     action()
                 except (ValueError, KeyError, TypeError, SyntaxError, AttributeError, IndexError) as exc:

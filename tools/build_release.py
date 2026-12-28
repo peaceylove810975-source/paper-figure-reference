@@ -10,7 +10,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 import zipfile
 
-from verify_release import Audit, safe_name, PACKAGE_FILES
+from verify_release import Audit, safe_name, PACKAGE_CORE, PACKAGE_FILES, STUDIO_FILES, VERSION
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "paper-figure-reference"
@@ -71,8 +71,13 @@ def main():
         parser.error("output must be new, outside the repository")
     commit=git("rev-parse","--verify","HEAD^{commit}").decode().strip()
     version=git("show",commit+":VERSION").decode("ascii").strip()
-    if not re.fullmatch(r"\d+\.\d+\.\d+",version):
-        parser.error("VERSION must contain a stable semantic version")
+    if not re.fullmatch(r"\d+\.\d+\.\d+",version) or version != VERSION:
+        parser.error("committed VERSION must match this release verifier")
+    files = sorted(entries(commit))
+    required = PACKAGE_CORE | {f"skills/{NAME}/{name}" for name in STUDIO_FILES}
+    missing = required - {name for name, _ in files}
+    if missing:
+        parser.error("missing committed release files: " + ", ".join(sorted(missing)))
     destination.parent.mkdir(parents=True,exist_ok=True)
     with TemporaryDirectory(dir=destination.parent,prefix=".figure-pack-") as temp:
         release=Path(temp)/"release"
@@ -80,12 +85,14 @@ def main():
         path=release/f"{NAME}-v{version}-full.zip"
         manifest=[]
         with zipfile.ZipFile(path, "x", compresslevel=6) as output:
-            for file,data in blobs(sorted(entries(commit))):
+            for file,data in blobs(files):
                 manifest.append(hashlib.sha256(data).hexdigest()+"  "+file+"\n")
                 add(output,file,data)
             add(output, "SHA256SUMS.txt", "".join(manifest).encode())
         result=Audit().run(path)
-        if not result["ok"] or result["counts"]["manifest"] != len(manifest):
+        expected = {"manifest":len(manifest), "renders":216, "images":712, "papers":67664,
+                    "studio_modules":1, "studio_imports":0, "studio_sources":1}
+        if not result["ok"] or any(result["counts"].get(k) != v for k,v in expected.items()):
             raise RuntimeError(json.dumps(result,ensure_ascii=False,indent=2))
         with path.open("rb") as f:
             h=hashlib.sha256()

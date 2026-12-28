@@ -1,14 +1,33 @@
-# 科研绘图与论文图参考 · 2.3
+# 科研绘图与论文图参考 · 3.0
 
-按学科找论文和原图，为数据挑选画法，保留原图改标注，或重绘实验装置。**离线查图、查文献无需 Blender。** 遇到三维绘图任务会自动检查本机条件。
+新装置可以按原图测量、建模和排版。**没有 Blender 也能生成新的三维模型、高清 PNG 和可编辑标注。** 需要保留原图时，可单独修改授权的文字与图例。跨学科查图、查论文可离线使用。
 
 ## 复制这一句话给智能体
 
-> 请按 https://github.com/peaceylove810975-source/paper-figure-reference 的 README 安装或备份升级完整版，允许在独立环境安装轻量依赖，自检后按我的需求查找带出处的论文和图例，自动选择合适的方式处理我提供的素材。
+> 请按 https://github.com/peaceylove810975-source/paper-figure-reference 的 README 为当前智能体安装或备份升级 3.0 完整版，允许在独立环境安装轻量依赖，自检后按我的要求处理所附原图，重绘时先测量建模并自动判断 Blender，交付核验过的高清图和可编辑文件。
 
-[完整 ZIP](https://github.com/peaceylove810975-source/paper-figure-reference/releases/download/v2.3.0/paper-figure-reference-v2.3.0-full.zip) · [SHA-256](https://github.com/peaceylove810975-source/paper-figure-reference/releases/download/v2.3.0/paper-figure-reference-v2.3.0-full.zip.sha256) · [安装脚本](get_skill.py) · [技能入口](skills/paper-figure-reference/SKILL.md) · [版本记录](CHANGELOG.md)
+[完整 ZIP](https://github.com/peaceylove810975-source/paper-figure-reference/releases/download/v3.0.0/paper-figure-reference-v3.0.0-full.zip) · [SHA-256](https://github.com/peaceylove810975-source/paper-figure-reference/releases/download/v3.0.0/paper-figure-reference-v3.0.0-full.zip.sha256) · [安装脚本](get_skill.py) · [技能入口](skills/paper-figure-reference/SKILL.md) · [版本记录](CHANGELOG.md)
 
-接收方的智能体需要能下载文件、读写本机目录并执行 Python。首次联网取得安装文件及轻量依赖，之后绘图和检索可以离线执行。模型服务是否联网由客户端决定。没有程序执行能力的聊天客户端可以查看公开样图与文献资料。
+接收方的智能体需要能下载文件、读写本机目录并执行 Python。按图片重建还需要能读原图、查看结果，或有经核实的结构说明。首次联网取得安装文件及轻量依赖，之后绘图和检索可以离线执行。模型服务是否联网由客户端决定。没有程序执行能力的聊天客户端可以查看公开样图与文献资料。
+
+## 先看全新建模的效果
+
+下面两张公开样例都从原创的[蓝图](skills/paper-figure-reference/examples/blueprints/)生成。试跑时可以改动单个部件的位置、尺寸、表面或角度，核对实际输出。安装器用光学台测试一次真正的本地建模，不需要提前安装 Blender。
+
+![三维剖面搅拌容器，外套、内胆和液体分别剖开](skills/paper-figure-reference/assets/gallery/cutaway.png)
+
+![光学台示意，光源、透镜组件和检测单元可独立编辑](skills/paper-figure-reference/assets/gallery/optical.png)
+
+[从图片到蓝图](skills/paper-figure-reference/references/三维重建.md) · [图面测量](skills/paper-figure-reference/references/图面测量.md) · [3.0 验证范围](docs/validation-v3.md)
+
+| 收到的素材 | 智能体需要做的判断 | 程序自动完成的部分 |
+| --- | --- | --- |
+| 有原图和标注 | 读编号、辨认每项、确认遮挡与端点 | 测量轮廓与标记，生成可引用的坐标候选，展开蓝图、生成封闭网格 |
+| 只有照片或草图 | 确认可见结构，列出无法确定的深度与内构 | 依照给定的相对尺寸生成示意或先保留可接续的蓝图 |
+| 已有蓝图 | 确认参数、视角、文字语言与材料含义 | 复建模型，计算遮挡和落点，渲染并检查文件 |
+| 只改原图文字 | 确认要改的区域、图例与对应表 | 原尺寸改图，逐像素验证保护区 |
+
+单张照片不能唯一确定隐藏结构或真实尺度。不同智能体对图片的解释仍可能不同。需要同事严格复现时，一并交给对方已确认的 `blueprint.json`，校准蓝图再配上同一原图。若没有可提供的图片，可以在上面的一句话中把“处理所附原图”换成“展示本机新建的光学台和装置剖面样例”。
 
 ## 先找两篇能对照的论文
 
@@ -48,12 +67,12 @@ python -B -X utf8 skills/paper-figure-reference/scripts/find_figures.py --papers
 | 只换图例、编号或原图文字 | 直接编辑授权的像素范围，保护区差异必须为零。无需 Blender |
 | 双语标注、固定视图或装置流程图 | 用已核对的预渲染视图组合，拒绝简化投影代替正式图 |
 | 三维重绘一台通用设备 | 检测兼容版本和后台启动。条件合适时用 Blender 建模，否则只使用同一设备的同一视角 |
-| 库外设备 | 先依据已有资料准备场景。能渲染就新建模型，已有匹配视图时也可离线改标注。缺条件时保留可接续任务 |
-| 必须交付可编辑模型或换视角 | 加 `--model-required`。没有新模型时明确标出缺口，只有经用户同意才下载便携版 |
+| 一张新装置图、库外设备或独特截面 | 先用 `measure`，逐项判断轮廓、端点和装配关系。编写蓝图，验证后先做草图，再出正式主图和可编辑 GLB |
+| 交付可编辑模型或换视角 | 蓝图使用 `studio_cpu` 或 `studio_blender`，都可生成 GLB。只有必须额外交付 .blend 时才加 `--model-required`，只有经用户同意才下载便携版 |
 
 完整安装包含 60 种通用设备的 216 张 Blender Cycles 视图、24 种示意材质和 712 幅带来源与许可的文献参考图。预制视图只能说明对应的通用构型。单张照片不能证明隐藏部件或真实尺寸，结构不同的设备需要独立建模。
 
-## 新装置如何跨电脑使用
+## 复用已有 Blender 场景的视图
 
 下面的三点弯曲夹具在 60 种模板之外。37 个部件由独立场景定义，图片由 Blender 渲染。只改六个标注时，接收方无需重新渲染。换相机、改材质或改尺寸会使旧视图失效。
 
@@ -82,14 +101,14 @@ python -B -X utf8 skills/paper-figure-reference/scripts/find_figures.py --papers
 1. 先识别运行智能体的账户及操作系统。选择 Python 3.9 或更新版本，推荐 3.12。Windows 可用 `py -3`，macOS 或 Linux 常用 `python3`。终端、WSL 和远程工作区的用户目录可能不同。
 2. 将 [get_skill.py 原始文件](https://raw.githubusercontent.com/peaceylove810975-source/paper-figure-reference/main/get_skill.py) 保存到独立临时目录，阅读后运行下面的命令。已有完整仓库或已解压的发布包时，直接用同参数运行根目录的 `install.py`，避免重复下载。
 3. 把 `--client auto` 替换为当前宿主的 `deepseek`、`codex`、`claude` 或 `opencode`。不确定时用 `auto`。自定义客户端传 `--dest <个人技能父目录>`，目录最后一层通常是 `skills`。
-4. 回读 `runtime.json` 的 `literature`，核对论文和原图数量。用安装器打印的 `runtime.json` 中的 `python` 和 `skill` 继续。展示本次生成的双语剖面、保真图例和夹具标注，缺少项如实说明。报告 `auto_routes` 的实测路径、`sample_comparison` 的两张基准图对照和保护区差异。无法导出 PNG 时展示可用的 SVG。不要将本页示例作为本机生成的图。
+4. 回读 `runtime.json` 的 `literature`，核对论文和原图数量。用安装器打印的 `runtime.json` 中的 `python` 和 `skill` 继续。先核对 `studio_cpu=verified`、`studio_triangles>0` 和 `studio_demo`，打开本次生成的光学台 `figure.png`，确认 `model.glb` 存在。若未就绪，检查当前安装环境的三项依赖和 `doctor` 中的 `studio_kernel`。基础功能单独报告。双语剖面、保真图例和夹具标注可按需展示。报告 `auto_routes` 的实测路径、`sample_comparison` 的两张基准图对照和保护区差异。无法导出 PNG 时展示可用的 SVG。不要将本页示例作为本机生成的图。
 5. 读取目标目录的 `SKILL.md`。若当前客户端尚未刷新技能列表，可以先从安装目录直接调用脚本。下次新会话里点名 `paper-figure-reference`，核对实际加载位置。客户端是否自动识别，须在该客户端中验证。收到附件时按本次授权继续处理，不将用户图片上传到公共仓库。
 
 ```sh
 python -B -X utf8 get_skill.py --client auto --online --upgrade
 ```
 
-上面的分享指令授权从 GitHub 获取完整版及在私有虚拟环境下载 Pillow 和 resvg-py。已有可用依赖时复用。不会改系统 Python、全局 PATH 或安装 Blender。旧版本包先检查内容，匹配后才备份升级。发现同名多份或本地改动时停止，保留原文件。核对 SHA-256 可发现传输错误。请从本项目官方地址获取脚本和校验文件。
+上面的分享指令授权从 GitHub 获取完整版及在私有虚拟环境下载 Pillow、resvg-py 和 wasmtime。已有可用依赖时复用。不会改系统 Python、全局 PATH 或安装 Blender。旧版本包先检查内容，匹配后才备份升级。发现同名多份或本地改动时停止，保留原文件。核对 SHA-256 可发现传输错误。请从本项目官方地址获取脚本和校验文件。
 
 <details>
 <summary>Windows 已装 Python，但终端找不到 python 或 py</summary>
@@ -111,7 +130,7 @@ python -B -X utf8 get_skill.py --client auto --online --upgrade
 如果能访问 Git 仓库但下载脚本或 Releases 不通，可以在新的工作目录获取同一版本。核对下载来源，检查输出是否包含 712 幅参考图、67,664 条题录和 216 组视图，再从该目录安装。Git 检出按标签定位版本，它没有完整 ZIP 里单独生成的清单。
 
 ```sh
-git clone --depth 1 --branch v2.3.0 --single-branch https://github.com/peaceylove810975-source/paper-figure-reference.git
+git clone --depth 1 --branch v3.0.0 --single-branch https://github.com/peaceylove810975-source/paper-figure-reference.git
 cd paper-figure-reference
 python -B -X utf8 tools/verify_release.py . --json
 python -B -X utf8 install.py --client auto --online --upgrade
@@ -126,7 +145,7 @@ python -B -X utf8 install.py --offline --wheel-dir wheels --upgrade
 python -B -X utf8 install.py --offline --rollback
 ```
 
-只用标准库即可离线检索与生成自包含的 SVG。PNG 处理需要 Pillow，组合图导出 PNG 需要 resvg-py。可在相同平台、架构和 Python 版本的联网电脑用 `python -m pip download --only-binary=:all: -r requirements.txt -d wheels` 准备离线依赖。把 wheels 目录与 ZIP 分开发送，在解压目录外也可用绝对路径指定。离线 wheel 的来源由提供者核验。
+只用标准库即可离线检索与生成自包含的 SVG。PNG 处理需要 Pillow，组合图导出 PNG 需要 resvg-py。新建模的统一主图还要 wasmtime 执行随包附带的离线内核。可在相同平台、架构和 Python 版本的联网电脑用 `python -m pip download --only-binary=:all: -r requirements.txt -d wheels` 准备离线依赖。把 wheels 目录与 ZIP 分开发送，在解压目录外也可用绝对路径指定。离线 wheel 的来源由提供者核验。
 
 | 客户端 | 常用个人技能父目录 | 安装参数 |
 | --- | --- | --- |
@@ -150,6 +169,10 @@ DeepSeek Harness 设置了 `DSH_AGENTS_HOME` 或 `DSH_HOME` 时，安装器会�
 | 需求 | 让智能体执行 |
 | --- | --- |
 | 检查环境 | `python -B -X utf8 scripts/figure.py doctor` |
+| 为新装置测量原图 | `python -B -X utf8 scripts/figure.py measure --source input.png --outdir survey` |
+| 无 Blender 新建光学台 | `python -B -X utf8 scripts/figure.py auto --job examples/blueprints/optical.json --no-blender --outdir optics` |
+| 自适应生成剖面模型 | `python -B -X utf8 scripts/figure.py auto --job examples/blueprints/cutaway.json --outdir cutaway` |
+| 用带标定的自定义蓝图出图 | `python -B -X utf8 scripts/figure.py auto --job plan.json --reference input.png --candidates survey/candidates.json --outdir paper` |
 | 原图测量，先核对编号和授权范围 | `python -B -X utf8 scripts/figure.py auto --source "source.png" --outdir inspection` |
 | 只换原图图例 | `python -B -X utf8 scripts/figure.py auto --job examples/annotate-job.json --outdir demo-legend` |
 | 已核对的库外场景，无需渲染 | `python -B -X utf8 scripts/figure.py auto --job examples/new-stage/draw.json --no-blender --outdir demo-stage` |
@@ -170,6 +193,8 @@ DeepSeek Harness 设置了 `DSH_AGENTS_HOME` 或 `DSH_HOME` 时，安装器会�
 - **验收。** 检查实际导出的图、图例编号、管线方向、端口、比例和遮挡。自动检查不判断装置是否符合实验记录。见[客户端验收](docs/客户端验收.md)和[成稿核验](skills/paper-figure-reference/references/成稿核验.md)。
 
 ## 怎样判断两台电脑的出图是否一致
+
+对于 3.0 蓝图，交换同一份已解析的 `blueprint.json` 并核对 `quality.json` 的 `geometry.blueprint_sha256`。校准蓝图需配套原图和 `--reference`，已经展开的蓝图不用附候选表。`model.glb` 可按名称编辑各零件。`figure.svg` 的标注可编辑，主模型为嵌入图像。两条路线均使用内置的离线渲染内核生成主图。Blender 可用时另附 .blend 与独立的 Cycles 图。相机、解释器、依赖版本和设备资源仍可能影响最终文件。`--draft` 只用于试排。
 
 安装器会用本机重新生成示例。看安装结束时显示的 `share-check.json`，或在 `runtime.json` 中查找它的路径 `share_check`。摘要只含软件版本、公开样例的出图方式、素材数量和两张基准图的核对数字，可用于排查差异。完整依赖就绪时，`auto_routes` 会显示 `cell=compose`、`annotate=annotate`、`new_stage=reuse_view`。含本机路径的运行记录和个人实验图留在本地。
 
@@ -196,15 +221,17 @@ python -B -X utf8 scripts/figure.py demo --require-renders --outdir strict-demo
 
 ### 同一份实验图怎样复现
 
-本人或获授权的合作者有上次完整导出目录时，可以让智能体照原任务再生成一遍。先在本地核对 `job.json` 的编辑范围、编号和输入文件。目录可能包含原图、无字底图和个人路径，未经授权不要转发或公开。
+本人或获授权的合作者有上次完整导出目录时，可以让智能体照原任务再生成一遍。先在本地核对 `blueprint.json` 或 `job.json` 的编辑范围、编号和输入文件。目录可能包含原图、无字底图和个人路径，未经授权不要转发或公开。
 
 > 使用 paper-figure-reference 的 replay，按我给的已核对任务目录复现到新文件夹，不重新解释原图。对照两次 PNG，报告差异像素数。如果是改图，再单独报告保护区变化数。
 
 ```sh
+python -B -X utf8 scripts/figure.py replay --bundle cutaway --outdir repeated-cutaway
 python -B -X utf8 scripts/figure.py replay --bundle demo-legend --outdir repeated-legend
 ```
 
-- 支持保真改图和全部使用预渲染素材的设备组合。需要上次的 `job.json`、PNG、SVG、验收记录和配套输入，保留原来的目录结构。只拿到一张扁平 PNG 时不能恢复上次的任务参数。
+- 蓝图目录按原参数重新编译 GLB 和离线主图。若曾使用原图校准，追加 `--reference input.png`。检查 `replay.json` 的 `file_matches`。本次复现不启动 Blender。
+- 保真改图和全部使用预渲染素材的设备组合需要上次的 `job.json`、PNG、SVG、验收记录和配套输入，保留原来的目录结构。只拿到一张扁平 PNG 时不能恢复上次的任务参数。
 - 原任务自选字体时用 `--font` 指定当前电脑上已核准的同款字体。旧版目录缺少无字底图或掩膜摘要时，核对原始输入后先用新版重新导出。
 - 输出目录的 `replay.json` 记录是否完全一致。退出码 0 且 `exact=true` 代表所有 RGBA 像素相同。出现 `different` 时退出码为 2，对照实际图片复核。校验不通过、素材不符或依赖缺失时会报错，不生成成功记录。单独核对 `outside_changed_pixels`，保护区未变不代表两次图中文字也一致。
 

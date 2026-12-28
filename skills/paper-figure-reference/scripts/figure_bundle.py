@@ -136,6 +136,9 @@ def check_composition(folder, job):
 def verify(folder):
     folder=Path(folder).resolve()
     try:
+        if (folder/"blueprint.json").is_file() or (folder/"quality.json").is_file():
+            from studio import verify
+            return verify(folder)
         job=read(folder,"job.json")
         if (folder/"edit-check.json").is_file():
             metrics=check_edit(folder,job)
@@ -173,5 +176,5 @@ def verify(folder):
             raise ValueError("未识别交付目录")
         return {"status":"pending","automatic":"pass","metrics":metrics,
                 "note":"文件一致性复核通过。仍需核对装置含义、图例和成稿尺寸。"}
-    except (OSError,ValueError,TypeError,KeyError,IndexError,AttributeError,ET.ParseError,SyntaxError) as e:
+    except (OSError,ValueError,TypeError,KeyError,IndexError,AttributeError,ET.ParseError,SyntaxError,ImportError,OverflowError,RecursionError,MemoryError) as e:
         return {"status":"fail","automatic":"fail","reason":str(e)}

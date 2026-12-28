@@ -11,7 +11,6 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 from http.client import IncompleteRead
-import os
 from pathlib import Path, PurePosixPath
 import re
 import shutil
@@ -25,7 +24,7 @@ from urllib.error import HTTPError
 import urllib.request
 import zipfile
 
-VERSION = "2.3.0"
+VERSION = "3.0.0"
 NAME = "paper-figure-reference"
 REPOSITORY = "peaceylove810975-source/" + NAME
 ASSET = f"{NAME}-v{VERSION}-full.zip"
@@ -40,9 +39,12 @@ def require(condition, why):
 
 
 def trusted_url(url):
-    parts = urlsplit(url)
-    return (parts.scheme == "https" and parts.hostname in HOSTS and parts.port in (None,443)
-            and parts.username is None and parts.password is None)
+    try:
+        parts = urlsplit(url)
+        return (parts.scheme == "https" and parts.hostname in HOSTS and parts.port in (None,443)
+                and parts.username is None and parts.password is None)
+    except ValueError:
+        return False
 
 
 class AssetRedirects(urllib.request.HTTPRedirectHandler):
@@ -60,11 +62,14 @@ def request(url, offset=None, end=None):
     return urllib.request.build_opener(AssetRedirects()).open(req, timeout=60)
 
 
-def initial_request(url, block=None):
-    """Retry a dropped initial connection. A server may allow only full transfers."""
+def initial_request(url, consume, block=None):
+    """Retry disconnects while opening the connection or reading its first response."""
     for attempt in range(3):
         try:
-            return request(url) if block is None else request(url, 0, block - 1)
+            response = request(url) if block is None else request(url, 0, block - 1)
+            with response:
+                require(trusted_url(response.geturl()), "下载地址异常")
+                return consume(response)
         except HTTPError as exc:
             exc.close()
             if exc.code == 416 and block is not None:
@@ -79,19 +84,44 @@ def initial_request(url, block=None):
 
 
 def checksums():
-    with initial_request(URL+".sha256") as response:
-        line=response.read(300).decode("ascii").strip()
-    fields=line.split()
-    require(len(fields)==2 and fields[1]==ASSET and re.fullmatch("[0-9a-f]{64}", fields[0]),
-            "发布包校验文件异常")
-    return fields[0]
+    def read(response):
+        data = response.read(301)
+        require(response.status == 200 and len(data) <= 300, "发布包校验文件异常")
+        if int(response.headers.get("Content-Length", len(data))) != len(data):
+            raise IncompleteRead(data)
+        line = re.fullmatch(r"([0-9a-f]{64})[ \t]+" + re.escape(ASSET) + r"\r?\n?", data.decode("ascii"))
+        require(line, "发布包校验文件异常")
+        return line[1]
+
+    return initial_request(URL + ".sha256", read)
+
+
+class RangeIgnored(Exception):
+    """A proxy served a full body for a subsequent byte range."""
 
 
 def download(path, expected, block=4*1024**2):
     """Support ordinary HTTP and bounded partial retries on interrupt-prone connections."""
-    start=time.monotonic()
-    with initial_request(URL, block) as response, path.open("xb") as dest:
+    stream = path.open("x+b")
+    try:
+        with stream:
+            transfer(stream, expected, block)
+    except BaseException:
+        path.unlink(missing_ok=True)
+        raise
+
+
+def transfer(dest, expected, block):
+    start = time.monotonic()
+
+    def first(response):
+        # A retry of a full-body response must never retain bytes from the previous attempt.
+        dest.seek(0)
+        dest.truncate()
         if response.status == 200:
+            length = response.headers.get("Content-Length")
+            if length is not None:
+                require(0 < int(length) <= LIMIT, "压缩包长度异常")
             while True:
                 part=response.read(block)
                 if not part:
@@ -99,35 +129,48 @@ def download(path, expected, block=4*1024**2):
                 require(time.monotonic()-start<2400 and dest.tell()+len(part)<=LIMIT, "包过大或下载超时")
                 dest.write(part)
             total=dest.tell()
+            if length is not None and int(length) != total:
+                raise IncompleteRead(b"")
         else:
             match=re.fullmatch(r"bytes 0-(\d+)/(\d+)",response.headers.get("Content-Range",""))
             require(response.status == 206 and match, "下载响应异常")
             end,total=map(int,match.groups())
             require(0<total<=LIMIT and end==min(block,total)-1, "异常的起始文件段")
             buf=response.read(end+2)
-            require(len(buf)==end+1,"下载中断，请重试")
+            if len(buf) != end + 1:
+                raise IncompleteRead(b"")
             dest.write(buf)
         # Reuse the final expiring URL for this download only, without logging it.
-        location=response.geturl()
-        require(trusted_url(location),"下载地址异常")
-        offset=dest.tell()
+        return total, response.geturl()
 
-        def part_at(i):
-            last=min(i+block,total)-1
-            for attempt in range(4):
-                require(time.monotonic()-start < 2400,"下载超时，请重试")
-                try:
-                    with request(location if attempt<2 else URL,i,last) as r:
-                        if r.status != 206 or r.headers.get("Content-Range") != f"bytes {i}-{last}/{total}":
-                            raise OSError("错误的下载区间")
-                        data=r.read(last-i+2)
-                        if len(data) == last-i+1:
-                            return i,data
-                except (OSError,IncompleteRead):
-                    pass
+    total, location = initial_request(URL, first, block)
+    offset = dest.tell()
+
+    def part_at(i):
+        last=min(i+block,total)-1
+        for attempt in range(4):
+            require(time.monotonic()-start < 2400,"下载超时，请重试")
+            try:
+                with request(location if attempt<2 else URL,i,last) as r:
+                    require(trusted_url(r.geturl()), "下载地址异常")
+                    if r.status == 200:
+                        raise RangeIgnored
+                    if r.status != 206 or r.headers.get("Content-Range") != f"bytes {i}-{last}/{total}":
+                        raise OSError("错误的下载区间")
+                    data=r.read(last-i+2)
+                    if len(data) == last-i+1:
+                        return i,data
+            except HTTPError as exc:
+                exc.close()
+                if exc.code == 416:
+                    raise RangeIgnored from exc
+            except (OSError,IncompleteRead):
+                pass
+            if attempt < 3:
                 time.sleep(.3 * (attempt+1))
-            raise ValueError("文件分段传输中断，请从 GitHub Releases 下载完整 ZIP")
+        raise ValueError("文件分段传输中断，请从 GitHub Releases 下载完整 ZIP")
 
+    try:
         with ThreadPoolExecutor(4) as pool:
             for group in range(offset,total,8*block):
                 batch=[pool.submit(part_at,i) for i in range(group,min(group+8*block,total),block)]
@@ -136,11 +179,13 @@ def download(path, expected, block=4*1024**2):
                     dest.seek(pos)
                     dest.write(data)
                 print(f"已下载 {min(group+8*block,total)*100//total}%", flush=True)
-    require(path.stat().st_size==total, "压缩包长度异常")
+    except RangeIgnored:
+        total, _ = initial_request(URL, first)
+    require(dest.seek(0, 2) == total and total > 0, "压缩包长度异常")
+    dest.seek(0)
     h=hashlib.sha256()
-    with path.open("rb") as f:
-        for buf in iter(lambda:f.read(1024**2),b""):
-            h.update(buf)
+    for buf in iter(lambda:dest.read(1024**2), b""):
+        h.update(buf)
     require(h.hexdigest()==expected, "SHA-256 不符，已停止，未执行安装")
 
 
@@ -177,7 +222,8 @@ def extract(path,dest):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
-    parser.add_argument("--online",action="store_true",help="同时授权在缓存 venv 安装绘图依赖")
+    parser.add_argument("--online",action="store_true",help="同时授权在缓存 venv 安装 Pillow、resvg-py 和 wasmtime")
+    parser.add_argument("--wheel-dir",type=Path,help="下载技能后使用本地 wheel 安装绘图依赖")
     parser.add_argument("--client",choices=["auto","deepseek","codex","claude","opencode"],default="auto")
     parser.add_argument("--upgrade",action="store_true",help="升级未被修改的旧副本并备份")
     parser.add_argument("--dest",type=Path,help="自定义 skills 父目录")
@@ -200,7 +246,7 @@ def main():
                             "--online" if args.online else "--offline"]
             if args.upgrade:
                 command.append("--upgrade")
-            for key,value in [("--dest",args.dest),("--cache-dir",args.cache_dir)]:
+            for key,value in [("--dest",args.dest),("--cache-dir",args.cache_dir),("--wheel-dir",args.wheel_dir)]:
                 if value is not None:
                     command.extend((key,str(value)))
             return subprocess.run(command).returncode

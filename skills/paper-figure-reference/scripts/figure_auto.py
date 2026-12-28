@@ -30,8 +30,11 @@ def parser(sub):
     p.add_argument("--view", choices=tuple(STYLES), help="配合 --device 使用")
     renderer = p.add_mutually_exclusive_group()
     renderer.add_argument("--blender", type=Path, help="可信的本机 Blender 程序绝对路径")
-    renderer.add_argument("--no-blender", action="store_true", help="仅使用已核实的现有视图，完全不启动 Blender")
-    p.add_argument("--model-required", action="store_true", help="必须新建模型，禁止将已渲染视图当作模型")
+    renderer.add_argument("--no-blender", action="store_true", help="不启动 Blender。新蓝图使用离线三维内核，旧设备库复用核实视图")
+    p.add_argument("--model-required", action="store_true", help="需要 Blender 可编辑源文件，禁止回退到只交 GLB 或视图")
+    p.add_argument("--draft",action="store_true",help="仅用于新蓝图，快速检查构图及可见性")
+    p.add_argument("--candidates",type=Path,help="蓝图可选的 measure 几何候选表")
+    p.add_argument("--reference",type=Path,help="蓝图校准用原图，只在本地校验摘要")
     p.add_argument("--threads", type=int)
     p.add_argument("--denoise", choices=("auto","bounded","bilateral","off"), default="auto")
 
@@ -216,6 +219,9 @@ def auto(args):
         raise ValueError("--view 只用于 --device，JSON 任务在文件中设定视角")
     if args.threads is not None and not 1<=args.threads<=1024:
         raise ValueError("--threads 需要 1 至 1024 的整数")
+    specific = getattr(args,"draft",False) or getattr(args,"reference",None) or getattr(args,"candidates",None)
+    if specific and not args.job:
+        raise ValueError("--draft 和 --reference 仅用于蓝图任务")
     if args.device:
         if not args.device.strip():
             raise ValueError("设备名称不能为空")
@@ -242,6 +248,11 @@ def auto(args):
 
     path=args.job.resolve(strict=True)
     job=read_json(path)
+    if isinstance(job,dict) and "blueprint" in job:
+        from studio import generate,read_blueprint,resolve_candidates
+        return generate(args,out,resolve_candidates(read_blueprint(path),args.candidates))
+    if specific:
+        raise ValueError("--draft 和 --reference 仅用于蓝图任务")
     if not isinstance(job,dict) or sum(k in job for k in ("source","devices","scene","parts"))!=1:
         raise ValueError("需提供单一任务。请分别保存原图编辑、组合或场景 JSON。")
     if "scene" in job:

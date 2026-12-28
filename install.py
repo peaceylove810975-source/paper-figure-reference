@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 import shutil
 import stat
+import struct
 import subprocess
 import sys
 import tempfile
@@ -22,7 +23,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 NAME = "paper-figure-reference"
-VERSION = "2.3.0"
+VERSION = "3.0.0"
 COLLECTION = "references/学科文献/"
 COLLECTION_SHA = "8b26b464c5003a69dc6777e6158b0443352a34cc44a2f997f44607ed394b5433"
 FIGURE_COUNT = 191
@@ -42,11 +43,22 @@ LEGACY = {
 
 # Verified releases that already support doctor/demo, including unmanaged copies.
 PREVIOUS = {
+    "ca4f7a77f59c1f10fa23f73cc217584d3f0410b09d3858ee7daab2df2b2957b2": "2.3.0",
+    "df4dad3c7075c5bad17552c90bd8bbf09f00452934ceab72db7fa58d0f91ea97": "2.3.0",
     "bc765f20484324daa6174fa6b6415651ca83d5f2b137dc63b80e3712ab9e6819": "2.2.0",
     "3ecec961fd43f6c1a6a7c997d654ccf018ff74a50fa3b4cf90fbff1cf2c362cf": "2.2.0",
     "c0b2fc9206bc2bfffb4ac9d5cb26da8f169a63b5610c393a8800fb9f0aca083e": "2.1.0",
     "8ef2d911237e21af21c6f54d4ade8774ffdb28001cfba41494b9c1db0cff1a5a": "2.1.0",
 }
+
+STUDIO_WASM = "assets/cpu/studio.wasm"
+STUDIO_EXAMPLE = "examples/blueprints/optical.json"
+STUDIO_FILES = {
+    STUDIO_WASM, STUDIO_EXAMPLE, "examples/blueprints/cutaway.json", "scripts/studio.py", "scripts/studio_cpu.py",
+    "scripts/studio_geometry.py", "scripts/studio_layout.py", "scripts/studio_glb.py", "scripts/studio_blender.py",
+    "scripts/blueprint_measure.py",
+}
+PACKAGES = ("Pillow", "resvg-py", "wasmtime")
 
 
 def cache_dir():
@@ -173,6 +185,20 @@ def check_literature(folder, files):
         raise ValueError(f"跨学科文献库缺少文件或校验失败，请重新获取完整发布包：{folder}")
 
 
+def check_studio(folder, files):
+    missing = STUDIO_FILES - files.keys()
+    if missing:
+        raise ValueError(f"三维绘图组件不完整，缺少 {sorted(missing)[0]}")
+    for path in files:
+        if path != STUDIO_WASM and (path.startswith("assets/cpu/") or
+                path.lower().endswith((".wasm", ".exe", ".dll", ".pyd", ".so", ".dylib", ".whl"))):
+            raise ValueError(f"不允许额外的二进制组件：{path}")
+    code = (folder / "scripts/studio_cpu.py").read_text(encoding="utf-8-sig")
+    pins = re.findall(r'(?m)^WASM_SHA256\s*=\s*"([0-9a-f]{64})"\s*$', code)
+    if pins != [files[STUDIO_WASM]]:
+        raise ValueError("三维绘图模块 SHA-256 校验失败")
+
+
 def current_version(folder, files, incoming=None):
     key = fingerprint(files)
     marker = folder / RECEIPT
@@ -289,49 +315,116 @@ def prepare(stage, files, archive):
     return key, count
 
 
-def execute(cmd, timeout, *, cwd, env=None):
+def execute(cmd, timeout, *, cwd, env=None, expected=0):
     proc = subprocess.run([str(x) for x in cmd], cwd=cwd, env=env, timeout=timeout,
                           text=True, encoding="utf-8", errors="replace",
                           stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    if proc.returncode:
+    if proc.returncode != expected:
         detail = (proc.stderr.strip() or proc.stdout.strip())[-1500:]
         raise ValueError(f"命令退出 {proc.returncode}：{detail}")
     return proc.stdout
 
 
-def usable(python, cache):
+PROBE = r"""
+import json, sys
+from importlib import metadata
+if sys.path[0:1] == [""]:
+    sys.path.pop(0)
+ready = []
+try:
+    from PIL import Image
+    if Image.new("RGB", (1, 1), (1, 2, 3)).getpixel((0, 0)) == (1, 2, 3):
+        ready.append("Pillow")
+except Exception:
+    pass
+try:
+    from resvg_py import svg_to_bytes
+    svg = '<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2"><rect width="1" height="1"/></svg>'
+    if bytes(svg_to_bytes(svg_string=svg, skip_system_fonts=True)).startswith(b"\x89PNG\r\n\x1a\n"):
+        ready.append("resvg-py")
+except Exception:
+    pass
+try:
+    sys.path.insert(0,sys.argv[2])
+    from studio_cpu import load_wasmtime
+    wasmtime = load_wasmtime()
+    if metadata.version("wasmtime") == sys.argv[1]:
+        config = wasmtime.Config()
+        config.parallel_compilation = False
+        with wasmtime.Engine(config) as engine:
+            with wasmtime.Module(engine, b"\0asm\x01\0\0\0"):
+                ready.append("wasmtime")
+except Exception:
+    pass
+print(json.dumps(ready))
+"""
+
+
+def requirements():
+    groups = {key: [] for key in PACKAGES}
+    for row in (ROOT / "requirements.txt").read_text(encoding="utf-8-sig").splitlines():
+        row = row.strip()
+        if not row or row.startswith("#"):
+            continue
+        name = row.partition("==")[0]
+        if name not in groups or not re.fullmatch(
+                r'[\w-]+==\d+\.\d+\.\d+(?:\s*;\s*python_version\s*(?:>=|==)\s*"3\.\d+")?', row):
+            raise ValueError("可选依赖清单无效")
+        groups[name].append(row)
+    if not all(groups.values()) or len(groups["wasmtime"]) != 1:
+        raise ValueError("可选依赖清单不完整")
+    return groups
+
+
+def capabilities(python, cache, wasm_version):
     if not python.is_file():
-        return False
+        return frozenset()
     try:
-        execute([python, "-B", "-X", "utf8", "-c", "from PIL import Image; from resvg_py import svg_to_bytes"],
-                30, cwd=cache)
-        return True
-    except (ValueError, OSError, subprocess.TimeoutExpired):
-        return False
+        answer = execute([python, "-B", "-X", "utf8", "-c", PROBE, wasm_version, str(SOURCE / "scripts")], 45, cwd=cache)
+        return frozenset(json.loads(answer)).intersection(PACKAGES)
+    except (TypeError, ValueError, OSError, subprocess.TimeoutExpired):
+        return frozenset()
 
 
-def runtime(args, cache):
+def runtime(args, cache, version=VERSION):
     current = Path(sys.executable).absolute()  # resolving symlinks can bypass an active venv
-    tag = f"py{sys.version_info.major}{sys.version_info.minor}-{VERSION}"
-    venv = cache / "venvs" / tag
-    python = venv / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    tag = f"py{sys.version_info.major}{sys.version_info.minor}-"
+    venv = cache / "venvs" / (tag + VERSION)
+    exe = "Scripts/python.exe" if os.name == "nt" else "bin/python"
+    python = venv / exe
     if is_link(venv.parent) or is_link(venv):
         raise ValueError(f"拒绝使用链接作为专用环境目录：{venv}")
-    if usable(python, cache):
-        return python
-    if usable(current, cache):
-        return current
+    if exists(venv) and not (venv / "pyvenv.cfg").is_file():
+        raise ValueError(f"缓存环境异常，拒绝执行或写入：{venv}")
+    pins = requirements()
+    wasm_version = pins["wasmtime"][0].split("==")[1]
+    wanted = PACKAGES if version == VERSION else PACKAGES[:2]
+    options = {}
+
+    def probe(path):
+        options[path] = capabilities(path, cache, wasm_version)
+        return set(wanted) <= options[path]
+
+    def best():
+        # Keep annotation and PNG export usable even when the 3D wheel is absent.
+        return max(options, key=lambda p: (tuple(k in options[p] for k in wanted), p == current))
+
+    if probe(python) or probe(current):
+        return best()
+    # An offline upgrade may only have the previous two-wheel venv. Never modify it.
+    for old in sorted(set(PREVIOUS.values()), reverse=True):
+        previous = venv.parent / (tag + old)
+        if not is_link(previous) and (previous / "pyvenv.cfg").is_file() and probe(previous / exe):
+            return best()
     if not (args.wheel_dir or args.online):
-        print("未安装可选依赖。可用 --offline --wheel-dir <目录> 或经授权后用 --online。")
-        return current
+        return best()
     wheels = args.wheel_dir.expanduser().resolve() if args.wheel_dir else None
     if wheels and not wheels.is_dir():
         raise ValueError(f"离线 wheel 目录不存在：{wheels}")
-    if exists(venv) and not (venv / "pyvenv.cfg").is_file():
-        raise ValueError(f"缓存环境异常，拒绝写入：{venv}")
     try:
         print(f"正在准备独立 Python 环境 {venv}", flush=True)
-        execute([current, "-I", "-m", "venv", venv], 120, cwd=cache)
+        if not python.is_file():
+            execute([current, "-I", "-m", "venv", venv], 120, cwd=cache)
         # Suppress user/system pip sources and optional pip version checks in offline mode.
         env = {k: v for k, v in os.environ.items() if not k.upper().startswith("PIP_")}
         env["PIP_CONFIG_FILE"] = os.devnull
@@ -342,16 +435,25 @@ def runtime(args, cache):
             cmd += ["--no-index"]
         if wheels:
             cmd += ["--find-links", wheels]
-        execute(cmd + ["-r", ROOT / "requirements.txt"], 180, cwd=cache, env=env)
-        if not usable(python, cache):
-            raise ValueError("安装后无法导入 Pillow 或 resvg-py")
-        return python
+        for name in wanted:
+            if name in options[python]:
+                continue
+            if name == "wasmtime" and not args.online and not any(
+                    p.name.lower().startswith("wasmtime-") for p in wheels.glob("*.whl")):
+                print("当前离线目录没有 wasmtime wheel，继续核验原图标注与组合图。")
+                continue
+            # A missing CPU runtime must not cancel a compatible image-only install.
+            try:
+                execute(cmd + pins[name], 180, cwd=cache, env=env)
+            except (ValueError, OSError, subprocess.TimeoutExpired) as exc:
+                print(f"可选依赖 {name} 未安装成功。{exc}", file=sys.stderr)
+        probe(python)
     except (ValueError, OSError, subprocess.TimeoutExpired) as exc:
-        print(f"可选环境未就绪，继续测试现有 Python 的 SVG 能力。{exc}", file=sys.stderr)
-        return current
+        print(f"可选环境未就绪，继续检测现有 Python。{exc}", file=sys.stderr)
+    return best()
 
 
-def share_check(doctor, proofs, route, edit):
+def share_check(doctor, proofs, route, edit, version=VERSION):
     """Only public demo measurements. Never copy paths, runtime notes or client input."""
     def package_version(value):
         return value if isinstance(value, str) and re.fullmatch(r"\d{1,3}(?:\.\d{1,3}){1,3}", value) else None
@@ -359,10 +461,10 @@ def share_check(doctor, proofs, route, edit):
     def numbers(data, keys):
         return {key: data[key] for key in keys if type(data.get(key)) is int and data[key] >= 0}
 
-    out = {"skill": NAME, "version": VERSION, "scope": "public_examples_only",
+    out = {"skill": NAME, "version": package_version(version), "scope": "public_examples_only",
            "platform": sys.platform, "python": package_version(doctor.get("python")),
            "packages": {key: package_version(doctor.get("packages", {}).get(key))
-                        for key in ("Pillow", "resvg-py")},
+                        for key in PACKAGES},
            "cell_source": route if route in ("prerender", "vector_fallback") else "unknown",
            "bundled_cjk": doctor.get("bundled_cjk") is True,
            "client_skill_activation": "unverified", "samples": {}}
@@ -377,6 +479,84 @@ def share_check(doctor, proofs, route, edit):
     return out
 
 
+def mesh_triangles(path):
+    """Read the embedded GLB index counts independently of the CLI report."""
+    with path.open("rb") as stream:
+        header = stream.read(20)
+        if len(header) != 20:
+            raise ValueError("三维自检 GLB 文件头不完整")
+        magic, version, total, size, chunk = struct.unpack("<4sIII4s", header)
+        if ((magic, version, total, chunk) != (b"glTF", 2, path.stat().st_size, b"JSON")
+                or size % 4 or not 0 < size <= min(total - 28, 8 * 1024**2)):
+            raise ValueError("三维自检 GLB 文件头或长度无效")
+        data = json.loads(stream.read(size))
+        binary = stream.read(8)
+    if (data["asset"]["version"] != "2.0" or len(binary) != 8
+            or struct.unpack("<I4s", binary) != (total - size - 28, b"BIN\0")
+            or data["buffers"][0]["byteLength"] != total - size - 28):
+        raise ValueError("三维自检 GLB 内嵌数据无效")
+    count = 0
+    for mesh in data["meshes"]:
+        for primitive in mesh["primitives"]:
+            index = data["accessors"][primitive["indices"]]
+            n = index["count"]
+            if type(n) is not int or n < 0 or n % 3 or primitive.get("mode", 4) != 4:
+                raise ValueError("三维自检 GLB 索引不是三角形")
+            count += n // 3
+    return count
+
+
+def verify_studio(entry, folder, output, env):
+    """Generate new geometry from a public blueprint, then re-open the actual result."""
+    execute(entry + ["auto", "--job", folder / STUDIO_EXAMPLE, "--no-blender", "--draft",
+                     "--outdir", output], 240, cwd=folder, env=env)
+    route = read_json(output / "auto.json")
+    count = route["metrics"]["triangles"]
+    if (route["route"] != "studio_cpu" or route["source"] != "mesh_cpu"
+            or route["status"] != "generated_pending_review" or route["automatic"] != "pass"
+            or route["mesh"] is not True or route["model"] is not False or route["png"] is not True
+            or type(count) is not int or count <= 0):
+        raise ValueError("三维自检没有生成新的 CPU 渲染和网格模型")
+    if mesh_triangles(output / "model.glb") != count:
+        raise ValueError("三维自检 GLB 的三角形数与渲染记录不符")
+    for name in ("model.png", "figure.png"):
+        with (output / name).open("rb") as stream:
+            head = stream.read(24)
+            if len(head) != 24 or head[:8] != PNG or head[12:16] != b"IHDR" or min(struct.unpack(">II", head[16:])) <= 1:
+                raise ValueError(f"三维自检图像无效：{name}")
+    if ET.parse(output / "figure.svg").getroot().tag.split("}")[-1] != "svg":
+        raise ValueError("三维自检 SVG 无效")
+    for name in ("blueprint.json", "quality.json"):
+        if not isinstance(read_json(output / name), dict):
+            raise ValueError(f"三维自检记录无效：{name}")
+    checked = json.loads(execute(entry + ["check", "--bundle", output], 120,
+                                 cwd=folder, env=env, expected=2))
+    if checked["automatic"] != "pass" or checked["status"] != "pending":
+        raise ValueError("三维自检目录未通过自动复核")
+    return count
+
+
+def diagnose(entry, folder, run_dir, env, version, full):
+    command = ["doctor", "--workspace", run_dir] + (["--verify-assets"] if full else [])
+
+    def readback():
+        report = json.loads(execute(entry + command, 120, cwd=folder, env=env))
+        if not isinstance(report, dict) or report.get("write_readback") is not True:
+            raise ValueError("doctor 的读写检查未通过")
+        return report
+
+    doctor = readback()
+    available = doctor.get("available", {})
+    if (version == VERSION and available.get("studio_cpu") is False and available.get("compose_png")
+            and doctor.get("bundled_cjk") and doctor.get("packages", {}).get("wasmtime")):
+        # A native runtime may temporarily fail to initialise even when installed.
+        # Retain the first diagnosis. Never mark CPU ready until the real demo passes.
+        save_json(run_dir / "doctor-initial.json", doctor)
+        print("已检测到绘图依赖，但 CPU 内核首次检查未通过。正在独立复查一次。", flush=True)
+        doctor = readback()
+    return doctor
+
+
 def verify_demo(folder, version, python, cache):
     """The real installed entry point must work, independently of skill discovery."""
     runs = cache / "runs"
@@ -386,7 +566,7 @@ def verify_demo(folder, version, python, cache):
     entry = [python, "-B", "-X", "utf8", folder / "scripts/figure.py"]
     result = {"python": str(python), "skill": str(folder), "version": version,
               "client_skill_activation": "unverified"}
-    if version == VERSION and (folder / COLLECTION / "目录.json").is_file():
+    if version in (VERSION, "2.3.0") and (folder / COLLECTION / "目录.json").is_file():
         find = [*entry[:4], folder / "scripts/find_figures.py", "--json", "--limit", "1"]
         stats = json.loads(execute(find + ["--stats"], 60, cwd=folder, env=env))
         linked = json.loads(execute(find + ["--papers", "--field", "医学", "--plot", "森林图"],
@@ -396,7 +576,8 @@ def verify_demo(folder, version, python, cache):
         pair = json.loads(execute([*find[:-1], "2", "--subfield", "1208", "--distinct-papers"],
                                   60, cwd=folder, env=env))["results"]
         if (len({r["doi"].lower() for r in pair}) != 2 or not all("1208" in r["subfields"] for r in pair)
-                or stats["min_figure_papers_per_subfield"] < 2
+                or stats["min_figure_papers_per_subfield"] < 2 or stats["papers"] != 67664
+                or stats["figures"] != 712
                 or not linked or not linked[0]["figures"] or not education or
                 "3304" not in education[0]["subfields"] or stats["fields"] != 26 or stats["subfields"] != 252):
             raise ValueError("跨学科原图或书目检索未通过")
@@ -413,12 +594,11 @@ def verify_demo(folder, version, python, cache):
     else:
         auto_entry = (folder / "scripts/figure_auto.py").is_file()
         full = auto_entry and (folder / "assets/renders").is_dir() and any((folder / "assets/renders").glob("*/*.png"))
-        command = ["doctor", "--workspace", run_dir] + (["--verify-assets"] if full else [])
-        doctor = json.loads(execute(entry + command, 120, cwd=folder, env=env))
-        if not isinstance(doctor, dict) or doctor.get("write_readback") is not True:
-            raise ValueError("doctor 的读写检查未通过")
+        doctor = diagnose(entry, folder, run_dir, env, version, full)
+        if (run_dir / "doctor-initial.json").is_file():
+            result["doctor_initial"] = str(run_dir / "doctor-initial.json")
         if not doctor.get("blender", {}).get("supports_workflow"):
-            print("当前无可用 Blender，仍可组合随包三维视图。只有新建三维场景才需要 Blender。")
+            print("当前未检测到可用的 Blender，未验证 .blend 输出。")
         report = run_dir / "doctor.json"
         save_json(report, doctor)
         demo = run_dir / "demo"
@@ -447,6 +627,22 @@ def verify_demo(folder, version, python, cache):
                     raise ValueError(f"样图包含外部资源引用：{v[:120]}")
         png = demo / "figure.png"
         available = doctor.get("available", {})
+        if version == VERSION:
+            result["packages"] = {key: doctor.get("packages", {}).get(key) for key in PACKAGES}
+            result["studio_cpu"] = "unavailable"
+            if available.get("studio_cpu") is not True:
+                missing = [key for key in PACKAGES if not result["packages"][key]]
+                if missing:
+                    print("未检测到可选依赖 " + "、".join(missing) + "。")
+                if not available.get("annotate_raster"):
+                    print("原图像素标注未就绪，请检查 Pillow。")
+                if not available.get("compose_png"):
+                    print("组合图 PNG 输出未就绪，请检查 Pillow 和 resvg-py。")
+                failure = doctor.get("studio_kernel", {}).get("failure")
+                if result["packages"]["wasmtime"] and failure:
+                    print(f"CPU 内核检查失败，错误类型 {failure}。")
+                print("CPU 三维绘图未就绪，请查看环境检测记录并核对 wasmtime。"
+                      "可用 --offline --wheel-dir <目录> 或经授权后用 --online 补齐依赖。")
         if available.get("compose_png", doctor.get("image_decode") == "verified"
                          and doctor.get("svg_render", {}).get("engine") == "resvg-py"):
             if not png.is_file() or not (demo / "check.md").is_file():
@@ -496,6 +692,13 @@ def verify_demo(folder, version, python, cache):
             routes["new_stage"] = route["route"]
             result["new_stage"]=str(fixture)
             print(f"新装置样图：{fixture / 'figure.png'}，已复用配套视图，无需 Blender。")
+        if version == VERSION and available.get("studio_cpu") is True:
+            studio = run_dir / "studio"
+            triangles = verify_studio(entry, folder, studio, env)
+            routes["studio_cpu"] = "studio_cpu"
+            result.update(studio_cpu="verified", studio_demo=str(studio), studio_triangles=triangles)
+            print(f"已用 CPU 新建并渲染 {triangles} 个三角形，自动复核通过，图意待人工核对。"
+                  f"\n三维样图：{studio / 'figure.png'}\n网格模型：{studio / 'model.glb'}")
         print(f"环境检测：{report}\n离线样图：{svg}")
         print(f"PNG：{png}" if png.is_file() else "本次仅生成 SVG，未验证 PNG 输出。")
         # A different renderer or font engine can change a PNG. Keep useful
@@ -526,9 +729,12 @@ def verify_demo(folder, version, python, cache):
         route = next((v.get("data-source") for v in root.iter()
                       if v.get("data-device") == "conductivity" and v.get("data-source")), None)
         summary = run_dir / "share-check.json"
-        public = share_check(doctor, proofs, route, qa)
+        public = share_check(doctor, proofs, route, qa, version)
         if auto_entry:
             public["auto_routes"] = routes
+        for field in ("studio_cpu", "studio_triangles"):
+            if field in result:
+                public[field] = result[field]
         save_json(summary, public)
         result["share_check"] = str(summary)
         print(f"可转发的公开样例验收摘要：{summary}")
@@ -604,8 +810,10 @@ def install(args):
             files = inventory(candidate)
             version = current_version(candidate, files)
             check_library(candidate, files)
-            if version == VERSION:
+            if version in (VERSION, "2.3.0"):
                 check_literature(candidate, files)
+            if version == VERSION:
+                check_studio(candidate, files)
             backup = state / "replaced" / serial
             count = check_renders(candidate, files)
             action = "已回滚"
@@ -615,6 +823,7 @@ def install(args):
             files = inventory(SOURCE)
             check_library(SOURCE, files)
             check_literature(SOURCE, files)
+            check_studio(SOURCE, files)
             if "scripts/figure.py" not in files:
                 raise ValueError("安装包缺少 scripts/figure.py")
             if args.renders_zip:
@@ -638,7 +847,7 @@ def install(args):
                     action = f"已从 {current} 更新"
             if candidate is not None and not args.renders_zip:
                 prepare(candidate, files, None)
-        python = runtime(args, cache)
+        python = runtime(args, cache, version)
         if candidate is None:
             verify_demo(target, version, python, cache)
         else:
@@ -650,13 +859,13 @@ def install(args):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="安装本地目录或已解压的科研绘图技能包，默认不联网。")
+    parser = argparse.ArgumentParser(description="安装本地目录或已解压的科研绘图技能包，默认不联网。", allow_abbrev=False)
     parser.add_argument("--client", choices=("auto", "codex", "deepseek", "claude", "opencode"), default="auto")
     parser.add_argument("--dest", type=Path, help="指定技能父目录，例如 ~/.agents/skills")
     parser.add_argument("--cache-dir", type=Path, help="独立 Python 环境、检测记录和样图存放目录")
     parser.add_argument("--renders-zip", type=Path, help="本地素材包，ZIP 内以 assets/renders/ 开头")
     net = parser.add_mutually_exclusive_group()
-    net.add_argument("--online", action="store_true", help="授权从 PyPI 下载可选的 Pillow 和 resvg-py 二进制包")
+    net.add_argument("--online", action="store_true", help="授权从 PyPI 下载可选的 Pillow、resvg-py 和 wasmtime 二进制包")
     net.add_argument("--offline", action="store_true", help="禁止联网，默认行为")
     parser.add_argument("--wheel-dir", type=Path, help="本地依赖 wheel 文件目录")
     mode = parser.add_mutually_exclusive_group()
@@ -669,7 +878,7 @@ def main(argv=None):
         if sys.version_info < (3, 9):
             raise ValueError("需要 Python 3.9 或更高版本")
         install(args)
-    except (OSError, ValueError, KeyError, TypeError, SyntaxError, ET.ParseError, zipfile.BadZipFile,
+    except (OSError, ValueError, KeyError, IndexError, TypeError, SyntaxError, ET.ParseError, zipfile.BadZipFile,
             subprocess.TimeoutExpired) as exc:
         print(f"安装未完成：{exc}", file=sys.stderr)
         return 1
