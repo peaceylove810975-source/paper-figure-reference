@@ -1,0 +1,447 @@
+{
+  "observations": 1,
+  "evidence": "原创双柱压台教学模型。两幅独立的正交投影，十字标示端面中心，底部为共同标尺。",
+  "assumptions": [
+    "仅示意。局部圆角及表面材质用于区分组件，无试验数据。"
+  ],
+  "reference": {
+    "axis_x": 370,
+    "origin_y": 592,
+    "source_sha256": "cb9b6bfb1047fad47327186edc09e9191b7a3d4935667bb6f5a5fbec6210d240",
+    "size_px": [
+      740,
+      712
+    ],
+    "scale": {
+      "a": [
+        40,
+        678
+      ],
+      "b": [
+        140.0,
+        678
+      ],
+      "mm": 50,
+      "evidence": "Original fixture, 50 mm horizontal scale bar"
+    }
+  },
+  "view": {
+    "elevation": 16
+  },
+  "side": {
+    "reference": {
+      "axis_x": 260,
+      "origin_y": 454,
+      "source_sha256": "7c622a670ef53166f2448335af7000034d43d5dded88fc90c628c537986bf535",
+      "size_px": [
+        520,
+        548
+      ],
+      "scale": {
+        "a": [
+          40,
+          514
+        ],
+        "b": [
+          115.0,
+          514
+        ],
+        "mm": 50,
+        "evidence": "Original fixture, 50 mm horizontal scale bar"
+      }
+    },
+    "azimuth": 90,
+    "elevation": 0,
+    "same_length_px": [
+      100,
+      75
+    ],
+    "tolerance_px": 0.02,
+    "evidence": "同一坐标原点与水平比例尺，侧视图取 +90°"
+  },
+  "parts": [
+    {
+      "id": "base",
+      "kind": "box",
+      "material": "navy",
+      "label": {
+        "number": 7,
+        "text": "底座",
+        "side": "right",
+        "anchor": [
+          0.72,
+          0.78
+        ]
+      },
+      "bevel": 4,
+      "trace": {
+        "x": 370.0,
+        "top": 551.6270088,
+        "bottom": 592.0,
+        "width": 520.0
+      },
+      "side_trace": {
+        "x": 260.0,
+        "top": 422.5,
+        "bottom": 454.0,
+        "width": 225.0
+      }
+    },
+    {
+      "id": "deck",
+      "kind": "box",
+      "material": "steel",
+      "bevel": 1.65,
+      "trace": {
+        "x": 370.0,
+        "top": 541.0531301,
+        "bottom": 551.6270088,
+        "width": 512.0
+      },
+      "side_trace": {
+        "x": 260.0,
+        "top": 414.25,
+        "bottom": 422.5,
+        "width": 219.0
+      }
+    },
+    {
+      "id": "seat",
+      "kind": "box",
+      "material": "steel",
+      "label": {
+        "number": 6,
+        "text": "承压台",
+        "side": "right",
+        "anchor": [
+          0.72,
+          0.79
+        ]
+      },
+      "bevel": 3.75,
+      "trace": {
+        "x": 370.0,
+        "top": 507.0986429,
+        "bottom": 531.1301853,
+        "width": 193.0
+      },
+      "side_trace": {
+        "x": 287.0,
+        "top": 395.5,
+        "bottom": 414.25,
+        "width": 102.0
+      }
+    },
+    {
+      "id": "seat_face",
+      "kind": "cylinder",
+      "material": "silver",
+      "trace": {
+        "x": 370.0,
+        "top": 497.4860259,
+        "bottom": 507.0986429,
+        "width": 157.0
+      },
+      "side_trace": {
+        "x": 287.0,
+        "top": 388.0,
+        "bottom": 395.5,
+        "width": 117.75
+      }
+    },
+    {
+      "id": "left_foot",
+      "kind": "cylinder",
+      "material": "dark_metal",
+      "trace": {
+        "x": 196.0,
+        "top": 524.4499201,
+        "bottom": 544.6364157,
+        "width": 58.0
+      },
+      "side_trace": {
+        "x": 250.25,
+        "top": 398.5,
+        "bottom": 414.25,
+        "width": 43.5
+      }
+    },
+    {
+      "id": "left_post",
+      "kind": "cylinder",
+      "material": "silver",
+      "label": {
+        "number": 3,
+        "text": "导柱",
+        "side": "left",
+        "anchor": [
+          0.45,
+          0.25
+        ]
+      },
+      "trace": {
+        "x": 196.0,
+        "top": 220.6912242,
+        "bottom": 524.4499201,
+        "width": 27.0
+      },
+      "side_trace": {
+        "x": 250.25,
+        "top": 161.5,
+        "bottom": 398.5,
+        "width": 20.25
+      }
+    },
+    {
+      "id": "left_cap",
+      "kind": "cylinder",
+      "material": "dark_metal",
+      "trace": {
+        "x": 196.0,
+        "top": 208.1948222,
+        "bottom": 220.6912242,
+        "width": 47.0
+      },
+      "side_trace": {
+        "x": 250.25,
+        "top": 151.75,
+        "bottom": 161.5,
+        "width": 35.25
+      }
+    },
+    {
+      "id": "right_foot",
+      "kind": "cylinder",
+      "material": "dark_metal",
+      "trace": {
+        "x": 544.0,
+        "top": 497.4374593,
+        "bottom": 517.6239549,
+        "width": 58.0
+      },
+      "side_trace": {
+        "x": 323.75,
+        "top": 398.5,
+        "bottom": 414.25,
+        "width": 43.5
+      }
+    },
+    {
+      "id": "right_post",
+      "kind": "cylinder",
+      "material": "silver",
+      "trace": {
+        "x": 544.0,
+        "top": 193.6787633,
+        "bottom": 497.4374593,
+        "width": 27.0
+      },
+      "side_trace": {
+        "x": 323.75,
+        "top": 161.5,
+        "bottom": 398.5,
+        "width": 20.25
+      }
+    },
+    {
+      "id": "right_cap",
+      "kind": "cylinder",
+      "material": "dark_metal",
+      "trace": {
+        "x": 544.0,
+        "top": 181.1823613,
+        "bottom": 193.6787633,
+        "width": 47.0
+      },
+      "side_trace": {
+        "x": 323.75,
+        "top": 151.75,
+        "bottom": 161.5,
+        "width": 35.25
+      }
+    },
+    {
+      "id": "beam",
+      "kind": "box",
+      "material": "enamel",
+      "label": {
+        "number": 1,
+        "text": "上横梁",
+        "side": "left"
+      },
+      "bevel": 4,
+      "trace": {
+        "x": 370.0,
+        "top": 150.4705537,
+        "bottom": 194.6885917,
+        "width": 438.0
+      },
+      "side_trace": {
+        "x": 287.0,
+        "top": 117.25,
+        "bottom": 151.75,
+        "width": 129.0
+      }
+    },
+    {
+      "id": "drive",
+      "kind": "cylinder",
+      "material": "navy",
+      "label": {
+        "number": 2,
+        "text": "驱动座",
+        "side": "right"
+      },
+      "trace": {
+        "x": 370.0,
+        "top": 109.1363008,
+        "bottom": 150.4705537,
+        "width": 109.0
+      },
+      "side_trace": {
+        "x": 287.0,
+        "top": 85.0,
+        "bottom": 117.25,
+        "width": 81.75
+      }
+    },
+    {
+      "id": "collar",
+      "kind": "cylinder",
+      "material": "dark_metal",
+      "trace": {
+        "x": 370.0,
+        "top": 194.6885917,
+        "bottom": 224.4877043,
+        "width": 96.0
+      },
+      "side_trace": {
+        "x": 287.0,
+        "top": 151.75,
+        "bottom": 175.0,
+        "width": 72.0
+      }
+    },
+    {
+      "id": "bearing",
+      "kind": "cylinder",
+      "material": "brass",
+      "trace": {
+        "x": 370.0,
+        "top": 224.4877043,
+        "bottom": 242.7516765,
+        "width": 65.0
+      },
+      "side_trace": {
+        "x": 287.0,
+        "top": 175.0,
+        "bottom": 189.25,
+        "width": 48.75
+      }
+    },
+    {
+      "id": "shaft",
+      "kind": "cylinder",
+      "material": "silver",
+      "label": {
+        "number": 4,
+        "text": "压杆",
+        "side": "right"
+      },
+      "trace": {
+        "x": 370.0,
+        "top": 242.7516765,
+        "bottom": 355.2192949,
+        "width": 38.0
+      },
+      "side_trace": {
+        "x": 287.0,
+        "top": 189.25,
+        "bottom": 277.0,
+        "width": 28.5
+      }
+    },
+    {
+      "id": "platen",
+      "kind": "box",
+      "material": "enamel",
+      "label": {
+        "number": 5,
+        "text": "上压板",
+        "side": "left"
+      },
+      "bevel": 4,
+      "trace": {
+        "x": 370.0,
+        "top": 355.2192949,
+        "bottom": 382.1346224,
+        "width": 211.0
+      },
+      "side_trace": {
+        "x": 287.0,
+        "top": 277.0,
+        "bottom": 298.0,
+        "width": 99.0
+      }
+    },
+    {
+      "id": "contact",
+      "kind": "cylinder",
+      "material": "steel",
+      "trace": {
+        "x": 370.0,
+        "top": 382.1346224,
+        "bottom": 394.6310245,
+        "width": 158.0
+      },
+      "side_trace": {
+        "x": 287.0,
+        "top": 298.0,
+        "bottom": 307.75,
+        "width": 118.5
+      }
+    }
+  ],
+  "relations": [
+    {
+      "a": "deck",
+      "b": "base",
+      "rule": "rests_on"
+    },
+    {
+      "a": "seat",
+      "b": "deck",
+      "rule": "rests_on"
+    },
+    {
+      "a": "seat_face",
+      "b": "seat",
+      "rule": "rests_on"
+    },
+    {
+      "a": "beam",
+      "b": "left_cap",
+      "rule": "rests_on"
+    },
+    {
+      "a": "beam",
+      "b": "right_cap",
+      "rule": "rests_on"
+    },
+    {
+      "a": "drive",
+      "b": "beam",
+      "rule": "rests_on"
+    },
+    {
+      "a": "shaft",
+      "b": "platen",
+      "rule": "rests_on"
+    },
+    {
+      "a": "collar",
+      "b": "bearing",
+      "rule": "rests_on"
+    }
+  ]
+}

@@ -119,8 +119,20 @@ def check_atlas(root, verify=False):
                     "核对当前技能目录和完整发布包。高质量组合请加 --require-renders。")}
 
 
+def edition():
+    marker = HERE.parent/"DRAW-EDITION.json"
+    if not marker.is_file():
+        return "full"
+    data = read_json(marker)
+    if not isinstance(data,dict) or data.get("schema")!=1 or data.get("edition")!="draw" or data.get("name")!="paper-figure-reference":
+        raise ValueError("轻量版标识无效，请重新核对安装包")
+    return "draw"
+
+
 def doctor(folder, blender_path=None, verify_assets=False):
     caps = probe("rebuild", "scene", blender_path)
+    caps["edition"] = edition()
+    caps["literature"] = (HERE.parent/"references"/"案例索引.jsonl").is_file()
     from importlib import metadata
     caps["packages"] = {}
     for package in ("Pillow", "resvg-py"):
@@ -170,6 +182,9 @@ def doctor(folder, blender_path=None, verify_assets=False):
     if CJK.is_file():
         caps["chinese_font_candidates"] = ["Noto Sans CJK SC", *caps.get("chinese_font_candidates", [])]
     caps["atlas"] = check_atlas(ASSETS/"renders", verify_assets)
+    if caps["edition"]=="draw" and caps["atlas"]["status"]=="missing":
+        caps["atlas"].update(status="not_in_edition",expected=0,missing_pairs=[],
+            next="轻量版用新蓝图本地建模。设备预渲染图库和文献检索可用 full --upgrade 补齐。")
     caps["render_asset_pairs"] = caps["atlas"]["paired"]
     caps["requires_blender"] = {"demo": False, "inspect": False, "annotate": False, "compose": False,
                                 "compare": False, "validate-scene": False, "render": True}
@@ -196,6 +211,10 @@ def doctor(folder, blender_path=None, verify_assets=False):
     caps["available"]["studio_cpu"] = bool(kernel and caps["available"]["compose_png"] and CJK.is_file())
     caps["requires_blender"].update({"measure":False,"validate-blueprint":False,"blueprint":False})
     caps["auto"]["blueprint"] = "mesh_cpu_with_optional_blender"
+    if caps["edition"]=="draw":
+        caps["auto"]["compose"]="vector_or_blueprint"
+        if caps["available"]["studio_cpu"]:
+            caps["route"]="studio_cpu"
     caps["note"] = ("请用 auto 按任务选择。Blender 版本预检不保证能渲染，新建场景前会验证后台启动。"
                     "atlas 区分目录是否齐全和 PNG 摘要是否已核验。模型读图及客户端加载能力需实测。")
     return caps
@@ -408,6 +427,12 @@ def main():
     doc.add_argument("--workspace", type=Path, default=Path.cwd())
     doc.add_argument("--verify-assets", action="store_true", help="逐个核对正式三维素材的 ID、尺寸和 SHA-256")
     doc.add_argument("--blender", type=Path, help="可信的便携版 Blender 可执行文件的绝对路径")
+    from studio_audit import add_cli as audit_cli
+    audit_cli(sub)
+    from studio_print import add_cli as size_cli
+    size_cli(sub)
+    from studio_fit import add_cli as fit_cli
+    fit_cli(sub)
     measurement = sub.add_parser("measure",help="读图定位、局部放大与尺寸候选，用于新素材建模")
     measurement.add_argument("--source",type=Path,required=True)
     measurement.add_argument("--outdir",type=Path,required=True)
@@ -419,6 +444,7 @@ def main():
     validate.add_argument("--job",type=Path,required=True)
     validate.add_argument("--candidates",type=Path,help="measure 生成的 candidates.json")
     validate.add_argument("--reference",type=Path,help="只读核对校准原图的摘要")
+    validate.add_argument("--side-reference",type=Path)
     read = sub.add_parser("inspect", help="只读测量原图与底部图例候选区，输出像素标尺和复核草稿")
     read.add_argument("--source", type=Path, required=True)
     read.add_argument("--outdir", type=Path, required=True)
@@ -430,6 +456,7 @@ def main():
     replay.add_argument("--bundle", type=Path, required=True)
     replay.add_argument("--outdir", type=Path, required=True, help="原目录之外的新目录")
     replay.add_argument("--reference",type=Path,help="仅蓝图已使用原图标定时，传入同一份原图")
+    replay.add_argument("--side-reference",type=Path)
     replay.add_argument("--font", type=Path, help="原任务自选字体时，提供当前本机核准的字体文件")
     scene = sub.add_parser("validate-scene", help="仅检查三维场景参数，无需 Blender")
     scene.add_argument("--scene", type=Path, required=True)
@@ -471,6 +498,16 @@ def main():
             return 0 if result["status"] in ("generated_pending_review", "inspection_only", "svg_only") else 2
         if a.command == "doctor":
             result = doctor(a.workspace.resolve(), a.blender, a.verify_assets)
+        elif a.command == "audit":
+            from studio_audit import audit
+            result=audit(a)
+            print(json.dumps(result,ensure_ascii=False,indent=2))
+            return 2 if a.strict and result["status"]!="consistent" else 0
+        elif a.command == "print-size":
+            from studio_print import measure as print_sizes
+            result = print_sizes(a)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 2 if a.strict and result["status"] != "within_limits" else 0
         elif a.command == "measure":
             from blueprint_measure import measure,inspect_detail
             from studio import propose
@@ -483,12 +520,17 @@ def main():
                               columns=len(info["columns"]),files=["detail.json"]+(["detail.png"] if a.crop else []))
             else:
                 sample = measure(a.source,a.outdir)
+                from glyph_match import suggest
+                sample["index_pairs"] = suggest(a.source,sample)
                 result = propose(sample,a.outdir)
+        elif a.command == "fit":
+            from studio_fit import fit
+            result=fit(a)
         elif a.command == "validate-blueprint":
-            from studio import read_blueprint,validate_reference,resolve_candidates
+            from studio_fit import read_job,references
             from studio_geometry import compile_scene
-            plan = compile_scene(resolve_candidates(read_blueprint(a.job),a.candidates))
-            result = dict(status="checked",reference=validate_reference(plan,a.reference),**plan.summary())
+            plan = compile_scene(read_job(a.job,a.candidates))
+            result = dict(status="checked",reference=references(plan,a.reference,a.side_reference),**plan.summary())
         elif a.command == "validate-scene":
             from scene_validation import inspect_scene
             result = inspect_scene(read_json(a.scene))
@@ -504,7 +546,7 @@ def main():
             return 0 if result["exact"] else 2
         elif a.command == "replay":
             from figure_replay import replay as repeat
-            result = repeat(a.bundle, a.outdir, a.font, a.reference)
+            result = repeat(a.bundle, a.outdir, a.font, a.reference, a.side_reference)
             print(json.dumps(result, ensure_ascii=False, indent=2))
             return 0 if result["exact"] else 2
         elif a.command == "check" and a.bundle:
@@ -556,7 +598,8 @@ def main():
         print(json.dumps(result, ensure_ascii=False, indent=2))
     except (OSError, ValueError, KeyError, TypeError, OverflowError, ImportError, RecursionError, MemoryError, RuntimeError, subprocess.SubprocessError) as exc:
         parser.error(str(exc))
-    if a.command == "doctor" and a.verify_assets and result["atlas"]["status"] != "verified":
+    if a.command == "doctor" and a.verify_assets and (result["atlas"]["status"] not in ("verified","not_in_edition") or
+            (result["edition"]=="draw" and not result["available"]["studio_cpu"])):
         return 2
     return {"pass": 0, "fail": 1, "pending": 2}[result["status"]] if a.command == "check" else 0
 

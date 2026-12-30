@@ -16,6 +16,8 @@ def compare(bundle, sample):
     check(sample in EXAMPLES, "仅支持 cell、workflow、annotate 三个公开样例")
     path = bundle / "figure.png"
     original = REFERENCE / (sample + ".png")
+    if sample!="annotate" and (REFERENCE.parents[1]/"DRAW-EDITION.json").is_file():
+        raise ValueError("轻量绘图版内置 annotate 比对。cell 与 workflow 基准图随完整包提供，不能以不同底图比较。")
     check(original.is_file(), "缺少公开样例基准 PNG，请确认安装的版本")
     check(path.is_file(), "未找到本次导出的 figure.png")
     return compare_png(original, path, sample)

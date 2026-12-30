@@ -176,6 +176,10 @@ class MeasureTest(unittest.TestCase):
                 self.assertIsNone(data["axis_x"])
                 self.assertIsNone(data["elevation_deg"])
                 self.assertTrue(data["warnings"])
+                self.assertEqual(data["leaders"], [])
+                self.assertEqual(data["legend_blocks"], [])
+                self.assertIsNone(data["leader_review"])
+                self.assertFalse((self.folder/reason/"leader-review.png").exists())
 
     def test_native_rows_columns_and_nearest_neighbour_zoom(self):
         im = Image.new("RGBA", (22, 13), (6, 5, 4, 0))

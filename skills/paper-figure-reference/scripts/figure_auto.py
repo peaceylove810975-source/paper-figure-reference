@@ -25,16 +25,20 @@ def parser(sub):
     source.add_argument("--source", type=Path, help="先只读测量原图，核对语义后提交编辑任务")
     source.add_argument("--job", type=Path, help="保真标注、组合、场景或渲染任务 JSON")
     source.add_argument("--device", help="通用设备三维重绘，接受精确名称或设备 ID")
+    source.add_argument("--resume",type=Path,help="恢复数据检查点。另传原图和新的输出目录")
     p.add_argument("--outdir", type=Path, required=True)
+    p.add_argument("--checkpoint",type=Path,help="在出图前另存只含参数的检查点到新目录")
     p.add_argument("--footer-lines", type=int, help="配合 --source 指定已知的独立图例行数")
     p.add_argument("--view", choices=tuple(STYLES), help="配合 --device 使用")
     renderer = p.add_mutually_exclusive_group()
     renderer.add_argument("--blender", type=Path, help="可信的本机 Blender 程序绝对路径")
-    renderer.add_argument("--no-blender", action="store_true", help="不启动 Blender。新蓝图使用离线三维内核，旧设备库复用核实视图")
+    renderer.add_argument("--no-blender", action="store_true", help="不启动 Blender。新蓝图用离线内核，完整设备库优先用核实视图")
+    p.add_argument("--portable",action="store_true",help="通用设备按随包参数新建 GLB 和图像，轻量版非透明视图默认启用")
     p.add_argument("--model-required", action="store_true", help="需要 Blender 可编辑源文件，禁止回退到只交 GLB 或视图")
     p.add_argument("--draft",action="store_true",help="仅用于新蓝图，快速检查构图及可见性")
     p.add_argument("--candidates",type=Path,help="蓝图可选的 measure 几何候选表")
     p.add_argument("--reference",type=Path,help="蓝图校准用原图，只在本地校验摘要")
+    p.add_argument("--side-reference",type=Path,help="第二张正交侧视原图，配合配对观测文件使用")
     p.add_argument("--threads", type=int)
     p.add_argument("--denoise", choices=("auto","bounded","bilateral","off"), default="auto")
 
@@ -219,9 +223,22 @@ def auto(args):
         raise ValueError("--view 只用于 --device，JSON 任务在文件中设定视角")
     if args.threads is not None and not 1<=args.threads<=1024:
         raise ValueError("--threads 需要 1 至 1024 的整数")
-    specific = getattr(args,"draft",False) or getattr(args,"reference",None) or getattr(args,"candidates",None)
-    if specific and not args.job:
+    specific = (getattr(args,"draft",False) or getattr(args,"reference",None) or
+                getattr(args,"candidates",None) or getattr(args,"side_reference",None))
+    if getattr(args,"resume",None):
+        if args.candidates or args.portable or args.footer_lines is not None:
+            raise ValueError("恢复检查点时不可更换任务类型或重新绑定候选")
+        from studio_resume import restore
+        from studio import generate
+        return generate(args,out,restore(args.resume,args))
+    device_draft=(args.device and getattr(args,"draft",False) and not
+                  any(getattr(args,k,None) for k in ("reference","candidates","side_reference")))
+    if specific and not args.job and not device_draft:
         raise ValueError("--draft 和 --reference 仅用于蓝图任务")
+    if getattr(args,"checkpoint",None) and args.source:
+        raise ValueError("--checkpoint 仅支持蓝图、观测建模和本地参数设备")
+    if getattr(args,"portable",False) and not args.device:
+        raise ValueError("--portable 仅配合 --device 使用")
     if args.device:
         if not args.device.strip():
             raise ValueError("设备名称不能为空")
@@ -232,6 +249,14 @@ def auto(args):
             return need_scene(out,args.device,view,"设备库无精确匹配。未替换为相似装置，也未推断内部构造。")
         if view not in DEFAULT_VIEWS and key not in PRIORITY:
             return need_scene(out,key,view,"该设备没有核对过的扩展视图，未擅自开剖面或更换视角。")
+        from figure import edition
+        if (getattr(args,"portable",False) or getattr(args,"draft",False) or
+            getattr(args,"checkpoint",None) or (edition()=="draw" and view!="transparent")):
+            if view=="transparent":
+                return need_scene(out,key,view,"本地不透明内核不模拟透射。透明视图需 Blender 或完整版核实视图。")
+            from studio import generate
+            from studio_catalog import plan
+            return generate(args,out,plan(key,view))
         return draw(args,out,library_scene(key,view),{"label_ids":[]},template=(key,view))
 
     if args.source:
@@ -248,11 +273,12 @@ def auto(args):
 
     path=args.job.resolve(strict=True)
     job=read_json(path)
-    if isinstance(job,dict) and "blueprint" in job:
-        from studio import generate,read_blueprint,resolve_candidates
-        return generate(args,out,resolve_candidates(read_blueprint(path),args.candidates))
-    if specific:
-        raise ValueError("--draft 和 --reference 仅用于蓝图任务")
+    if isinstance(job,dict) and ("blueprint" in job or "observations" in job):
+        from studio import generate
+        from studio_fit import read_job
+        return generate(args,out,read_job(path,args.candidates))
+    if specific or getattr(args,"checkpoint",None):
+        raise ValueError("--draft、--reference 和 --checkpoint 仅用于蓝图或观测建模任务")
     if not isinstance(job,dict) or sum(k in job for k in ("source","devices","scene","parts"))!=1:
         raise ValueError("需提供单一任务。请分别保存原图编辑、组合或场景 JSON。")
     if "scene" in job:

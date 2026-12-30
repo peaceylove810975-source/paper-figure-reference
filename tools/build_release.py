@@ -1,19 +1,22 @@
-"""Pack one committed Git tree, verify the full ZIP and publish its checksum locally."""
+"""Build and independently verify full and draw ZIPs from a single committed Git tree."""
 import argparse
 import hashlib
 import json
 from pathlib import Path
 import re
-import shutil
 import stat
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import zipfile
 
 from verify_release import Audit, safe_name, PACKAGE_CORE, PACKAGE_FILES, STUDIO_FILES, VERSION
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = "paper-figure-reference"
+sys.path.insert(0, str(ROOT))
+import editions
+
+NAME = editions.NAME
 
 
 def git(*args):
@@ -30,7 +33,8 @@ def entries(commit):
         path = filename.decode("utf-8")
         if path not in PACKAGE_FILES and not path.startswith(("skills/"+NAME+"/","docs/","tools/","tests/")):
             continue
-        if path=="SHA256SUMS.txt" or kind!="blob" or mode not in ("100644","100755") or not safe_name(path):
+        if (path in {"SHA256SUMS.txt", editions.PREFIX + editions.MARKER}
+                or kind!="blob" or mode not in ("100644","100755") or not safe_name(path)):
             raise ValueError(f"refusing invalid Git file: {path}")
         yield (path,digest)
 
@@ -62,9 +66,50 @@ def add(archive, path, data):
     archive.writestr(info,data)
 
 
+def selected(path, edition):
+    return edition == "full" or editions.keep_package(path)
+
+
+def build(release, commit, edition, content):
+    """Write the manifest last, then inspect the archive independently of the source."""
+    path = release / f"{NAME}-v{VERSION}-{edition}.zip"
+    manifest = []
+    with zipfile.ZipFile(path, "x", compresslevel=6) as output:
+        def append(file, data):
+            manifest.append(hashlib.sha256(data).hexdigest() + "  " + file + "\n")
+            add(output, file, data)
+
+        for file, data in content:
+            if not selected(file, edition):
+                raise ValueError("unexpected file outside selected edition")
+            append(file, editions.draw_text(file, data) if edition == "draw" else data)
+        if edition == "draw":
+            append(editions.PREFIX + editions.MARKER, editions.marker(VERSION))
+        add(output, "SHA256SUMS.txt", "".join(manifest).encode())
+
+    result = Audit(edition=edition).run(path)
+    expected = {"manifest": len(manifest), "studio_modules": 1, "studio_legacy_modules": 1, "paired_views": 2,
+                "studio_imports": 0, "studio_sources": 1}
+    expected.update(dict(renders=216, images=712, papers=67664) if edition == "full"
+                    else dict(renders=0, images=0, papers=0))
+    if not result["ok"] or any(result["counts"].get(k) != v for k, v in expected.items()):
+        raise RuntimeError(json.dumps(result, ensure_ascii=False, indent=2))
+    h = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(2**20), b""):
+            h.update(block)
+    checksum = h.hexdigest()
+    (release / (path.name + ".sha256")).write_bytes((checksum + "  " + path.name + "\n").encode("ascii"))
+    result.update(commit=commit, version=VERSION, asset=path.name, size=path.stat().st_size, sha256=checksum)
+    record = "verification.json" if edition == "full" else "verification-draw.json"
+    (release / record).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return result
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--outdir",type=Path,required=True)
+    parser.add_argument("--edition", choices=("both", "full", "draw"), default="both")
     args=parser.parse_args()
     destination=args.outdir.resolve()
     if destination.exists() or destination.is_symlink() or ROOT in destination.parents:
@@ -78,34 +123,26 @@ def main():
     missing = required - {name for name, _ in files}
     if missing:
         parser.error("missing committed release files: " + ", ".join(sorted(missing)))
+    for name in ("editions.py", "tools/build_release.py", "tools/verify_release.py"):
+        local = (ROOT / name).read_bytes().replace(b"\r\n", b"\n")
+        if local != git("show", commit + ":" + name).replace(b"\r\n", b"\n"):
+            parser.error("release tooling differs from the selected commit: " + name)
     destination.parent.mkdir(parents=True,exist_ok=True)
     with TemporaryDirectory(dir=destination.parent,prefix=".figure-pack-") as temp:
         release=Path(temp)/"release"
         release.mkdir()
-        path=release/f"{NAME}-v{version}-full.zip"
-        manifest=[]
-        with zipfile.ZipFile(path, "x", compresslevel=6) as output:
-            for file,data in blobs(files):
-                manifest.append(hashlib.sha256(data).hexdigest()+"  "+file+"\n")
-                add(output,file,data)
-            add(output, "SHA256SUMS.txt", "".join(manifest).encode())
-        result=Audit().run(path)
-        expected = {"manifest":len(manifest), "renders":216, "images":712, "papers":67664,
-                    "studio_modules":1, "studio_imports":0, "studio_sources":1}
-        if not result["ok"] or any(result["counts"].get(k) != v for k,v in expected.items()):
-            raise RuntimeError(json.dumps(result,ensure_ascii=False,indent=2))
-        with path.open("rb") as f:
-            h=hashlib.sha256()
-            for block in iter(lambda:f.read(2**20),b""):
-                h.update(block)
-        checksum=h.hexdigest()
-        (release/(path.name+".sha256")).write_bytes((checksum+"  "+path.name+"\n").encode("ascii"))
-        result.update(commit=commit,version=version,asset=path.name,size=path.stat().st_size,sha256=checksum)
-        (release/"verification.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        kinds = ("draw", "full") if args.edition == "both" else (args.edition,)
+        records = {}
+        for kind in kinds:
+            selected_files = [(name, key) for name, key in files if selected(name, kind)]
+            records[kind] = build(release, commit, kind, blobs(selected_files))
         if destination.exists():
             raise FileExistsError(destination)
         release.rename(destination)
-        print(json.dumps(result,ensure_ascii=False,indent=2))
+        if len(records) == 2:
+            draw = records["draw"]
+            print(f"Verified {draw['asset']} ({draw['size']} bytes), see verification-draw.json", file=sys.stderr)
+        print(json.dumps(records["full"] if "full" in records else records["draw"], ensure_ascii=False, indent=2))
 
 
 if __name__=="__main__":

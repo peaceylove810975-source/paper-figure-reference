@@ -68,13 +68,18 @@ class InstallTests(unittest.TestCase):
             "GROUPS=[('test','pump:Pump')]\nPRIORITY=[]\n", encoding="utf-8")
         (self.entry.parent / "find_figures.py").write_text('print("XRD-04")', encoding="utf-8")
         module = b"\x00asm\x01\x00\x00\x00"
-        for name in install.STUDIO_FILES:
+        baseline = install.SOURCE / install.STUDIO_30
+        legacy = source / install.STUDIO_30
+        legacy.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(baseline, legacy)
+        for name in install.STUDIO_FILES | install.STUDIO_31:
             path = source / name
             path.parent.mkdir(parents=True, exist_ok=True)
             if name == install.STUDIO_WASM:
                 path.write_bytes(module)
             elif name == "scripts/studio_cpu.py":
-                path.write_text(f'WASM_SHA256 = "{install.digest(module)}"\n', encoding="utf-8")
+                path.write_text(f'WASM_SHA256 = "{install.digest(module)}"\n'
+                                f'LEGACY_SHA256 = "{install.STUDIO_30_SHA}"\n', encoding="utf-8")
             else:
                 path.write_text("{}" if name.endswith(".json") else "# fixture", encoding="utf-8")
         (source / "SKILL.md").write_text(f"---\nname: {install.NAME}\ndescription: Test\n---\n", encoding="utf-8")
@@ -129,6 +134,94 @@ class InstallTests(unittest.TestCase):
         self.assertEqual(original, receipt.stat().st_mtime_ns)
         self.assertNotEqual(record["demo"], install.read_json(self.cache / "runtime.json")["demo"])
         self.assertEqual(list(self.dest.iterdir()), [self.target])
+
+    def test_projection_matches_archive_rules_without_removing_drawing_docs(self):
+        import editions
+        links = "[图](原图/0.png) [模板](装置绘图/模板/cutaway.svg) [失效](absent.md)"
+        self.change_source(links)
+        gallery = self.source / "assets/gallery"
+        gallery.mkdir()
+        (gallery / "annotate.png").write_bytes(install.PNG)
+        (gallery / "cell.png").write_bytes(install.PNG)
+        projected = install.inventory(self.source, project_draw=True)
+        self.assertIn("assets/gallery/annotate.png", projected)
+        self.assertNotIn("assets/gallery/cell.png", projected)
+        self.assertNotIn("references/案例索引.jsonl", projected)
+        self.assertNotIn("references/原图/0.png", projected)
+        self.assertIn(install.STUDIO_30, projected)
+        self.assertIn(install.STUDIO_WASM, projected)
+        self.assertEqual(projected[editions.MARKER], install.digest(editions.marker(install.VERSION)))
+        stage = self.root / "draw"
+        key, count = install.prepare(stage, projected, None, project_draw=True)
+        self.assertEqual((key, count), (install.fingerprint(projected), 0))
+        self.assertEqual(install.inventory(stage), projected)
+        text = (stage / "references/guide.md").read_text(encoding="utf8")
+        self.assertEqual(text, "图（仅完整版） [模板](装置绘图/模板/cutaway.svg) [失效](absent.md)")
+
+    def test_draw_upgrades_to_full_and_rollback_restores_edition(self):
+        from editions import MARKER
+        # File movement only. The fixture has no CPU and cannot pass the real drawing self-test.
+        with mock.patch.object(install, "check_draw"), mock.patch.object(install, "verify_demo"):
+            self.run_install("--edition", "draw")
+            draw = install.inventory(self.target)
+            self.assertIn(MARKER, draw)
+            self.assertNotIn("references/案例索引.jsonl", draw)
+            self.assertIn("--upgrade", self.run_install("--edition", "full", ok=False))
+            self.run_install("--edition", "full", "--upgrade")
+            full = install.inventory(self.target)
+            self.assertNotIn(MARKER, full)
+            self.assertIn("references/案例索引.jsonl", full)
+            self.assertIn("禁止", self.run_install("--edition", "draw", "--upgrade", ok=False))
+            self.assertEqual(install.inventory(self.target), full)
+            self.run_install("--rollback")
+            self.assertEqual(install.inventory(self.target), draw)
+
+    def test_draw_marker_does_not_hide_missing_components_or_grant_full(self):
+        from editions import marker, MARKER
+        (self.source / MARKER).write_bytes(marker(install.VERSION))
+        self.assertIn("补齐", self.run_install("--edition", "full", ok=False))
+        self.assertIn("轻量绘图组件", self.run_install(ok=False))
+        self.assertIn("--renders-zip", self.run_install("--renders-zip", self.make_archive(), ok=False))
+        self.assertFalse(self.target.exists())
+
+    def test_real_cpu_requirement_is_fatal_for_an_svg_only_environment(self):
+        log = self.run_install("--require-cpu", ok=False)
+        self.assertIn("CPU", log)
+        self.assertIn("--wheel-dir", log)
+        self.assertIn("--online", log)
+        self.assertFalse(self.target.exists())
+        self.assertFalse((self.cache / "runtime.json").exists())
+        report = next((self.cache / "runs").glob("*/doctor.json"))
+        self.assertTrue(install.read_json(report)["write_readback"])
+
+    def test_unknown_receipt_version_never_downgrades_or_changes_files(self):
+        self.run_install()
+        before = install.inventory(self.target)
+        receipt = self.target / install.RECEIPT
+        info = install.read_json(receipt)
+        for version in ("9.9.9", "1.0.0", "unknown"):
+            with self.subTest(version=version):
+                install.save_json(receipt, {**info, "version": version})
+                self.assertIn("不受此安装器支持", self.run_install("--upgrade", ok=False))
+                self.assertEqual(before, install.inventory(self.target))
+                self.assertEqual(install.read_json(receipt)["version"], version)
+
+    def test_unmanaged_30_rollback_uses_only_the_original_cpu_module(self):
+        shutil.copytree(self.source, self.target)
+        (self.target / install.STUDIO_30).unlink()
+        for name in install.STUDIO_31:
+            (self.target / name).unlink()
+        cpu = self.target / "scripts/studio_cpu.py"
+        cpu.write_text(cpu.read_text(encoding="utf8").splitlines()[0] + "\n", encoding="utf8")
+        old = install.inventory(self.target)
+        with mock.patch.dict(install.PREVIOUS, {install.fingerprint(old): "3.0.0"}):
+            self.assertIn("3.0.0", self.run_install("--upgrade"))
+            self.assertTrue((self.target / install.STUDIO_30).is_file())
+            self.run_install("--rollback")
+            self.assertEqual(old, install.inventory(self.target))
+            result = install.read_json(self.cache / "runtime.json")
+            self.assertEqual(result["version"], "3.0.0")
+            self.assertEqual(result["studio_cpu"], "unavailable")
 
     def test_share_summary_omits_paths_and_free_text(self):
         marker = "personal-directory"
@@ -211,6 +304,11 @@ class InstallTests(unittest.TestCase):
         module.write_bytes(data + b"trailing")
         self.assertIn("SHA-256", self.run_install(ok=False))
         module.write_bytes(data)
+        legacy = self.source / install.STUDIO_30
+        original = legacy.read_bytes()
+        legacy.write_bytes(original + b"trailing")
+        self.assertIn("回放内核", self.run_install(ok=False))
+        legacy.write_bytes(original)
         for name in ("other.wasm", "other.dll", "assets/cpu/unexpected.txt"):
             path = self.source / name
             path.write_bytes(data)
@@ -225,14 +323,21 @@ class InstallTests(unittest.TestCase):
                 "automatic": "pass", "mesh": True, "model": False, "png": True,
                 "metrics": {"triangles": 42}}
         install.save_json(demo / "auto.json", data)
-        for name in ("quality.json", "blueprint.json"):
-            install.save_json(demo / name, {"fixture": True})
+        install.save_json(demo / "blueprint.json", {"fixture": True})
+        key = install.digest(b'{"fixture":true}')
+        install.save_json(demo / "quality.json", {"geometry": {"blueprint_sha256": key, "triangles": 42}})
         for name in ("model.png", "figure.png"):
             (demo / name).write_bytes(install.PNG + struct.pack(">I4sII", 13, b"IHDR", 32, 32))
         (demo / "figure.svg").write_text("<svg><rect/></svg>", encoding="utf-8")
-        binary = bytes(42 * 3 * 4)
+        vertices = struct.pack("<9f", 0, 0, 0, 1, 0, 0, 0, 1, 0)
+        binary = vertices + struct.pack("<III", 0, 1, 2) * 42
         gltf = {"asset": {"version": "2.0"}, "buffers": [{"byteLength": len(binary)}],
-                "meshes": [{"primitives": [{"indices": 0}]}], "accessors": [{"count": 42 * 3}]}
+                "extras": {"blueprint_sha256": key},
+                "meshes": [{"primitives": [{"indices": 0, "attributes": {"POSITION": 1}}]}],
+                "bufferViews": [{"buffer": 0, "byteLength": 42*3*4, "byteOffset": len(vertices)},
+                                {"buffer": 0, "byteLength": len(vertices)}],
+                "accessors": [{"count": 42 * 3, "type": "SCALAR", "componentType": 5125, "bufferView": 0},
+                              {"count": 3, "type": "VEC3", "componentType": 5126, "bufferView": 1}]}
         encoded = json.dumps(gltf).encode("utf8")
         encoded += b" " * (-len(encoded) % 4)
         header = struct.pack("<4sIII4s", b"glTF", 2, 28 + len(encoded) + len(binary), len(encoded), b"JSON")
@@ -260,6 +365,17 @@ class InstallTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "三角形数"):
             check()
         install.save_json(demo / "auto.json", data)
+        glb = demo / "model.glb"
+        valid = glb.read_bytes()
+        glb.write_bytes(valid.replace(key.encode(), b"0"*64))
+        with self.assertRaisesRegex(ValueError, "蓝图摘要"):
+            check()
+        glb.write_bytes(valid[:-len(binary)] + bytes(len(binary)))
+        with self.assertRaisesRegex(ValueError, "面积"):
+            check()
+        glb.write_bytes(valid[:-4] + struct.pack("<I", 3))
+        with self.assertRaisesRegex(ValueError, "顶点范围"):
+            check()
         (demo / "model.glb").write_bytes(b"empty")
         with self.assertRaisesRegex(ValueError, "GLB"):
             check()
@@ -367,12 +483,31 @@ class RoutingTests(unittest.TestCase):
                 personal = home/"dsh-custom"/"skills"/install.NAME
                 self.assertEqual(install.destination("deepseek", None), shared)
                 self.assertEqual(install.destination("auto", None), shared)
-                self.assertEqual(install.destination("codex", None), home/".agents"/"skills"/install.NAME)
+                self.assertEqual(install.destination("codex", None), home/".codex"/"skills"/install.NAME)
                 personal.mkdir(parents=True)
                 self.assertEqual(install.destination("deepseek", None), personal)
                 shared.mkdir(parents=True)
                 with self.assertRaises(ValueError):
                     install.destination("deepseek", None)
+
+    def test_codex_first_install_and_existing_shared(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {}, clear=True), \
+                mock.patch.object(Path, "home", return_value=Path(tmp)):
+            home = Path(tmp).resolve()
+            shared = home / ".agents/skills" / install.NAME
+            os.environ["CODEX_THREAD_ID"] = "test"
+            self.assertEqual(install.destination("auto", None), home/".codex"/"skills"/install.NAME)
+            del os.environ["CODEX_THREAD_ID"]
+            custom = home / "other" / "codex"
+            os.environ["CODEX_HOME"] = str(custom)
+            self.assertEqual(install.destination("auto", None), custom/"skills"/install.NAME)
+            os.environ["DSH_HOME"] = str(home/".dsh")
+            self.assertEqual(install.destination("auto", None), shared)
+            shared.mkdir(parents=True)
+            self.assertEqual(install.destination("codex", None), shared)
+            (custom/"skills"/install.NAME).mkdir(parents=True)
+            with self.assertRaises(ValueError):
+                install.destination("codex", None)
 
     def test_client_roots_and_duplicates(self):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {}, clear=True), \
@@ -380,8 +515,9 @@ class RoutingTests(unittest.TestCase):
             home = Path(tmp).resolve()
             shared = home / ".agents/skills" / install.NAME
             claude = home / ".claude/skills" / install.NAME
-            for name in ("auto", "codex", "deepseek", "opencode"):
+            for name in ("auto", "deepseek", "opencode"):
                 self.assertEqual(install.destination(name, None), shared)
+            self.assertEqual(install.destination("codex", None), home/".codex"/"skills"/install.NAME)
             self.assertEqual(install.destination("claude", None), claude)
             os.environ["CLAUDECODE"] = "1"
             self.assertEqual(install.destination("auto", None), claude)
@@ -468,6 +604,47 @@ class RoutingTests(unittest.TestCase):
                 python = install.runtime(mock.Mock(online=False, wheel_dir=None), cache)
             self.assertIn(old, python.parents)
             execute.assert_not_called()
+
+    def test_rollback_prefers_working_30_cache_without_modifying_it(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(install, "execute") as execute:
+            cache = Path(tmp)
+            old = cache / "venvs" / f"py{sys.version_info.major}{sys.version_info.minor}-3.0.0"
+            old.mkdir(parents=True)
+            (old / "pyvenv.cfg").write_text("home = example\n")
+            args = mock.Mock(online=True, wheel_dir=None)
+            with mock.patch.object(install, "capabilities", return_value=set(install.PACKAGES)) as probe:
+                python = install.runtime(args, cache, "3.0.0")
+            self.assertIn(old, python.parents)
+            self.assertEqual(probe.call_count, 1)
+            execute.assert_not_called()
+
+    def test_interrupted_cache_without_pip_is_repaired_offline(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(install, "execute") as execute, \
+                contextlib.redirect_stdout(io.StringIO()):
+            cache = Path(tmp)
+            tag = f"py{sys.version_info.major}{sys.version_info.minor}-{install.VERSION}"
+            venv = cache / "venvs" / tag
+            python = venv / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+            python.parent.mkdir(parents=True)
+            python.touch()
+            (venv / "pyvenv.cfg").write_text("home = example\n")
+            args = mock.Mock(online=False, wheel_dir=cache)
+            with mock.patch.object(install, "capabilities", side_effect=[set(), set(), set(install.PACKAGES[:2])]):
+                result = install.runtime(args, cache)
+            self.assertEqual(result, python)
+            bootstrap, *pip = execute.call_args_list
+            self.assertEqual(bootstrap.args[0][0], python)
+            self.assertIn("ensurepip", bootstrap.args[0])
+            self.assertEqual(len(pip), 2)
+            for call in pip:
+                self.assertIn("--no-index", call.args[0])
+
+    def test_stale_bootstrap_stops_before_touching_target(self):
+        with mock.patch.object(install, "BOOTSTRAP_VERSION", "3.0.0"), \
+                mock.patch.object(install, "install") as action, contextlib.redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(install.main(["--offline"]), 1)
+            self.assertIn("版本不一致", err.getvalue())
+            action.assert_not_called()
 
     def test_subprocess_timeout_is_finite(self):
         with mock.patch.object(subprocess, "run", side_effect=subprocess.TimeoutExpired("doctor", 2)) as run:

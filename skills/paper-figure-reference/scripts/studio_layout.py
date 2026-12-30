@@ -90,6 +90,44 @@ def closest(mask,part_id,bounds,goal,mode):
     return x+x0,y+y0
 
 
+def endpoint_marker(mask,pid,box,xy,view,spec):
+    """Scale markers to local cross section, not the span of a cutaway.
+
+    Keep very thin targets visible through a hollow ring. A tiny advance
+    along a tube protects its open end. It must stay on the same visible
+    component, and is accounted for in the reported reprojection error.
+    """
+    x,y = xy
+    w,h = mask.size
+    f = max(w,h)*(.032 if w<1.4*h else .0265)
+    x0,y0,x1,y1 = box
+    px = mask.load()
+    # A rim in an orthographic view may occupy an ellipse on the cap.
+    if spec.get("kind")=="tube":
+        side = min(x1-x0,y1-y0)
+        if side<.84*f and max(x1-x0,y1-y0)>1.6*side:
+            vertical = y1-y0 > x1-x0
+            lo,hi,n = (y0,y1,y) if vertical else (x0,x1,x)
+            delta = min(.40*side,.22*f)-min(n-lo,hi-n)
+            step = 1 if n-lo < hi-n else -1
+            for _ in range(max(0,round(min(delta,.117*f)))):
+                a,b = (x,y+step) if vertical else (x+step,y)
+                if not (0<=a<w and 0<=b<h and px[int(a),int(b)]==pid):
+                    break
+                x,y = a,b
+    def extent(dx,dy):
+        for k in range(1,math.ceil(.9*f)+2):
+            a,b = int(x)+k*dx,int(y)+k*dy
+            if not (0<=a<w and 0<=b<h and px[a,b]==pid):
+                return k-1
+        return k
+    width = 1+min(extent(-1,0)+extent(1,0),extent(0,-1)+extent(0,1))
+    thin = width < .32*f
+    radius = (.123*f if thin else max(.091*f,min(.142*f,.214*width)))
+    return x,y,dict(style="ring" if thin else "dot",radius=round(radius,3),
+                    local_span_px=width,shift_px=round(math.dist(xy,(x,y)),3))
+
+
 def collect(scene,mask,view,font):
     pcount = mask.histogram()
     labels,coverage = [],{}
@@ -118,6 +156,9 @@ def collect(scene,mask,view,font):
             u,v = label.get("anchor",[.23 if side=="left" else .77,.48])
             target = x0+(x1-x0)*u,y0+(y1-y0)*v
         x,y = closest(mask,pid,bounds,target,"pin" in label)
+        marker = None
+        if view.get("studio_version"):
+            x,y,marker = endpoint_marker(mask,pid,bounds,(x,y),view,spec)
         if mask.getpixel((int(x),int(y)))!=pid:
             raise ValueError(f"{name} 引线端点不在零件上")
         if "pin" in label:
@@ -125,10 +166,14 @@ def collect(scene,mask,view,font):
             entry.update(reference_pin=label["pin"],pin_error_px=round(dist,3))
             if dist>.047*max(scene.calibration["size_px"]):
                 raise ValueError(f"{name} 锚点距离原图标记 {dist:.1f} px，需核对坐标、深度和遮挡")
+        if marker:
+            entry["marker"] = marker
         text = label["text"].strip()
         lines = wrap(font,text)
         labels.append(dict(part_id=pid,id=name,x=x,y=y,side=side,text=text,lines=lines,
                            number=label.get("number"),length=max(measure_text(font,t) for t in lines)))
+        if marker:
+            labels[-1]["marker"] = marker
     return labels,coverage
 
 
@@ -210,6 +255,67 @@ def steer(row,line,objects,edge,f):
     return goal
 
 
+def separation(lines,f):
+    """Distance of each leader to *other* endpoints, in unscaled SVG units."""
+    near=[]
+    for i,r in enumerate(lines):
+        for j,s in enumerate(lines):
+            if i==j:
+                continue
+            x,y=s["points"][-1]
+            radius=s["marker"]["radius"]
+            required=radius+.242*f
+            gap=math.inf
+            for (a,b),(c,d) in zip(r["points"],r["points"][1:]):
+                u,v=c-a,d-b
+                t=max(0.,min(1.,((x-a)*u+(y-b)*v)/max(1.e-12,u*u+v*v)))
+                gap=min(gap,math.hypot(a+t*u-x,b+t*v-y))
+            if gap<required:
+                near.append((i,j,required-gap))
+    return near
+
+
+def clear_markers(lines,detail,ypad,h,f):
+    """Move rails, keeping every measured endpoint and inset fixed."""
+    initial=list(lines)
+    def cost(rows):
+        near=separation(rows,f)
+        return (len(conflicts(rows)),len(near),sum(gap**2 for _,_,gap in near),
+                sum((r["label_y"]-q["label_y"])**2 for r,q in zip(rows,initial)))
+    for _ in range(min(6,len(lines))):
+        near=separation(lines,f)
+        if not near:
+            break
+        trials=[(cost(lines),lines)]
+        for i in sorted({p[0] for p in near}):
+            row=lines[i]
+            yc=row["label_y"]
+            lo,hi=-ypad,h+ypad
+            obstacles=[(s["label_y"],s["height"]) for j,s in enumerate(lines)
+                       if i!=j and row["side"]==s["side"]]
+            if detail and row["side"]==detail["side"]:
+                obstacles.append((detail["mid"],detail["height"]))
+            for y,height in obstacles:
+                if y<yc:
+                    lo=max(lo,y+.5*height)
+                else:
+                    hi=min(hi,y-.5*height)
+            lo+=row["height"]*.5
+            hi-=row["height"]*.5
+            for k in (.38,-.38,.65,-.65,1.,-1.,1.5,-1.5,2.25,-2.25):
+                y=max(lo,min(hi,yc+k*f))
+                if abs(y-yc)<.03*f:
+                    continue
+                points=[(px,y) for px,_ in row["points"][:2]]+row["points"][2:]
+                candidate=lines[:i]+[dict(row,label_y=y,points=points)]+lines[i+1:]
+                trials.append((cost(candidate),candidate))
+        best=min(trials,key=lambda v:v[0])[1]
+        if best is lines:
+            break
+        lines=best
+    return lines
+
+
 def arrange(rows,detail,w,h,f,objects):
     # Coordinates relative to the model. Preserve the vertical order at every
     # rail. Try a second elbow before rejecting an unavoidable intersection.
@@ -263,6 +369,8 @@ def arrange(rows,detail,w,h,f,objects):
         chosen.extend(placed)
         if has:
             detail["mid"] = mid
+    if chosen and "marker" in chosen[0]:
+        chosen=clear_markers(chosen,detail,ypad,h,f)
     if conflicts(chosen):
         raise ValueError(f"引线交叉 {conflicts(chosen)}，请更换 side 或 anchor，优先保留正确落点")
     return chosen,spaces,ypad
@@ -289,8 +397,27 @@ def draw_callout(row,f):
     points = row["points"]
     x,y = points[0]
     nx,ny = points[-1]
-    out = [f'<g id="callout-{row["id"]}">',polyline(points,"#ffffff",.124*f),
-           polyline(points,BLUE,.058*f),circle(nx,ny,.146*f,BLUE,"#ffffff",.058*f)]
+    marker = row.get("marker")
+    out = [f'<g id="callout-{row["id"]}">']
+    if marker:
+        r = marker["radius"]
+        hollow = marker["style"]=="ring"
+        edge_width = min(.048*f,.43*r)
+        if hollow:
+            # The audited point is the center. Do not draw through the hole.
+            ex,ey = points[-2]
+            length = math.dist((ex,ey),(nx,ny))
+            t = min(.98,r/max(length,1.e-7))
+            points = points[:-1]+[(nx+(ex-nx)*t,ny+(ey-ny)*t)]
+        out.extend([polyline(points,"#ffffff",.108*f),polyline(points,BLUE,.052*f)])
+        if hollow:
+            out.extend([circle(nx,ny,r,"none","#ffffff",.080*f),
+                        circle(nx,ny,r,"none",BLUE,edge_width)])
+        else:
+            out.append(circle(nx,ny,r,BLUE,"#ffffff",edge_width))
+    else:
+        out.extend([polyline(points,"#ffffff",.124*f),
+                    polyline(points,BLUE,.058*f),circle(nx,ny,.146*f,BLUE,"#ffffff",.058*f)])
     if row["number"]:
         x += sign*.82*f
         out.extend([circle(x,y,.595*f,ACCENT,"#ffffff",.045*f),
@@ -345,6 +472,9 @@ def compose(scene,mask,view,image_bytes):
         raise ValueError("可见性掩膜与画布不匹配")
     font = ImageFont.truetype(str(CJK),size=128)
     rows,objects = collect(scene,mask,view,font)
+    if "legend" in scene.job:
+        from studio_numbered import compose_numbered
+        return compose_numbered(scene,rows,objects,view,font,image_bytes,mask)
     w,h = mask.size
     f = max(w,h)*(.032 if w<1.4*h else .0265)
     detail = inset(scene,mask,objects,f,font)
@@ -380,4 +510,7 @@ def compose(scene,mask,view,image_bytes):
                   visible_parts=sum(int(c["visible"]) for c in objects.values()),
                   hidden_parts=[s for s,c in objects.items() if not c["visible"]],
                   objects=objects,labels=placed,crossings=conflicts(placed),detail=detail)
+    if view.get("studio_version"):
+        layout["near_markers"]=[dict(leader=placed[i]["id"],near=placed[j]["id"],
+                                     shortfall_px=round(gap*scl,2)) for i,j,gap in separation(placed,f)]
     return ("\n".join(body)+"\n").encode("utf8"),layout

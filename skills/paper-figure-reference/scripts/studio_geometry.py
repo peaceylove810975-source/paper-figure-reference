@@ -27,7 +27,7 @@ PALETTE = {
     "lens": ("3d8d9a", 7, .16, .22), "signal": ("e25140", 8, .41, .04),
     "matte": ("a7b5bf", 0, .55, .10), "ivory": ("f2ebdc", 0, .52, .01),
 }
-MAX_PARTS = 96
+MAX_PARTS = 112
 MAX_TRIS = 220_000
 IDENT = re.compile(r"[a-zA-Z][a-zA-Z0-9_.-]{0,47}")
 EPS = 1e-8
@@ -209,7 +209,7 @@ def rounded_profile(p, bevel):
             normals.append((dz/m,-dr/m))
     return out,normals
 
-def lathe(mesh,origin,basis,p,opening,bevel,segments,ns=None):
+def lathe(mesh,origin,basis,p,opening,bevel,segments,ns=None,section_line=False):
     if ns is None:
         p,ns = rounded_profile(p,bevel)
     if min(r for r,_ in p)<0:
@@ -239,7 +239,13 @@ def lathe(mesh,origin,basis,p,opening,bevel,segments,ns=None):
             f = (j+1)%len(dirs)
             mesh.quad((ids[i][j],ids[i][f],ids[k][f],ids[k][j]),label,
                       (ni[j],ni[f],nk[f],nk[j]))
-    if gap:
+    if section_line:
+        # Split the existing cut faces. No extra object, floating stroke, new interface
+        # height, z fighting or change to the external volume or top surface.
+        for tag, corners in (("cut",(0,1,2,5)),("edge",(5,2,3,4))):
+            mesh.quad(tuple(ids[i][0] for i in corners),tag)
+            mesh.quad(tuple(ids[i][-1] for i in reversed(corners)),tag)
+    elif gap:
         for a,b,c in ears(p):
             mesh.tri((ids[a][0],ids[b][0],ids[c][0]),"cut")
             mesh.tri((ids[c][-1],ids[b][-1],ids[a][-1]),"cut")
@@ -289,7 +295,7 @@ def prism(mesh,p,z0,z1):
         mesh.tri((base[c],base[b],base[a]),"base")
 
 
-def sweep(mesh,points,r,segments,bend):
+def sweep(mesh,points,r,segments,bend,inner=0):
     if not isinstance(points,list) or not 2<=len(points)<=80:
         raise ValueError("path 需要 2–80 个三维点")
     path = [vector(p,3,"points") for p in points]
@@ -307,12 +313,66 @@ def sweep(mesh,points,r,segments,bend):
         else:
             smooth.append(b)
     smooth.append(path[-1])
+    swept_wall(mesh,smooth,r,inner,segments)
+
+
+def coil(mesh,spec,xy,r,inner,segments):
+    bottom,top=span(spec)
+    turns=number(spec.get("turns"),"turns",.125,64)
+    R=number(spec.get("coil_radius"),"coil_radius",r+.0001)
+    advance=(top-bottom)/turns
+    if turns>=1 and advance<2.01*r:
+        raise ValueError("相邻线圈可能相交，请增大螺距或减小管半径")
+    direction=spec.get("hand","right")
+    if direction not in ("right","left"):
+        raise ValueError("hand 应为 right 或 left")
+    phase=radians(number(spec.get("start_angle",0),"start_angle",-360,360))
+    steps=spec.get("steps_per_turn",48)
+    if type(steps)!=int or not 16<=steps<=192:
+        raise ValueError("steps_per_turn 应为 16–192 的整数")
+    count=math.ceil(steps*turns)
+    if (count+1)*segments*(4 if inner else 2)>MAX_TRIS:
+        raise ValueError("线圈细分过密，请降低 segments 或 steps_per_turn")
+    # Reflect a single tessellation. Rebuilding transport frames in the
+    # opposite direction can change the diagonals of nonplanar wall quads.
+    arc=2*pi*turns
+    path=[]
+    frames=[]
+    for i in range(count+1):
+        t=i/count
+        angle=arc*t
+        path.append((R*cos(angle),R*sin(angle),bottom+t*(top-bottom)))
+        frames.append(((cos(angle),sin(angle),0.),
+                       unit((-R*arc*sin(angle),R*arc*cos(angle),top-bottom))))
+    swept_wall(mesh,path,r,inner,segments,frames)
+    sign=1 if direction=="right" else -1
+    def orient_coil(v):
+        x,y,z=v
+        return (x*cos(phase)-sign*y*sin(phase),x*sin(phase)+sign*y*cos(phase),z)
+    mesh.vertices=[plus((*xy,0),orient_coil(v)) for v in mesh.vertices]
+    mesh.triangles=[(face[::sign],tag,tuple(orient_coil(n) for n in ns[::sign]))
+                    for face,tag,ns in mesh.triangles]
+
+
+def swept_wall(mesh,smooth,r,inner,segments,frames=None):
+    if len(smooth)*segments*(4 if inner else 2)>MAX_TRIS:
+        raise ValueError("路径细分过密，请降低 segments")
     tangents = [unit(sub(b,a)) for a,b in zip(smooth,smooth[1:])]
+    if inner:
+        for j,(a,b,c) in enumerate(zip(smooth,smooth[1:],smooth[2:])):
+            # The local bend radius must clear the outside of a hollow tube.
+            sine=math.sqrt(max(0.,1.-min(1.,dot(tangents[j],tangents[j+1])**2)))
+            if math.dist(a,c)<=2*r*sine:
+                raise ValueError("中空弯管的局部弯曲半径不足，请增大 bend 或增大相邻点间隔")
+    inside=None
     u = frame(tangents[0])[0]
     ring = None
     for i,pos in enumerate(smooth):
-        t = unit(plus(tangents[max(0,i-1)],tangents[min(i,len(tangents)-1)]))
-        u = unit(sub(u,mul(t,dot(t,u))))
+        if frames:
+            u,t=frames[i]
+        else:
+            t = unit(plus(tangents[max(0,i-1)],tangents[min(i,len(tangents)-1)]))
+            u = unit(sub(u,mul(t,dot(t,u))))
         v = cross(t,u)
         normals = [plus(mul(u,cos(q)),mul(v,sin(q))) for q in (2*pi*j/segments for j in range(segments))]
         ids = [mesh.vertex(plus(pos,mul(n,r))) for n in normals]
@@ -321,11 +381,71 @@ def sweep(mesh,points,r,segments,bend):
             for j in range(segments):
                 mesh.quad((pr[j-1],pr[j],ids[j],ids[j-1]),"outer",
                           (pn[j-1],pn[j],normals[j],normals[j-1]))
-        if i==0 or i==len(smooth)-1:
+        if inner:
+            inner_ids=[mesh.vertex(plus(pos,mul(n,inner))) for n in normals]
+            inward=[mul(n,-1.) for n in normals]
+            for j in range(segments):
+                if inside:
+                    pr,pn=inside
+                    mesh.quad((pr[j],pr[j-1],inner_ids[j-1],inner_ids[j]),"inner",
+                              (pn[j],pn[j-1],inward[j-1],inward[j]))
+                if i==0 or i==len(smooth)-1:
+                    face=(inner_ids[j-1],inner_ids[j],ids[j],ids[j-1])
+                    mesh.quad(face if i==0 else face[::-1],"base" if i==0 else "top")
+            inside=inner_ids,inward
+        elif i==0 or i==len(smooth)-1:
             cap = mesh.vertex(pos)
             for j in range(segments):
                 mesh.tri((cap,ids[j],ids[j-1]) if i==0 else (cap,ids[j-1],ids[j]),"base" if i==0 else "top")
         ring = ids,normals
+
+
+def tank(mesh,spec):
+    """Flat-bottom rectangular vessel. Weld exposed cells across the rim."""
+    center=vector(spec.get("center"),3,"center")
+    w,d,h=vector(spec.get("size"),3,"size")
+    wall=number(spec.get("wall"),"wall",.0001,.5*min(w,d)-.0001)
+    floor=number(spec.get("floor"),"floor",.0001,h-.0001)
+    angle=radians(number(spec.get("yaw",0),"yaw",-360,360))
+    cut=spec.get("cut_front",False)
+    if type(cut)!=bool:
+        raise ValueError("cut_front 应为布尔值")
+    X=[-w*.5,-w*.5+wall,w*.5-wall,w*.5]
+    Y=[-d*.5,-d*.5+wall,d*.5-wall,d*.5]
+    Z=[-h*.5,-h*.5+floor,h*.5]
+    if cut:
+        Y[1]=0
+    def solid(x,y,z):
+        return (0<=x<3 and int(cut)<=y<3 and 0<=z<2 and
+                (z==0 or x!=1 or y!=1))
+    def vertex(x,y,z):
+        a,b=X[x],Y[y]
+        return mesh.vertex(plus(center,(a*cos(angle)-b*sin(angle),
+                                        a*sin(angle)+b*cos(angle),Z[z])))
+    for x in range(3):
+        for y in range(int(cut),3):
+            for z in range(2):
+                if not solid(x,y,z):
+                    continue
+                for axis in range(3):
+                    for delta in (-1,1):
+                        cell=[x,y,z]
+                        cell[axis]+=delta
+                        if solid(*cell):
+                            continue
+                        tag="inner" if cell==[1,1,1] else "outer"
+                        if axis==2:
+                            tag="base" if delta==-1 else ("inner" if z==0 else "top")
+                        if axis==1 and cut and y==1 and delta==-1:
+                            tag="cut"
+                        face=[]
+                        for u,v in ((0,0),(1,0),(1,1),(0,1)):
+                            coord=[x,y,z]
+                            coord[axis]+=int(delta==1)
+                            coord[(axis+1)%3]+=u
+                            coord[(axis+2)%3]+=v
+                            face.append(vertex(*coord))
+                        mesh.quad(face if delta==1 else face[::-1],tag)
 
 
 @dataclass
@@ -361,7 +481,7 @@ def camera(job):
 def calibration(job,cam):
     if "reference" not in job:
         return None
-    info = keys(job["reference"],"axis_x origin_y size_px source_sha256","reference")
+    info = keys(job["reference"],"axis_x origin_y size_px source_sha256 scale","reference")
     w,h = vector(info.get("size_px"),2,"size_px")
     if cam.azimuth!=0 or min(w,h)<8 or max(w,h)>60000 or not (w.is_integer() and h.is_integer()):
         raise ValueError("图面校准要求正面投影 azimuth=0 及有效的原图像素尺寸")
@@ -369,7 +489,18 @@ def calibration(job,cam):
         raise ValueError("校准图请填写 measure 返回的 source_sha256")
     cx = number(info.get("axis_x"),"axis_x",0,w)
     base = number(info.get("origin_y"),"origin_y",0,h)
-    return dict(axis_x=cx,origin_y=base,size_px=[int(w),int(h)],source_sha256=info["source_sha256"])
+    if not isinstance(info["source_sha256"],str):
+        raise ValueError("原图摘要必须是小写十六进制文本")
+    cal = dict(axis_x=cx,origin_y=base,size_px=[int(w),int(h)],source_sha256=info["source_sha256"])
+    if "scale" in info:
+        scale=keys(info["scale"],"a b mm evidence","reference.scale")
+        a,b=(vector(scale.get(k),2,"比例尺端点") for k in ("a","b"))
+        if not all(0<=x<w and 0<=y<h for x,y in (a,b)) or abs(a[1]-b[1])>.5 or abs(a[0]-b[0])<5:
+            raise ValueError("比例尺必须是图内至少 5 像素的已知水平长度，不能以透视斜边标定")
+        mm=number(scale.get("mm"),"scale.mm",1.e-6)
+        cal.update(scale=dict(a=list(a),b=list(b),mm=mm,evidence=string(scale.get("evidence"),"scale.evidence",400)),
+                   mm_per_unit=mm/abs(b[0]-a[0]))
+    return cal
 
 
 def calibrate(spec,cal,cam):
@@ -399,9 +530,13 @@ COMMON = "id kind material surfaces label "
 ROT = "xy z start end radius trace opening segments bevel "
 TYPES = {
     "cylinder": ROT, "tube": ROT+"inner ", "vessel": ROT+"inner floor ",
-    "liquid": ROT+"meniscus ", "profile": "xy profile opening segments bevel",
+    "liquid": ROT+"meniscus edge_width ", "profile": "xy profile opening segments bevel",
     "sphere": "center radius segments opening", "box":"center size yaw bevel",
     "prism": "points z", "path":"points radius segments bend",
+    "mesh":"vertices faces smooth",
+    "component":"device style component geometry_sha256 stretch translate smooth",
+    "pipe":"points radius inner segments bend", "tank":"center size floor wall cut_front yaw",
+    "helix":"xy z radius inner coil_radius turns hand start_angle steps_per_turn segments",
 }
 
 
@@ -423,13 +558,19 @@ def build_part(raw,cal,cam,global_opening):
     opening = global_opening if op=="section" else number(op,"opening",0,290)
     if 0 < opening < 1:
         raise ValueError("opening 用角度表示，剖开时至少 1°")
-    count = spec.get("segments",32 if kind=="path" else (88 if kind=="sphere" else 128))
+    count = spec.get("segments",32 if kind in ("path","pipe","helix") else (88 if kind=="sphere" else 128))
     if type(count)!=int or not 12<=count<=256:
         raise ValueError("segments 需要 12–256 的整数")
     r = number(spec.get("radius",None if "radius" in TYPES[kind] else 1),"radius",.0001)
     xy = vector(spec.get("xy",[0,0]),2,"xy")
     origin,axes = (*xy,0.),frame((0.,0.,1.))
-    if kind=="sphere":
+    if kind=="mesh":
+        from studio_catalog import surface
+        surface(mesh,spec.get("vertices"),spec.get("faces"),external=True,degrees=spec.get("smooth",0))
+    elif kind=="component":
+        from studio_catalog import component
+        component(mesh,spec)
+    elif kind=="sphere":
         center = vector(spec.get("center"),3,"center")
         n = max(12,count//2)
         ns = [(cos(a),sin(a)) for a in (pi*(k/n-.5) for k in range(n+1))]
@@ -441,8 +582,14 @@ def build_part(raw,cal,cam,global_opening):
                number(spec.get("bevel",.045*min(size)),"bevel",0))
     elif kind=="prism":
         prism(mesh,polygon(spec.get("points"),"points"),*span(spec))
-    elif kind=="path":
-        sweep(mesh,spec.get("points"),r,count,number(spec.get("bend",r*3),"bend",0))
+    elif kind=="tank":
+        tank(mesh,spec)
+    elif kind in ("path","pipe","helix"):
+        inner=number(spec.get("inner"),"inner",.0001,r-.0001) if "inner" in spec or kind=="pipe" else 0
+        if kind=="helix":
+            coil(mesh,spec,xy,r,inner,count)
+        else:
+            sweep(mesh,spec.get("points"),r,count,number(spec.get("bend",r*3),"bend",0),inner)
     elif kind=="profile":
         lathe(mesh,origin,axes,polygon(spec.get("profile"),"profile"),opening,
               number(spec.get("bevel",0),"bevel",0),count)
@@ -477,7 +624,13 @@ def build_part(raw,cal,cam,global_opening):
         else:
             shape = [(0.,low),(r,low),(r,high),(0.,high)]
         bevel = number(spec.get("bevel",0 if kind=="liquid" else min(.026*r,.085*thickness)),"bevel",0)
-        lathe(mesh,origin,axes,shape,opening,bevel,count)
+        line = "edge_width" in spec
+        if line:
+            width = number(spec["edge_width"],"edge_width",.00001,.12*thickness)
+            if not opening or m or bevel:
+                raise ValueError("edge_width 只适用于剖开的平液面，请设置 meniscus=0 和 bevel=0")
+            shape = [(0.,low),(r,low),(r,high-width),(r,high),(0.,high),(0.,high-width)]
+        lathe(mesh,origin,axes,shape,opening,bevel,count,section_line=line)
     spec["opening_deg"] = opening
     return mesh.check()
 
@@ -501,7 +654,7 @@ def material(value):
 def finishes(mesh):
     spec = mesh.spec
     base = material(spec.get("material","liquid" if spec["kind"]=="liquid" else "matte"))
-    styles = keys(spec.get("surfaces",{}),"inner outer top cut base","surfaces")
+    styles = keys(spec.get("surfaces",{}),"inner outer top cut base edge","surfaces")
     tags = sorted(set(t for idx,t,n in mesh.triangles))
     if set(styles)-set(tags):
         raise ValueError(f"{spec['id']} 指定的表面不存在，可用 {tags}")
@@ -509,6 +662,8 @@ def finishes(mesh):
         rgb,family,rough,metal = base
         if tag in styles:
             rgb,family,rough,metal = material(styles[tag])
+        elif tag=="edge":
+            rgb,family,rough,metal = material(dict(finish="signal",color="#383D41",roughness=.84,metallic=0))
         elif family==4:
             k = dict(inner=.76,top=1.19,cut=.91,base=.82,outer=1.)[tag]
             rgb = tuple(min(1,c*k) for c in rgb)
@@ -624,7 +779,15 @@ class Scene:
 
 
 def compile_scene(job):
-    keys(job,"blueprint unit evidence assumptions reference view opening parts relations detail language","blueprint")
+    keys(job,"blueprint unit evidence assumptions reference view opening parts relations detail language reconstruction lighting legend","blueprint")
+    if "lighting" in job:
+        rig=keys(job["lighting"],"mirror balance","lighting")
+        if type(rig.get("mirror",False))!=bool:
+            raise ValueError("lighting.mirror 应为布尔值")
+        number(rig.get("balance",0),"lighting.balance",-.5,.5)
+    if "reconstruction" in job:
+        from studio_fit import verify_solution
+        verify_solution(job)
     if type(job.get("blueprint"))!=int or job["blueprint"]!=1:
         raise ValueError("blueprint 格式版本须为整数 1")
     if job.get("unit") not in ("relative","mm"):
@@ -667,8 +830,13 @@ def compile_scene(job):
         total += len(mesh.triangles)
         if total > MAX_TRIS:
             raise ValueError(f"三角面数超过 {MAX_TRIS}，请降低小零件的 segments")
+    if sum(map(len,styles))>512:
+        raise ValueError("材质表面数量超过 512，请拆分组件")
     if labels>24:
         raise ValueError("单图引线最多 24 条。请按子组件拆图")
+    if "legend" in job:
+        from studio_numbered import validate
+        validate(job,cal,labels,nums)
     if "detail" in job:
         d = keys(job["detail"],"part at width title side","detail")
         if string(d.get("part"),"detail.part") not in by_id:

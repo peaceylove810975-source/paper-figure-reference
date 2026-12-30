@@ -130,6 +130,8 @@ def main():
     literature.add_arguments(parser)
     args = parser.parse_args()
     root = args.library.resolve()
+    if root==LIBRARY.resolve() and (root.parent/"DRAW-EDITION.json").is_file():
+        parser.error("当前为 draw 轻量绘图版，未附离线文献库。请用 get_skill.py --edition full --upgrade 补齐，或指定完整库 --library。")
     try:
         scope = literature.Scope(root, args)
         if scope.summary():

@@ -22,13 +22,17 @@ from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlsplit
 
 NAME = "paper-figure-reference"
-VERSION = "3.0.0"
+VERSION = "3.1.0"
 RECEIPT = ".paper-figure-install.json"
+DRAW_MARKER = "DRAW-EDITION.json"
+DRAW_LIMIT = 15_000_000
 LIBRARY = "references/案例索引.jsonl"
 COLLECTION = "references/学科文献/"
 COLLECTION_SHA = "8b26b464c5003a69dc6777e6158b0443352a34cc44a2f997f44607ed394b5433"
 RENDERS = "assets/renders/"
 STUDIO_WASM = "assets/cpu/studio.wasm"
+STUDIO_30 = "assets/cpu/studio-3.0.wasm"
+STUDIO_30_SHA = "1d75b19745c476f4fe88873c8e5d5d93b89fc15b017341a1251350441bcff8ba"
 STUDIO_CODE = "scripts/studio_cpu.py"
 STUDIO_SOURCE = "tools/studio.c"
 BLUEPRINT = re.compile(r"examples/blueprints/[a-z0-9][a-z0-9_-]*\.json")
@@ -37,7 +41,16 @@ STUDIO_FILES = {
     "scripts/studio_geometry.py", "scripts/studio_layout.py", "scripts/studio_glb.py", "scripts/studio_blender.py",
     "examples/blueprints/optical.json", "examples/blueprints/cutaway.json",
 }
-PACKAGE_CORE = {"VERSION", "install.py", "get_skill.py", "requirements.txt",
+STUDIO_31 = {
+    "scripts/glyph_match.py", "scripts/leader_measure.py", "scripts/studio_audit.py", "scripts/studio_foreground.py",
+    "scripts/studio_catalog.py", "scripts/studio_fit.py", "scripts/studio_resume.py", "scripts/studio_bands.py",
+    "scripts/studio_numbered.py", "scripts/studio_print.py",
+}
+DRAW_EXAMPLES = {
+    "examples/paired/front.png", "examples/paired/side.png", "examples/paired/observations.json",
+    "examples/flow/coil.json",
+}
+PACKAGE_CORE = {"VERSION", "install.py", "get_skill.py", "editions.py", "requirements.txt",
                 STUDIO_SOURCE, "tools/build_studio.py", "tools/verify_release.py", "tools/build_release.py"}
 BASE_VIEWS = ("standard", "side", "isometric")
 EXTRA_VIEWS = ("section", "transparent", "exploded")
@@ -61,8 +74,11 @@ REQUIRED = {
     "SKILL.md", "agents/openai.yaml", LIBRARY, "references/README.md",
     "references/成稿核验.md", "references/专题索引.json", "references/期刊索引.md",
     "references/装置绘图/README.md", "assets/fonts/LICENSE", "examples/compose-job.json",
-} | set(PUBLIC_BINARIES) | STUDIO_FILES
+} | set(PUBLIC_BINARIES) | STUDIO_FILES | STUDIO_31 | DRAW_EXAMPLES
 REQUIRED.update({
+    STUDIO_30,
+    "examples/annotate-job.json", "examples/annotate-source.png", "assets/gallery/annotate.png",
+    "references/三维重建.md", "references/建模与验收.md", "references/same-canvas-edit.md",
     "scripts/figure.py", "scripts/find_figures.py", "scripts/literature.py",
     COLLECTION + "目录.json", COLLECTION + "主图索引.jsonl", COLLECTION + "README.md", "scripts/device_catalog.py",
     "scripts/device_geometry.py", "scripts/device_library.py", "scripts/device_materials.py",
@@ -74,20 +90,37 @@ REQUIRED.update({
     "scripts/figure_auto.py", "scripts/figure_view.py", "scripts/figure_workflow.py",
     "examples/new-stage/draw.json", "examples/new-stage/scene.json", "references/自动出图与新装置.md",
 })
+# A separate, explicit contract. A missing file never changes a full package into draw.
+FULL_ONLY = {
+    LIBRARY, "references/专题索引.json", "references/专题选图.md", "references/期刊索引.md",
+    "references/装置绘图/设备图谱.png", "examples/new-stage/scene.view.json",
+    "examples/new-stage/scene.view.png", "references/装置绘图/模板/plate-cell.blend",
+}
+FULL_FOLDERS = (RENDERS, COLLECTION, "references/原图/", "references/图形分类/",
+                "examples/device-library/", "assets/gallery/")
+
+
+def only_full(path):
+    return (path in FULL_ONLY or (path.startswith(FULL_FOLDERS) and path != "assets/gallery/annotate.png")
+            or (path.startswith("tests/") and path != "tests/test_studio.py")
+            or (path.startswith("references/装置绘图/模板/") and path.endswith((".png", ".blend"))))
+
+
+DRAW_REQUIRED = {name for name in REQUIRED if not only_full(name)} | {DRAW_MARKER, "tests/test_studio.py"}
 REFERENCE_ART = {"references/装置绘图/设备图谱.png", "references/装置绘图/设备图谱.svg"} | {
     "references/装置绘图/模板/" + name for name in (
         "assembled.png", "cutaway.png", "exploded.png", "isometric.png", "loop.png",
         "transparent.png", "cutaway.svg", "isometric.svg", "loop.svg",
     )
 }
-EXAMPLES = {"examples/" + name for name in (
+EXAMPLES = DRAW_EXAMPLES | {"examples/" + name for name in (
     "compose-job.json", "detail-panel.json", "make_edit_example.py", "overlay.json",
     "render-job.json", "review-example.json", "science-scene.json", "device-library/atlas-60.png",
     "annotate-job.json", "annotate-source.png", "compose-cell.json",
     "new-stage/draw.json", "new-stage/scene.json",
 )} | {"assets/gallery/" + name for name in (
     "cell.png", "workflow.png", "annotate.png", "devices.jpg", "views.jpg", "compare.png",
-    "optical.png", "cutaway.png",
+    "optical.png", "cutaway.png", "paired.png", "coil.png",
 )}
 TEXT = {".md", ".txt", ".json", ".jsonl", ".py", ".yaml", ".yml", ".svg", ".csv", ".tsv", ".c"}
 ALLOWED = {
@@ -97,7 +130,7 @@ ALLOWED = {
     "assets/fonts": {".txt", ".md", ".json"},
     "assets/renders": {".png", ".json"},
 }
-PACKAGE_FILES = {"README.md", "CHANGELOG.md", "VERSION", "install.py", "get_skill.py", "requirements.txt",
+PACKAGE_FILES = {"README.md", "CHANGELOG.md", "VERSION", "install.py", "get_skill.py", "editions.py", "requirements.txt",
                  "SHA256SUMS.txt", "LICENSE", "LICENSE.md", "LICENSE.txt"}
 PRIVATE = re.compile(
     r"(?i)(?:\b[a-z]:[\\/]+(?:users|documents and settings|[^\\/\s<>]{2,})[\\/]"
@@ -230,10 +263,17 @@ def check_png(data, width, height):
         elif tag == b"IEND":
             require(size == 0 and end + 4 == len(data) and payload, "invalid PNG ending")
             decoder = zlib.decompressobj()
-            pixels = decoder.decompress(payload, stride * height + 1)
-            require(decoder.eof and not decoder.unused_data and len(pixels) == stride * height,
-                    "invalid PNG pixel stream")
-            require(max(pixels[::stride]) <= 4, "invalid PNG row filter")
+            # Verify large images without allocating a second, uncompressed image.
+            decoded = 0
+            while not decoder.eof:
+                block = decoder.decompress(payload, 256 * 1024)
+                payload = decoder.unconsumed_tail
+                require((block or decoder.eof) and decoded + len(block) <= stride * height,
+                        "invalid PNG pixel stream")
+                first = (-decoded) % stride
+                require(max(block[first::stride], default=0) <= 4, "invalid PNG row filter")
+                decoded += len(block)
+            require(not decoder.unused_data and decoded == stride * height, "invalid PNG pixel stream")
             return
         offset = end + 4
     raise ValueError("missing PNG end")
@@ -260,8 +300,10 @@ def catalog(code):
 
 
 class Audit:
-    def __init__(self, source_only=False):
+    def __init__(self, source_only=False, *, edition=None):
         self.source_only = source_only
+        self.expected_edition = edition
+        self.edition = None
         self.archive = None
         self.members = {}
         self.errors = []
@@ -350,6 +392,13 @@ class Audit:
         self.files = {n[len(self.prefix):] for n in self.members if n.startswith(self.prefix)}
         self.staged = bool(self.archive) or "SHA256SUMS.txt" in self.members
         self.counts["files"] = len(self.members)
+        self.edition = "draw" if DRAW_MARKER in self.files else "full"
+        require(self.expected_edition in (None, self.edition), "selected edition does not match package")
+        if self.archive:
+            label = re.fullmatch(re.escape(f"{NAME}-v{VERSION}-") + r"(full|draw)\.zip", root.name)
+            require(not label or label[1] == self.edition, "ZIP filename does not match edition")
+        if self.edition == "draw" and self.archive:
+            require(root.stat().st_size < DRAW_LIMIT, "draw ZIP exceeds the 15 MB budget")
 
     def read(self, name):
         item = self.members[name]
@@ -357,14 +406,28 @@ class Audit:
 
     def digest(self, name):
         if name not in self.digests:
-            self.digests[name] = sha(self.read(name))
+            item = self.members[name]
+            stream = self.archive.open(item) if self.archive else item.open("rb")
+            result = hashlib.sha256()
+            with stream:
+                for chunk in iter(lambda: stream.read(256 * 1024), b""):
+                    result.update(chunk)
+            self.digests[name] = result.hexdigest()
         return self.digests[name]
 
     def skill_text(self, name):
         return self.texts[self.prefix + name]
 
     def inspect(self):
-        for rel in sorted((REQUIRED | REFERENCE_ART) - self.files):
+        if self.edition == "draw":
+            required = DRAW_REQUIRED | {p for p in REFERENCE_ART if not only_full(p)}
+            for rel in sorted(filter(only_full, self.files)):
+                self.problem(rel, "full-only resource in draw edition")
+            if self.prefix and self.staged and "docs/轻量安装.md" not in self.members:
+                self.problem("docs/轻量安装.md", "missing drawing edition guide")
+        else:
+            required = REQUIRED | REFERENCE_ART
+        for rel in sorted(required - self.files):
             self.problem(rel, "missing required file")
         for rel, digest in PUBLIC_BINARIES.items():
             if rel in self.files and self.digest(self.prefix + rel) != digest:
@@ -377,7 +440,7 @@ class Audit:
             elif rel is not None:
                 group = "/".join(rel.split("/")[:2]) if rel.startswith("assets/") else rel.split("/")[0]
                 allowed = (rel in PUBLIC_BINARIES or rel in REFERENCE_ART or rel in EXAMPLES
-                           or rel == STUDIO_WASM
+                           or rel in (STUDIO_WASM, STUDIO_30, DRAW_MARKER)
                            or BLUEPRINT.fullmatch(rel)
                            or re.fullmatch(r"scripts/[A-Za-z0-9_]+\.py", rel)
                            or re.fullmatch(r"references/学科文献/原图/L[123]\d-\d{2,3}\.(?:jpg|png)", rel)
@@ -394,7 +457,8 @@ class Audit:
             if (not allowed or (rel != RECEIPT and DISALLOWED.search(name)) or PRIVATE.search(name)):
                 self.problem(name, "unexpected file or private filename")
                 continue
-            if rel in EXAMPLES and ext == ".png" and not self.read(name).startswith(b"\x89PNG\r\n\x1a\n"):
+            if (rel and (rel in EXAMPLES or rel.startswith("examples/")) and ext == ".png"
+                    and not self.read(name).startswith(b"\x89PNG\r\n\x1a\n")):
                 self.problem(name, "invalid example PNG signature")
             if ext not in TEXT and not name.endswith(("LICENSE", "VERSION")):
                 continue
@@ -414,6 +478,9 @@ class Audit:
                     self.normalized[name] = sha(data.replace(b"\r\n", b"\n"))
                 if ext == ".json":
                     entry = parse_json(text)
+                    if rel == DRAW_MARKER:
+                        require(entry == {"name": NAME, "schema": 1, "version": VERSION, "edition": "draw"}
+                                and type(entry["schema"]) is int, "invalid edition marker")
                     if rel == RECEIPT:
                         require(isinstance(entry, dict) and set(entry) == {"name", "version", "fingerprint"}
                                 and entry["name"] == NAME and isinstance(entry["version"], str)
@@ -445,7 +512,13 @@ class Audit:
         require(self.digest(binary) == pins["WASM_SHA256"], "WebAssembly checksum mismatch")
         check_wasm(self.read(binary))
         self.counts.update(studio_modules=1, studio_imports=0)
-        jobs = [n for n in self.files if BLUEPRINT.fullmatch(n)]
+        if STUDIO_30 in self.files:
+            legacy = self.prefix + STUDIO_30
+            old_pin = constants(self.skill_text(STUDIO_CODE), {"LEGACY_SHA256"})["LEGACY_SHA256"]
+            require(self.digest(legacy) == old_pin == STUDIO_30_SHA, "legacy WebAssembly checksum mismatch")
+            check_wasm(self.read(legacy))
+            self.counts["studio_legacy_modules"] = 1
+        jobs = [n for n in self.files if BLUEPRINT.fullmatch(n) or n == "examples/flow/coil.json"]
         require(jobs, "missing 3D blueprint")
         for name in jobs:
             job = parse_json(self.skill_text(name))
@@ -468,6 +541,25 @@ class Audit:
                     and all(any(row.startswith(key + "==") for row in dependencies)
                             for key in ("Pillow", "resvg-py")), "missing or unpinned image or CPU runtime")
 
+    def paired(self):
+        """Bind each observed projection to its own PNG without executing any drawing code."""
+        record = parse_json(self.skill_text("examples/paired/observations.json"))
+        require(type(record.get("observations")) is int and record["observations"] == 1
+                and isinstance(record.get("parts"), list) and record["parts"],
+                "invalid paired observations")
+        seen = set()
+        for view, point in (("front", record["reference"]), ("side", record["side"]["reference"])):
+            payload = self.read(self.prefix + f"examples/paired/{view}.png")
+            digest = sha(payload)
+            require(digest == point["source_sha256"] and digest not in seen,
+                    "paired view image checksum mismatch")
+            size = point["size_px"]
+            require(isinstance(size, list) and len(size) == 2 and all(type(i) is int and i > 0 for i in size)
+                    and len(payload) >= 33 and payload[:16] == b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR"
+                    and struct.unpack_from(">II", payload, 16) == tuple(size), "paired view dimensions mismatch")
+            seen.add(digest)
+        self.counts["paired_views"] = len(seen)
+
     def manifest(self):
         if RECEIPT in self.files and not self.staged:
             # Independently reproduce install.py's inventory, including Windows newline rules.
@@ -481,7 +573,7 @@ class Audit:
             self.counts["receipt"] = len(files)
         name = "SHA256SUMS.txt"
         if name not in self.members:
-            require(not (self.archive and self.prefix), "full release ZIP is missing SHA256SUMS.txt")
+            require(not (self.archive and self.prefix), "release ZIP is missing SHA256SUMS.txt")
             return
         entries = {}
         for line in self.texts[name].splitlines():
@@ -724,6 +816,9 @@ class Audit:
         ids, priority = catalog(self.skill_text("scripts/device_catalog.py"))
         self.counts["devices"] = len(ids)
         self.counts["priority"] = len(priority)
+        if self.edition == "draw":
+            self.counts["papers"] = 0
+            return
         expected = set()
         missing = []
         for device in ids:
@@ -752,7 +847,8 @@ class Audit:
         try:
             self.index(root)
             self.inspect()
-            for action in (self.studio, self.references, self.literature, self.renders, self.manifest):
+            library = (self.references, self.literature) if self.edition == "full" else ()
+            for action in (self.studio, self.paired, *library, self.renders, self.manifest):
                 try:
                     action()
                 except (ValueError, KeyError, TypeError, SyntaxError, AttributeError, IndexError) as exc:
@@ -765,7 +861,7 @@ class Audit:
             if self.archive:
                 self.archive.close()
         return {
-            "ok": not self.errors, "mode": "source-only" if self.source_only else "release",
+            "ok": not self.errors, "mode": "source-only" if self.source_only else "release", "edition": self.edition,
             "counts": dict(self.counts), "licences": dict(self.licences), "errors": self.errors,
         }
 
@@ -775,13 +871,14 @@ def main(argv=None):
     cli.add_argument("root", type=Path, help="installed skill, repository, release directory or ZIP")
     cli.add_argument("--source-only", action="store_true",
                      help="allow absent generated assets in source, still check any included render pairs")
+    cli.add_argument("--edition", choices=("draw", "full"), help="require this package edition")
     cli.add_argument("--json", action="store_true", help="machine-readable result on stdout")
     args = cli.parse_args(argv)
-    result = Audit(args.source_only).run(args.root)
+    result = Audit(args.source_only, edition=args.edition).run(args.root)
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
-        print(("PASS" if result["ok"] else "FAIL"), result["mode"],
+        print(("PASS" if result["ok"] else "FAIL"), result["mode"], result["edition"],
               *[f"{k}={v}" for k, v in result["counts"].items()])
         for err in result["errors"][:30]:
             print("-", err)

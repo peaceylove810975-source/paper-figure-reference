@@ -57,6 +57,70 @@ class BootstrapTests(unittest.TestCase):
         self.assertNotIn("--online", command)
         self.assertEqual(command[command.index("--client") + 1], "opencode")
         self.assertEqual(command[command.index("--wheel-dir") + 1], str(wheels))
+        self.assertEqual(command[command.index("--edition") + 1], "full")
+
+    def test_draw_uses_matching_checksum_verifier_and_installer(self):
+        archive = entry.ASSETS["draw"]
+        checksum = ("c" * 64 + "  " + archive + "\n").encode()
+        with patch.object(entry, "request", return_value=Response(checksum)) as request:
+            self.assertEqual(entry.checksums("draw"), "c" * 64)
+            self.assertEqual(request.call_args.args, (entry.BASE + archive + ".sha256",))
+        with patch.object(entry, "request", return_value=Response(checksum)):
+            with self.assertRaises(ValueError):
+                entry.checksums("full")
+        root = self.base / entry.NAME
+        argv = ["get_skill.py", "--edition", "draw", "--online", "--dest", str(self.base / "skills")]
+        with patch.object(sys, "argv", argv), patch.object(entry, "checksums", return_value="c"*64), \
+                patch.object(entry, "download") as fetch, patch.object(entry, "extract", return_value=root), \
+                patch.object(entry.subprocess, "run", return_value=subprocess.CompletedProcess([], 0)) as run:
+            self.assertEqual(entry.main(), 0)
+        self.assertEqual(fetch.call_args.args[0].name, archive)
+        self.assertEqual(fetch.call_args.kwargs["edition"], "draw")
+        verifier, installer = run.call_args_list
+        for call in (verifier, installer):
+            command = call.args[0]
+            self.assertEqual(command[command.index("--edition") + 1], "draw")
+        self.assertIn("--online", installer.args[0])
+        self.assertIn("--require-cpu", installer.args[0])
+
+    def test_draw_upgrade_automatically_preserves_full_only_when_requested(self):
+        dest = self.base / "skills"
+        target = dest / entry.NAME
+        (target / "references").mkdir(parents=True)
+        (target / "SKILL.md").touch()
+        (target / "references/案例索引.jsonl").touch()
+        args = entry.argparse.Namespace(dest=dest, client="auto", edition="draw", upgrade=False)
+        with self.assertRaisesRegex(ValueError, "--upgrade"):
+            entry.choose_edition(args)
+        args.upgrade = True
+        self.assertEqual(entry.choose_edition(args), "full")
+        (target / "references/案例索引.jsonl").unlink()
+        (target / "DRAW-EDITION.json").touch()
+        self.assertEqual(entry.choose_edition(args), "draw")
+
+    def test_rollback_downloads_only_draw_then_delegates_original_edition(self):
+        dest, cache = self.base / "skills", self.base / "cache"
+        target = dest / entry.NAME
+        (target / "references").mkdir(parents=True)
+        (target / "SKILL.md").touch()
+        (target / "references/案例索引.jsonl").touch()
+        argv = ["get_skill.py", "--rollback", "--dest", str(dest), "--cache-dir", str(cache)]
+        with patch.object(sys, "argv", argv), patch.object(entry, "checksums") as checksums:
+            self.assertEqual(entry.main(), 1)
+            checksums.assert_not_called()
+        (entry.install_state(target) / "backups" / "1234-previous").mkdir(parents=True)
+        with patch.object(sys, "argv", argv), patch.object(entry, "checksums", return_value="c"*64), \
+                patch.object(entry, "download") as fetch, patch.object(entry, "extract", return_value=self.base), \
+                patch.object(entry.subprocess, "run", return_value=subprocess.CompletedProcess([], 0)) as run:
+            self.assertEqual(entry.main(), 0)
+        self.assertEqual(fetch.call_args.kwargs["edition"], "draw")
+        verify, install = [c.args[0] for c in run.call_args_list]
+        self.assertEqual(verify[verify.index("--edition")+1], "draw")
+        self.assertIn("--rollback", install)
+        self.assertNotIn("--edition", install)
+        self.assertNotIn("--require-cpu", install)
+        self.assertEqual(install[install.index("--dest")+1], str(dest))
+        self.assertEqual(install[install.index("--cache-dir")+1], str(cache))
 
     def test_ranges_retry_and_digest(self):
         src=bytes(range(191))*10
@@ -110,6 +174,28 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(request.call_args_list[1].args, (entry.URL, 4, 7))
         self.assertEqual(request.call_args_list[2].args, (entry.URL,))
         self.assertEqual(self.archive.read_bytes(), src)
+
+    def test_draw_range_retries_exhausted_then_verified_plain_get(self):
+        src = b"abcdefgh"
+        partial = Response(src[:4], 206, {"Content-Range": "bytes 0-3/8"})
+        steps = [partial, *(TimeoutError() for _ in range(4)), Response(src)]
+        with patch.object(entry, "request", side_effect=steps) as request, patch.object(entry.time, "sleep"):
+            entry.download(self.archive, hashlib.sha256(src).hexdigest(), 4, edition="draw")
+        self.assertEqual(request.call_count, 6)
+        self.assertEqual(request.call_args.args, (entry.BASE + entry.ASSETS["draw"],))
+        self.assertEqual(self.archive.read_bytes(), src)
+
+    def test_draw_byte_limit_and_wrong_edition_rejected_before_execution(self):
+        oversized = Response(b"", headers={"Content-Length": str(entry.DRAW_LIMIT + 1)})
+        with patch.object(entry, "request", return_value=oversized), self.assertRaises(ValueError):
+            entry.download(self.archive, "a" * 64, edition="draw")
+        self.assertFalse(self.archive.exists())
+        self.small()
+        with self.assertRaisesRegex(ValueError, "选定版本"):
+            entry.extract(self.archive, self.base / "full", "draw")
+        self.small("skills/" + entry.NAME + "/DRAW-EDITION.json")
+        with self.assertRaisesRegex(ValueError, "选定版本"):
+            entry.extract(self.archive, self.base / "draw", "full")
 
     def test_retries_truncated_checksum_and_rejects_trailing_content(self):
         valid = ("a" * 64 + "  " + entry.ASSET + "\r\n").encode()

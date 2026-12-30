@@ -3,6 +3,7 @@
 import argparse
 import base64
 from collections import Counter, defaultdict
+from io import BytesIO
 import math
 from pathlib import Path
 import re
@@ -17,6 +18,7 @@ if __name__ == "__main__" and str(Path(__file__).resolve().parent) not in sys.pa
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 from figure_edit import count_nonzero, dump, integer, load_raster, rect, source_name
 from figure_overlay import SVG, XLINK, check, sub
+from leader_measure import review_sheet, trace_leaders
 
 
 def _fresh(out):
@@ -121,21 +123,29 @@ def _color_regions(image, contrast):
         sector = hue.point([255 if abs((v-16*key+128) % 256-128) <= 14 else 0
                             for v in range(256)])
         mask = ImageChops.darker(chroma, sector)
-        yield mask, mask
+        yield mask, mask, mask
         solid = ImageChops.darker(_threshold(contrast, 132), sector)
         if solid.getbbox():
-            yield _opening(solid, radius), solid
-        yield _opening(mask, radius), mask
+            yield _opening(solid, radius), solid, mask
+        yield _opening(mask, radius), mask, mask
         if radius == 1:
-            yield _opening(mask, 2), mask
+            yield _opening(mask, 2), mask, mask
 
 
-def _pins(image, low, high):
+def _dark_regions(high):
+    for shade in (84, 139):
+        mask = ImageChops.invert(_threshold(high, shade))
+        for radius in (1, 2, 3):
+            yield _opening(mask, radius), mask, mask
+
+
+def _pins(image, low, high, neutral=False):
     """Local high-chroma round components. Hue carries no physical meaning."""
     w, h = image.size
     pixels = image.load()
     hits = []
-    for mask, original in _color_regions(image, ImageChops.subtract(high, low)):
+    masks = _dark_regions(high) if neutral else _color_regions(image, ImageChops.subtract(high, low))
+    for mask, original, broad in masks:
         for area, box, runs in _regions(mask):
             l, t, r, b = box
             dx, dy = r-l, b-t
@@ -184,10 +194,20 @@ def _pins(image, low, high):
                     inner = (int(cx+d*sx), int(cy+d*sy))
                     supported += bool(original.getpixel(inner))
                     delta = [a-b for a, b in zip(outer, pixels[inner])]
-                    contrasts.append(max(delta)-min(delta))
+                    contrasts.append(min(delta) if neutral else max(delta)-min(delta))
             if (len(contrasts) < 16 or supported < .70*len(contrasts) or median(contrasts) < 35
                     or sorted(contrasts)[len(contrasts)//4] < 18):
                 continue
+            # Resampling can split a thick diagonal into a row of tiny islands.
+            # Opposite sectors still contain the wider, unfiltered colour stroke.
+            if rad <= 6:
+                outside = []
+                for i in range(24):
+                    x = int(cx+1.75*rad*math.cos(i*math.pi/12))
+                    y = int(cy+1.75*rad*math.sin(i*math.pi/12))
+                    outside.append(0 <= x < w and 0 <= y < h and bool(broad.getpixel((x, y))))
+                if sum(a and b for a, b in zip(outside, outside[12:])) >= 2:
+                    continue
             quality = len(sectors)/16 - corners/area - abs(dx-dy)/max(dx, dy)
             hits.append((quality, cx, cy, rad, box))
     pins = []
@@ -205,6 +225,10 @@ def _pins(image, low, high):
                    for p in pins):
             pin["confidence"] = "low"
     pins.sort(key=lambda p: (p["y"], p["x"]))
+    if neutral:
+        for i, pin in enumerate(pins, 1):
+            pin.update(id=f"D{i}", appearance="dark")
+        return pins
     other = []
     if len(pins) >= 4:
         typical = median(p["radius_px"] for p in pins)
@@ -484,6 +508,10 @@ def _features(image, report):
         return reject("texture", "主体框内纹理密集，外边框可能是照片或面板边界。")
     report["pins"], report["other_round_marks"] = _pins(image, low, high)
     report["objects_bbox"] = list(box)
+    try:
+        trace_leaders(image, low, report, lambda: _pins(image, low, high, neutral=True))
+    except _ComplexImage:
+        report["warnings"].append("暗色区域过于零碎，跳过引线关联，请人工核对。")
     l, t, r, b = box
     columns = dx.transpose(Image.Transpose.TRANSPOSE)
     verticals = _lines(columns, l, r, t, b)
@@ -538,6 +566,14 @@ def _scale(report, sx, sy):
     if report["objects_bbox"]:
         report["objects_bbox"] = box(report["objects_bbox"])
     report["component_boxes"] = [box(p) for p in report["component_boxes"]]
+    for item in report["leaders"]:
+        item["path"] = [[round(x*sx, 2), round(y*sy, 2)] for x, y in item["path"]]
+        item.update(outer=item["path"][0], inner=item["path"][-1],
+                    max_gap_px=round(item["max_gap_px"]*sx, 2))
+        if item["label_bbox"]:
+            item["label_bbox"] = box(item["label_bbox"])
+    for block in report["legend_blocks"]:
+        block["bbox"] = box(block["bbox"])
     for record in [report] + [item for key in ("pins", "other_round_marks", "layers", "rods", "arcs", "sections",
                                               "horizontals", "verticals") for item in report[key]]:
         if "bbox" in record:
@@ -561,7 +597,8 @@ def measure(source: Path, out: Path) -> dict:
                   analysis_size_px=list(image.size), confidence="low", warnings=[],
                   objects_bbox=None, axis_x=None, elevation_deg=None, elevation_sensitivity_deg=None,
                   radius_px=None, other_round_marks=[],
-                  component_boxes=[], pins=[], verticals=[], horizontals=[],
+                  component_boxes=[], pins=[], leaders=[], legend_blocks=[], leader_review=None,
+                  verticals=[], horizontals=[],
                   layers=[], rods=[], arcs=[], sections=[])
     try:
         _features(_rgb(image), report)
@@ -576,6 +613,12 @@ def measure(source: Path, out: Path) -> dict:
     with TemporaryDirectory(dir=out.parent) as tmp:
         stage = Path(tmp)/"measurement"
         stage.mkdir()
+        if report["leaders"] or report["legend_blocks"]:
+            if image.size == (w, h):
+                review_sheet(image, report, stage)
+            else:
+                with Image.open(BytesIO(raw)) as native:
+                    review_sheet(native, report, stage)
         (stage/"measurement.json").write_text(dump(report), encoding="utf-8")
         _sheet(report, raw).write(stage/"measurement.svg", encoding="utf-8", xml_declaration=True)
         stage.rename(out)
@@ -675,6 +718,20 @@ def _sheet(report, raw):
         line(body, x-3, y, x+3, y, purple)
         line(body, x, y-3, x, y+3, purple)
         tag(x, y, p["id"], purple, rad+3)
+    tracks = draw(root, "g", id="candidate-leaders", fill="none")
+    for p in report["leaders"]:
+        color = ochre if p["flags"] else teal
+        points = " ".join(f"{X(x):.2f},{Y(y):.2f}" for x, y in p["path"])
+        trace = draw(tracks, "polyline", points=points, stroke=color, stroke_width=1.5,
+                     stroke_opacity=.68, stroke_dasharray="4 4")
+        sub(trace, "title", text=p["id"]+" → "+(p["pin_id"] or "?"))
+        x, y = p["outer"]
+        draw(tracks, "circle", cx=X(x), cy=Y(y), r=3.5, stroke=color)
+        tag(X(x)+(12 if p["side"] == "left" else -42), Y(y)-4, p["id"], color, 1)
+        if p["label_bbox"]:
+            l, t, r, b = p["label_bbox"]
+            draw(tracks, "rect", x=X(l)-2, y=Y(t)-2, width=(r-l)*scale+4,
+                 height=(b-t)*scale+4, stroke=color, stroke_opacity=.65)
     for i, p in enumerate(report["rods"], 1):
         x, start, end = X(p["x"]), Y(p["y0"]), Y(p["y1"])
         line(body, x, start, x, end, ochre, stroke_dasharray="3 3")

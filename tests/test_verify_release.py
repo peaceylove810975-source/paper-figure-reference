@@ -78,6 +78,72 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(result["licences"], {"CC BY 4.0": 153 + counts["new_images"], "CC BY 3.0": 21, "CC BY-NC-ND 4.0": 17})
         self.assertGreater(result["counts"]["links"], 1000)
 
+    def test_marker_is_explicit_and_never_silently_relaxes_full(self):
+        full = vr.Audit(edition="draw").run(self.skill)
+        self.assertFalse(full["ok"])
+        self.assertEqual(full["edition"], "full")
+        self.assertIn("selected edition", full["errors"][0])
+        marker = {"schema": 1, "version": vr.VERSION, "name": vr.NAME, "edition": "draw"}
+        self.put(vr.DRAW_MARKER, json.dumps(marker))
+        mismatch = vr.Audit(edition="full").run(self.skill)
+        self.assertFalse(mismatch["ok"])
+        self.assertEqual(mismatch["edition"], "draw")
+        self.assertIn("selected edition", mismatch["errors"][0])
+        self.put("scripts/device_catalog.py", CATALOG)
+        self.put(vr.RENDERS + "stirred/standard.png", png())
+        self.put(vr.LIBRARY, "{}")
+        result = vr.Audit(edition="draw").run(self.skill)
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["counts"]["papers"], 0)
+        self.assertEqual(result["counts"]["devices"], 60)
+        self.assertEqual(sum("full-only" in e for e in result["errors"]), 2)
+        self.assertTrue(any("annotate-source.png" in e for e in result["errors"]))
+        self.assertTrue(any(vr.STUDIO_30 in e for e in result["errors"]))
+        self.assertFalse(any("missing 216" in e for e in result["errors"]))
+        for invalid in ({"schema": True}, {"edition": "full"}, {"version": "3.0.0"}, {"extra": 0}):
+            with self.subTest(invalid=invalid):
+                self.put(vr.DRAW_MARKER, json.dumps({**marker, **invalid}))
+                self.assertTrue(any(vr.DRAW_MARKER in e for e in self.indexed().errors))
+
+    def test_release_selection_matches_independent_resource_policy(self):
+        sys.path.insert(0, str(ROOT))
+        try:
+            import editions
+            for path in vr.REQUIRED | vr.EXAMPLES | vr.REFERENCE_ART | {
+                "references/原图/PFD-01.jpg", "references/学科文献/文献/12.jsonl",
+                "references/装置绘图/设备素材/pump.svg", "assets/renders/stirred/standard.png",
+                "examples/paired/sample.png", "examples/flow/sample.json", "assets/cpu/studio-3.0.wasm",
+            }:
+                self.assertEqual(editions.keep_skill(path), not vr.only_full(path), path)
+        finally:
+            sys.path.pop(0)
+
+    def test_paired_examples_require_matching_distinct_images_and_dimensions(self):
+        first, second = png(1), png(2)
+        self.put("examples/paired/front.png", first)
+        self.put("examples/paired/side.png", second)
+        file = "examples/paired/observations.json"
+        record = {"observations": 1, "parts": [{"id": "pivot"}],
+                  "reference": {"size_px": [2, 1], "source_sha256": vr.sha(first)},
+                  "side": {"reference": {"size_px": [2, 1], "source_sha256": vr.sha(second)}}}
+        self.put(file, json.dumps(record))
+        audit = self.indexed()
+        audit.paired()
+        self.assertEqual(audit.counts["paired_views"], 2)
+        record["reference"]["size_px"] = [1, 2]
+        self.put(file, json.dumps(record))
+        with self.assertRaisesRegex(ValueError, "dimensions"):
+            self.indexed().paired()
+        record["reference"]["size_px"] = [2, 1]
+        self.put(file, json.dumps(record))
+        self.put("examples/paired/side.png", first)
+        with self.assertRaisesRegex(ValueError, "checksum"):
+            self.indexed().paired()
+        record["side"]["reference"]["source_sha256"] = vr.sha(first)
+        self.put(file, json.dumps(record))
+        with self.assertRaisesRegex(ValueError, "checksum"):
+            self.indexed().paired()
+
     def test_wasm_header_sections_and_import_rejection(self):
         vr.check_wasm(MODULE)
         imported = MODULE[:14] + b"\x02\x07\x01\x01m\x01f\0\0" + MODULE[14:]
@@ -228,6 +294,25 @@ class ReleaseTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 vr.check_png(invalid, 2, 1)
 
+    def test_streamed_png_validates_filters_across_blocks_and_exact_output_size(self):
+        def chunk(tag, data):
+            return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data))
+
+        width, height = 1007, 180
+        header = struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0)
+        row = b"\x04" + bytes(width * 4)
+
+        def verify(raw):
+            image = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header)
+            image += chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b"")
+            vr.check_png(image, width, height)
+
+        data = row * height
+        verify(data)
+        for malformed in (data[:-1], data + b"\0", data[:-len(row)] + b"\x05" + row[1:]):
+            with self.assertRaises(ValueError):
+                verify(malformed)
+
     def test_aliases_and_offscreen_unconfirmed_parts(self):
         image, metadata = pair()
         metadata["device_id"] = metadata.pop("device")
@@ -276,7 +361,8 @@ class ReleaseTests(unittest.TestCase):
     def test_asset_allowlist_and_pinned_binaries(self):
         for path in vr.PUBLIC_BINARIES:
             self.put(path, b"wrong binary")
-        for name in ("assets/gallery/cell.png", "assets/gallery/random.png",
+        for name in ("assets/gallery/cell.png", "assets/gallery/paired.png", "assets/gallery/coil.png",
+                     "assets/gallery/random.png",
                      "examples/annotate-source.png", "examples/nested/unlisted.png",
                      "references/extra.png"):
             self.put(name, png())
@@ -285,7 +371,7 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(summary.count("unexpected font or 3D template checksum"), len(vr.PUBLIC_BINARIES))
         for name in ("random.png", "unlisted.png", "extra.png"):
             self.assertIn(name, summary)
-        for name in ("gallery/cell.png", "annotate-source.png", "new_entry.py"):
+        for name in ("gallery/cell.png", "gallery/paired.png", "gallery/coil.png", "annotate-source.png", "new_entry.py"):
             self.assertNotIn(name, summary)
 
     def test_zip_rejects_traversal_and_windows_aliases(self):

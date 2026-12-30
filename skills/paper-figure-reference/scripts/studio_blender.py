@@ -141,13 +141,20 @@ def lighting(meta,draft):
     def area(name,place,width,height,power,tint):
         lamp = bpy.data.lights.new(name,"AREA")
         lamp.shape = "RECTANGLE"
-        lamp.energy = power*span*span
+        # Keep the orthographic camera fixed. Reflect the lights in its
+        # vertical centre plane, including for a nonzero camera azimuth.
+        rig=q.get("lighting",{})
+        offset=Vector(place)
+        if rig.get("mirror"):
+            offset-=basis[0]*(2.0*offset.dot(basis[0]))
+        gain=1+rig.get("balance",0.)*offset.normalized().dot(basis[0])
+        lamp.energy = power*span*span*gain
         lamp.color = tint
         lamp.size = width*span
         lamp.size_y = height*span
         light = bpy.data.objects.new(name,lamp)
         sc.collection.objects.link(light)
-        light.location = center + Vector(place)*span
+        light.location = center + offset*span
         light.rotation_euler = (center-light.location).to_track_quat("-Z","Y").to_euler()
     area("Key",(-1.15,-1.24,1.82),1.24,1.66,174,(1,.964,.934))
     area("Fill",(1.32,-1.34,.73),.65,1.94,96,(.885,.942,1.))
@@ -184,7 +191,9 @@ def lighting(meta,draft):
 
 
 def main():
-    src,out,mode = sys.argv[sys.argv.index("--")+1:]
+    src,out,mode,num = sys.argv[sys.argv.index("--")+1:]
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from studio_bands import ranges, HALO
     folder = Path(out)
     meta,loader,signature = read_glb(Path(src))
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -202,11 +211,24 @@ def main():
     if ([o.get("illustration_part") for o in meshes]!=names or sum(len(o.data.polygons) for o in meshes)!=count
             or any(p.loop_total!=3 for o in meshes for p in o.data.polygons) or sc["source_digest"]!=signature):
         raise RuntimeError("Reopened Blender scene differs from the generated mesh")
-    sc.render.filepath = str(folder/"cycles.png")
-    bpy.ops.render.render(write_still=True)
+    # Enable temporary camera borders only AFTER saving and checking the full scene.
+    # Each denoiser invocation sees the extra rows. The parent keeps only the interior.
+    height = sc.render.resolution_y
+    strips = list(ranges(height,int(num)))
+    for i, (_,_,lo,hi) in enumerate(strips):
+        if len(strips) > 1:
+            sc.render.use_border = True
+            sc.render.use_crop_to_border = True
+            sc.render.border_min_y = (lo+.125)/height if lo else 0.
+            sc.render.border_max_y = (hi+.125)/height if hi<height else 1.
+            sc.render.filepath = str(folder/("strip-%02d.png" % i))
+        else:
+            sc.render.filepath = str(folder/"cycles.png")
+        bpy.ops.render.render(write_still=True)
     result = dict(engine=sc.render.engine,version=bpy.app.version_string,
         size_px=[sc.render.resolution_x,sc.render.resolution_y],samples=sc.cycles.samples,
-        source_sha256=signature,parts=names,triangles=count,reopened=True)
+        source_sha256=signature,parts=names,triangles=count,reopened=True,
+        region_request=int(num),regions=len(strips),overlap_px=HALO if len(strips)>1 else 0)
     (folder/"cycles.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
 
 

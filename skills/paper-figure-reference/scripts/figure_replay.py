@@ -48,7 +48,7 @@ def prepare_edit(folder, job, font):
     return prior
 
 
-def replay_blueprint(folder,target,reference):
+def replay_blueprint(folder,target,reference,side_reference=None):
     """Recompile measured geometry offline. No command or external asset from the bundle."""
     from argparse import Namespace
     from studio import generate,read_blueprint
@@ -56,8 +56,8 @@ def replay_blueprint(folder,target,reference):
     check(before["mode"]=="blueprint","原目录不是已核验蓝图")
     prior = read(folder,"quality.json")
     plan = read_blueprint(member(folder,"blueprint.json"))
-    args = Namespace(reference=reference,model_required=False,draft=before["draft"],blender=None,
-                     no_blender=True,threads=None)
+    args = Namespace(reference=reference,side_reference=side_reference,model_required=False,draft=before["draft"],blender=None,
+                     no_blender=True,threads=None,replay_view=prior["viewport"])
     target.parent.mkdir(parents=True,exist_ok=True)
     with TemporaryDirectory(dir=target.parent,prefix=".replay-") as temp:
         fresh = Path(temp)/"out"
@@ -79,7 +79,7 @@ def replay_blueprint(folder,target,reference):
     return report
 
 
-def replay(bundle, outdir, font=None, reference=None):
+def replay(bundle, outdir, font=None, reference=None, side_reference=None):
     """Re-run trusted local parameters and give an explicit pixel verdict, never overwrite."""
     folder = Path(bundle).resolve(strict=True)
     target = Path(outdir).resolve()
@@ -87,8 +87,8 @@ def replay(bundle, outdir, font=None, reference=None):
           "请使用原任务目录之外的全新输出目录")
     if (folder/"blueprint.json").is_file():
         check(font is None,"蓝图复现使用随包字体")
-        return replay_blueprint(folder,target,reference)
-    check(reference is None,"--reference 只用于带原图标定的蓝图")
+        return replay_blueprint(folder,target,reference,side_reference)
+    check(reference is None and side_reference is None,"--reference 只用于带原图标定的蓝图")
     job = read(folder, "job.json")
     check(isinstance(job, dict), "原任务格式无效")
     edit = (folder / "edit-check.json").is_file()

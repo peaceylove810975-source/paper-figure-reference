@@ -16,9 +16,16 @@ def linear(v):
 def glb_bytes(scene):
     cam = scene.camera
     scale = .001 if scene.job["unit"]=="mm" else 2./max(cam.span)
+    physical=(scene.calibration or {}).get("mm_per_unit")
+    if physical is not None:
+        scale=.001*physical
     meta = dict(blueprint_sha256=sha(canonical(scene.job)),illustration=True,
                 meters_per_unit=scale,units=scene.job["unit"],
                 center=cam.center,span=cam.span,axes=cam.basis)
+    if "lighting" in scene.job:
+        meta.update(lighting=scene.job["lighting"])
+    if physical is not None:
+        meta.update(calibrated_mm_per_unit=physical,scale_evidence=scene.calibration["scale"]["evidence"])
     data = dict(asset=dict(version="2.0",generator="paper-figure-reference / studio"),
                 extras=meta,scene=0,scenes=[dict(nodes=[])],nodes=[],meshes=[],materials=[],
                 accessors=[],bufferViews=[],buffers=[],cameras=[])

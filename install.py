@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -22,8 +23,21 @@ import uuid
 import xml.etree.ElementTree as ET
 import zipfile
 
+if __name__ == "__main__":
+    # Leave the extracted, manifest-verified release unchanged even without -B.
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+try:
+    import editions
+    from get_skill import destination, install_state, VERSION as BOOTSTRAP_VERSION
+except ImportError as exc:
+    if __name__ != "__main__":
+        raise
+    raise SystemExit("安装文件不完整，请解压同一版本的整个 ZIP，保留 editions.py 和 get_skill.py。") from exc
+
 NAME = "paper-figure-reference"
-VERSION = "3.0.0"
+VERSION = "3.1.0"
 COLLECTION = "references/学科文献/"
 COLLECTION_SHA = "8b26b464c5003a69dc6777e6158b0443352a34cc44a2f997f44607ed394b5433"
 FIGURE_COUNT = 191
@@ -43,6 +57,9 @@ LEGACY = {
 
 # Verified releases that already support doctor/demo, including unmanaged copies.
 PREVIOUS = {
+    # Inventory normalizes 22 CRLF Markdown files in the original release.
+    "4e2662f2c130e990a07b32919f18dbb0036687d4b9c07fdc8ad1f3e080b35b24": "3.0.0",
+    "e90cb8d1713c3d1416d176204219f9463dbc7209af69dcae4c7ac9c19f6e4464": "3.0.0",
     "ca4f7a77f59c1f10fa23f73cc217584d3f0410b09d3858ee7daab2df2b2957b2": "2.3.0",
     "df4dad3c7075c5bad17552c90bd8bbf09f00452934ceab72db7fa58d0f91ea97": "2.3.0",
     "bc765f20484324daa6174fa6b6415651ca83d5f2b137dc63b80e3712ab9e6819": "2.2.0",
@@ -52,13 +69,31 @@ PREVIOUS = {
 }
 
 STUDIO_WASM = "assets/cpu/studio.wasm"
+STUDIO_30 = "assets/cpu/studio-3.0.wasm"
+STUDIO_30_SHA = "1d75b19745c476f4fe88873c8e5d5d93b89fc15b017341a1251350441bcff8ba"
+CPU_VERSIONS = (VERSION, "3.0.0")
+LIBRARY_VERSIONS = CPU_VERSIONS + ("2.3.0",)
 STUDIO_EXAMPLE = "examples/blueprints/optical.json"
 STUDIO_FILES = {
     STUDIO_WASM, STUDIO_EXAMPLE, "examples/blueprints/cutaway.json", "scripts/studio.py", "scripts/studio_cpu.py",
     "scripts/studio_geometry.py", "scripts/studio_layout.py", "scripts/studio_glb.py", "scripts/studio_blender.py",
     "scripts/blueprint_measure.py",
 }
+STUDIO_31 = {
+    "scripts/glyph_match.py", "scripts/leader_measure.py", "scripts/studio_audit.py",
+    "scripts/studio_catalog.py", "scripts/studio_fit.py", "scripts/studio_resume.py",
+    "scripts/studio_numbered.py",
+    "examples/paired/front.png", "examples/paired/side.png", "examples/paired/observations.json",
+    "examples/flow/coil.json",
+}
 PACKAGES = ("Pillow", "resvg-py", "wasmtime")
+DRAW_REQUIRED = {
+    "SKILL.md", "agents/openai.yaml", "scripts/figure.py", "scripts/figure_auto.py",
+    "scripts/figure_edit.py", "scripts/figure_overlay.py", "scripts/find_figures.py",
+    "examples/annotate-job.json", "examples/annotate-source.png", "assets/gallery/annotate.png",
+    "examples/compose-cell.json", "assets/fonts/LICENSE", "assets/fonts/NotoSansCJKsc-Regular.otf",
+    "references/三维重建.md", "references/建模与验收.md", "references/same-canvas-edit.md", editions.MARKER,
+}
 
 
 def cache_dir():
@@ -80,38 +115,6 @@ def is_link(path):
                                  bool(path.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT))
 
 
-def destination(client, dest):
-    if dest is not None:
-        root = dest.expanduser().resolve()
-        if root.name == NAME or (root / "SKILL.md").exists():
-            raise ValueError("--dest 应为 skills 父目录，不要包含技能名")
-        return root / NAME
-    home = Path.home()
-    shared = home / ".agents" / "skills"
-    claude = Path(os.getenv("CLAUDE_CONFIG_DIR") or home / ".claude") / "skills"
-    roots = {
-        "claude": [claude],
-        "codex": [shared, Path(os.getenv("CODEX_HOME") or home / ".codex") / "skills"],
-        "deepseek": [Path(os.getenv("DSH_AGENTS_HOME") or home / ".agents") / "skills",
-                     Path(os.getenv("DSH_HOME") or home / ".dsh") / "skills"],
-        "opencode": [shared, Path(os.getenv("XDG_CONFIG_HOME") or home / ".config") / "opencode" / "skills", claude],
-    }
-    if client == "auto":
-        for flag, key in (("CLAUDECODE", "claude"), ("CLAUDE_CODE_ENTRYPOINT", "claude"),
-                          ("CODEX_THREAD_ID", "codex"), ("OPENCODE", "opencode"),
-                          ("DSH_HOME", "deepseek"), ("DSH_AGENTS_HOME", "deepseek")):
-            if os.getenv(flag):
-                client = key
-                break
-        else:
-            roots["auto"] = [shared, *(path for options in roots.values() for path in options)]
-    options = list(dict.fromkeys(root.expanduser().resolve() / NAME for root in roots[client]))
-    installed = [p for p in options if exists(p)]
-    if len(installed) > 1:
-        raise ValueError("发现多个同名目录，请用 --dest 指定一个技能父目录：\n" + "\n".join(map(str, installed)))
-    return installed[0] if installed else options[0]
-
-
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -131,7 +134,7 @@ def save_json(path, obj):
         Path(f.name).unlink(missing_ok=True)
 
 
-def inventory(folder):
+def inventory(folder, *, project_draw=False):
     """Use the same inventory for copy, local change detection and release comparison."""
     if is_link(folder) or not folder.is_dir():
         raise ValueError(f"需要普通目录，拒绝替换文件或链接：{folder}")
@@ -144,6 +147,10 @@ def inventory(folder):
                         item.stat(follow_symlinks=False).st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT):
                     raise ValueError(f"技能中不允许链接或目录联接：{item.path}")
                 if item.is_dir(follow_symlinks=False):
+                    if project_draw and not editions.keep_skill(Path(item.path).relative_to(folder).as_posix()):
+                        # Keep the annotation baseline inside assets/gallery.
+                        if Path(item.path).relative_to(folder).as_posix() != "assets/gallery":
+                            continue
                     todo.append(item.path)
                     continue
                 if not item.is_file(follow_symlinks=False):
@@ -152,10 +159,21 @@ def inventory(folder):
                 name = p.relative_to(folder).as_posix()
                 if name == RECEIPT or p.suffix in (".pyc", ".pyo"):
                     continue
-                data = p.read_bytes()
+                if project_draw and not editions.keep_skill(name):
+                    continue
                 if name.endswith((".md", ".json", ".jsonl", ".svg", ".py", ".yaml", ".yml", ".txt")):
-                    data = data.replace(b"\r\n", b"\n")
-                files[name] = digest(data)
+                    data = p.read_bytes()
+                    if project_draw and name.endswith(".md"):
+                        data = editions.draw_text(editions.PREFIX + name, data)
+                    files[name] = digest(data.replace(b"\r\n", b"\n"))
+                else:
+                    h = hashlib.sha256()
+                    with p.open("rb") as stream:
+                        for chunk in iter(lambda: stream.read(256 * 1024), b""):
+                            h.update(chunk)
+                    files[name] = h.hexdigest()
+    if project_draw:
+        files[editions.MARKER] = digest(editions.marker(VERSION))
     return files
 
 
@@ -163,11 +181,28 @@ def fingerprint(files):
     return digest(json.dumps(files, sort_keys=True, separators=(",", ":")).encode())
 
 
+def check_skill_name(folder):
+    if not re.search(rf"(?m)^name:\s*{NAME}\s*$", (folder / "SKILL.md").read_text(encoding="utf-8-sig")):
+        raise ValueError(f"SKILL.md 名称不符：{folder}")
+
+
+def check_draw(folder, files):
+    missing = DRAW_REQUIRED - files.keys()
+    if missing:
+        raise ValueError(f"轻量绘图组件不完整，缺少 {sorted(missing)[0]}")
+    check_skill_name(folder)
+    if (files[editions.MARKER] != digest(editions.marker(VERSION))
+            or not all(editions.keep_skill(path) for path in files)):
+        raise ValueError("轻量包版本或资源范围不符，请重新获取 draw 发布包")
+    if files["assets/fonts/NotoSansCJKsc-Regular.otf"] != (
+            "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b"):
+        raise ValueError("轻量包中文字体校验失败")
+
+
 def check_library(folder, files):
     if not {"SKILL.md", "scripts/find_figures.py", "references/案例索引.jsonl"} <= files.keys():
         raise ValueError(f"目录不是完整的 {NAME} 技能：{folder}")
-    if not re.search(rf"(?m)^name:\s*{NAME}\s*$", (folder / "SKILL.md").read_text(encoding="utf-8-sig")):
-        raise ValueError(f"SKILL.md 名称不符：{folder}")
+    check_skill_name(folder)
     rows = (folder / "references/案例索引.jsonl").read_text(encoding="utf-8-sig").splitlines()
     records = [json.loads(row) for row in rows if row.strip()]
     if any(n != FIGURE_COUNT for n in (len(records), len({r["id"] for r in records}),
@@ -185,18 +220,23 @@ def check_literature(folder, files):
         raise ValueError(f"跨学科文献库缺少文件或校验失败，请重新获取完整发布包：{folder}")
 
 
-def check_studio(folder, files):
-    missing = STUDIO_FILES - files.keys()
+def check_studio(folder, files, version=VERSION):
+    required = STUDIO_FILES | STUDIO_31 if version == VERSION else STUDIO_FILES
+    missing = required - files.keys()
     if missing:
         raise ValueError(f"三维绘图组件不完整，缺少 {sorted(missing)[0]}")
+    if version == VERSION and files.get(STUDIO_30) != STUDIO_30_SHA:
+        raise ValueError("3.0 回放内核 SHA-256 校验失败")
     for path in files:
-        if path != STUDIO_WASM and (path.startswith("assets/cpu/") or
+        if path != STUDIO_WASM and not (version == VERSION and path == STUDIO_30) and (path.startswith("assets/cpu/") or
                 path.lower().endswith((".wasm", ".exe", ".dll", ".pyd", ".so", ".dylib", ".whl"))):
             raise ValueError(f"不允许额外的二进制组件：{path}")
     code = (folder / "scripts/studio_cpu.py").read_text(encoding="utf-8-sig")
     pins = re.findall(r'(?m)^WASM_SHA256\s*=\s*"([0-9a-f]{64})"\s*$', code)
     if pins != [files[STUDIO_WASM]]:
         raise ValueError("三维绘图模块 SHA-256 校验失败")
+    if version == VERSION and re.findall(r'(?m)^LEGACY_SHA256\s*=\s*"([0-9a-f]{64})"\s*$', code) != [STUDIO_30_SHA]:
+        raise ValueError("3.0 回放内核版本声明异常")
 
 
 def current_version(folder, files, incoming=None):
@@ -206,6 +246,8 @@ def current_version(folder, files, incoming=None):
         meta = read_json(marker)
         if (isinstance(meta, dict) and meta.get("name") == NAME and
                 meta.get("fingerprint") == key and isinstance(meta.get("version"), str)):
+            if meta["version"] not in {VERSION, *PREVIOUS.values(), *LEGACY.values()}:
+                raise ValueError("已安装的版本不受此安装器支持，可能更新或过旧。请保留原目录并核对安装器版本")
             return meta["version"]
         raise ValueError(f"检测到本地修改，已保护原目录。请另行保存并核对：{folder}")
     if key in PREVIOUS:
@@ -289,16 +331,21 @@ def check_renders(folder, files):
     return len(pairs)
 
 
-def prepare(stage, files, archive):
+def prepare(stage, files, archive, *, project_draw=False):
     stage.mkdir()
     for parent in {(stage / name).parent for name in files}:
         parent.mkdir(parents=True, exist_ok=True)
 
     def copy_file(name):
         # Do not carry read-only flags or other checkout metadata into a user install.
-        shutil.copyfile(SOURCE / name, stage / name)
+        if project_draw and name == editions.MARKER:
+            (stage / name).write_bytes(editions.marker(VERSION))
+        elif project_draw and name.endswith(".md"):
+            (stage / name).write_bytes(editions.draw_text(editions.PREFIX + name, (SOURCE / name).read_bytes()))
+        else:
+            shutil.copyfile(SOURCE / name, stage / name)
 
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=2) as pool:
         list(pool.map(copy_file, files))
     if archive:
         if check_renders(stage, files):
@@ -398,7 +445,7 @@ def runtime(args, cache, version=VERSION):
         raise ValueError(f"缓存环境异常，拒绝执行或写入：{venv}")
     pins = requirements()
     wasm_version = pins["wasmtime"][0].split("==")[1]
-    wanted = PACKAGES if version == VERSION else PACKAGES[:2]
+    wanted = PACKAGES if version in CPU_VERSIONS else PACKAGES[:2]
     options = {}
 
     def probe(path):
@@ -409,12 +456,18 @@ def runtime(args, cache, version=VERSION):
         # Keep annotation and PNG export usable even when the 3D wheel is absent.
         return max(options, key=lambda p: (tuple(k in options[p] for k in wanted), p == current))
 
+    # A rollback should prefer its own working environment. Never modify an older venv.
+    if version in PREVIOUS.values():
+        previous = venv.parent / (tag + version)
+        if not is_link(previous) and (previous / "pyvenv.cfg").is_file() and probe(previous / exe):
+            return best()
     if probe(python) or probe(current):
         return best()
     # An offline upgrade may only have the previous two-wheel venv. Never modify it.
     for old in sorted(set(PREVIOUS.values()), reverse=True):
         previous = venv.parent / (tag + old)
-        if not is_link(previous) and (previous / "pyvenv.cfg").is_file() and probe(previous / exe):
+        if (previous / exe not in options and not is_link(previous)
+                and (previous / "pyvenv.cfg").is_file() and probe(previous / exe)):
             return best()
     if not (args.wheel_dir or args.online):
         return best()
@@ -424,13 +477,16 @@ def runtime(args, cache, version=VERSION):
     try:
         print(f"正在准备独立 Python 环境 {venv}", flush=True)
         if not python.is_file():
-            execute([current, "-I", "-m", "venv", venv], 120, cwd=cache)
+            execute([current, "-I", "-m", "venv", venv], 420, cwd=cache)
+        elif not (venv / ("Scripts/pip.exe" if os.name == "nt" else "bin/pip")).is_file():
+            # A cancelled venv bootstrap can leave an interpreter with no pip.
+            execute([python, "-I", "-m", "ensurepip", "--upgrade", "--default-pip"], 420, cwd=cache)
         # Suppress user/system pip sources and optional pip version checks in offline mode.
         env = {k: v for k, v in os.environ.items() if not k.upper().startswith("PIP_")}
         env["PIP_CONFIG_FILE"] = os.devnull
         cmd = [python, "-I", "-m", "pip", "--require-virtualenv", "--no-cache-dir",
                "--disable-pip-version-check", "--no-input",
-               "install", "--only-binary=:all:", "--no-deps", "--retries", "1", "--timeout", "20"]
+               "install", "--only-binary=:all:", "--no-deps", "--no-compile", "--retries", "3", "--timeout", "30"]
         if not args.online:
             cmd += ["--no-index"]
         if wheels:
@@ -444,7 +500,8 @@ def runtime(args, cache, version=VERSION):
                 continue
             # A missing CPU runtime must not cancel a compatible image-only install.
             try:
-                execute(cmd + pins[name], 180, cwd=cache, env=env)
+                print(f"正在独立环境安装 {name}（{'允许联网' if args.online else '仅本地 wheel'}）。", flush=True)
+                execute(cmd + pins[name], 300, cwd=cache, env=env)
             except (ValueError, OSError, subprocess.TimeoutExpired) as exc:
                 print(f"可选依赖 {name} 未安装成功。{exc}", file=sys.stderr)
         probe(python)
@@ -479,8 +536,8 @@ def share_check(doctor, proofs, route, edit, version=VERSION):
     return out
 
 
-def mesh_triangles(path):
-    """Read the embedded GLB index counts independently of the CLI report."""
+def mesh_triangles(path, *, blueprint_sha256=None):
+    """Check the generated GLB's actual vertices and embedded triangle indices."""
     with path.open("rb") as stream:
         header = stream.read(20)
         if len(header) != 20:
@@ -491,18 +548,53 @@ def mesh_triangles(path):
             raise ValueError("三维自检 GLB 文件头或长度无效")
         data = json.loads(stream.read(size))
         binary = stream.read(8)
+    if blueprint_sha256 is not None and data.get("extras", {}).get("blueprint_sha256") != blueprint_sha256:
+        raise ValueError("三维自检 GLB 与本次蓝图摘要不符")
     if (data["asset"]["version"] != "2.0" or len(binary) != 8
             or struct.unpack("<I4s", binary) != (total - size - 28, b"BIN\0")
+            or len(data["buffers"]) != 1 or "uri" in data["buffers"][0]
             or data["buffers"][0]["byteLength"] != total - size - 28):
         raise ValueError("三维自检 GLB 内嵌数据无效")
-    count = 0
-    for mesh in data["meshes"]:
-        for primitive in mesh["primitives"]:
-            index = data["accessors"][primitive["indices"]]
-            n = index["count"]
-            if type(n) is not int or n < 0 or n % 3 or primitive.get("mode", 4) != 4:
-                raise ValueError("三维自检 GLB 索引不是三角形")
-            count += n // 3
+
+    def span(accessor, kind, component, stride):
+        record = data["accessors"][accessor]
+        view = data["bufferViews"][record["bufferView"]]
+        start, n = view.get("byteOffset", 0), record["count"]
+        if (record["type"] != kind or record["componentType"] != component
+                or record.get("byteOffset", 0) != 0 or view["buffer"] != 0
+                or view.get("byteStride", stride) != stride
+                or type(n) is not int or n <= 0 or type(start) is not int or start < 0
+                or view["byteLength"] != n * stride or start + n * stride > total - size - 28):
+            raise ValueError("三维自检 GLB 的顶点或索引区间无效")
+        return start + size + 28, n
+
+    count, geometry = 0, False
+    with path.open("rb") as stream:
+        for mesh in data["meshes"]:
+            for primitive in mesh["primitives"]:
+                vertex_offset, vertices = span(primitive["attributes"]["POSITION"], "VEC3", 5126, 12)
+                index_offset, n = span(primitive["indices"], "SCALAR", 5125, 4)
+                if n % 3 or primitive.get("mode", 4) != 4:
+                    raise ValueError("三维自检 GLB 索引不是三角形")
+                stream.seek(index_offset)
+                for _ in range(n // 3):
+                    ids = struct.unpack("<III", stream.read(12))
+                    if max(ids) >= vertices:
+                        raise ValueError("三维自检 GLB 索引超出顶点范围")
+                    if not geometry and len(set(ids)) == 3:
+                        resume = stream.tell()
+                        points = []
+                        for i in ids:
+                            stream.seek(vertex_offset + i * 12)
+                            points.append(struct.unpack("<fff", stream.read(12)))
+                        stream.seek(resume)
+                        if any(not math.isfinite(x) for p in points for x in p):
+                            raise ValueError("三维自检 GLB 含无效顶点")
+                        u, v = ([a-b for a, b in zip(p, points[0])] for p in points[1:])
+                        geometry = any(u[i]*v[i-1] != u[i-1]*v[i] for i in range(3))
+                count += n // 3
+    if not geometry:
+        raise ValueError("三维自检 GLB 没有可见面积的三角形")
     return count
 
 
@@ -517,7 +609,15 @@ def verify_studio(entry, folder, output, env):
             or route["mesh"] is not True or route["model"] is not False or route["png"] is not True
             or type(count) is not int or count <= 0):
         raise ValueError("三维自检没有生成新的 CPU 渲染和网格模型")
-    if mesh_triangles(output / "model.glb") != count:
+    job = read_json(output / "blueprint.json")
+    quality = read_json(output / "quality.json")
+    if not isinstance(job, dict) or not isinstance(quality, dict):
+        raise ValueError("三维自检蓝图或验收记录无效")
+    key = digest(json.dumps(job, sort_keys=True, ensure_ascii=False, separators=(",", ":"),
+                            allow_nan=False).encode("utf-8"))
+    if quality["geometry"]["blueprint_sha256"] != key:
+        raise ValueError("三维自检验收记录与本次蓝图摘要不符")
+    if mesh_triangles(output / "model.glb", blueprint_sha256=key) != count or quality["geometry"]["triangles"] != count:
         raise ValueError("三维自检 GLB 的三角形数与渲染记录不符")
     for name in ("model.png", "figure.png"):
         with (output / name).open("rb") as stream:
@@ -526,9 +626,6 @@ def verify_studio(entry, folder, output, env):
                 raise ValueError(f"三维自检图像无效：{name}")
     if ET.parse(output / "figure.svg").getroot().tag.split("}")[-1] != "svg":
         raise ValueError("三维自检 SVG 无效")
-    for name in ("blueprint.json", "quality.json"):
-        if not isinstance(read_json(output / name), dict):
-            raise ValueError(f"三维自检记录无效：{name}")
     checked = json.loads(execute(entry + ["check", "--bundle", output], 120,
                                  cwd=folder, env=env, expected=2))
     if checked["automatic"] != "pass" or checked["status"] != "pending":
@@ -547,7 +644,7 @@ def diagnose(entry, folder, run_dir, env, version, full):
 
     doctor = readback()
     available = doctor.get("available", {})
-    if (version == VERSION and available.get("studio_cpu") is False and available.get("compose_png")
+    if (version in CPU_VERSIONS and available.get("studio_cpu") is False and available.get("compose_png")
             and doctor.get("bundled_cjk") and doctor.get("packages", {}).get("wasmtime")):
         # A native runtime may temporarily fail to initialise even when installed.
         # Retain the first diagnosis. Never mark CPU ready until the real demo passes.
@@ -557,16 +654,19 @@ def diagnose(entry, folder, run_dir, env, version, full):
     return doctor
 
 
-def verify_demo(folder, version, python, cache):
+def verify_demo(folder, version, python, cache, *, require_cpu=False):
     """The real installed entry point must work, independently of skill discovery."""
     runs = cache / "runs"
     runs.mkdir(parents=True, exist_ok=True)
     run_dir = Path(tempfile.mkdtemp(prefix="test-", dir=runs))
     env = dict(os.environ, PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1")
     entry = [python, "-B", "-X", "utf8", folder / "scripts/figure.py"]
+    draw = (folder / editions.MARKER).is_file()
+    require_cpu = draw or require_cpu
     result = {"python": str(python), "skill": str(folder), "version": version,
+              "edition": "draw" if draw else "full",
               "client_skill_activation": "unverified"}
-    if version in (VERSION, "2.3.0") and (folder / COLLECTION / "目录.json").is_file():
+    if version in LIBRARY_VERSIONS and not draw and (folder / COLLECTION / "目录.json").is_file():
         find = [*entry[:4], folder / "scripts/find_figures.py", "--json", "--limit", "1"]
         stats = json.loads(execute(find + ["--stats"], 60, cwd=folder, env=env))
         linked = json.loads(execute(find + ["--papers", "--field", "医学", "--plot", "森林图"],
@@ -601,6 +701,15 @@ def verify_demo(folder, version, python, cache):
             print("当前未检测到可用的 Blender，未验证 .blend 输出。")
         report = run_dir / "doctor.json"
         save_json(report, doctor)
+        if doctor.get("edition", result["edition"]) != result["edition"]:
+            raise ValueError("doctor 检测到的包型与安装内容不一致")
+        available = doctor.get("available", {})
+        if require_cpu and available.get("studio_cpu") is not True:
+            missing = [key for key in PACKAGES if not doctor.get("packages", {}).get(key)]
+            reason = ("缺少 " + "、".join(missing) if missing else
+                      "请检查 Pillow、resvg-py、wasmtime 版本、字体及系统环境")
+            raise ValueError(f"CPU 三维自检未就绪，{reason}。请用 --online 或 --offline --wheel-dir <目录> "
+                             f"补齐依赖后重试。环境检测记录 {report}")
         demo = run_dir / "demo"
         routes = {}
         if auto_entry:
@@ -626,8 +735,7 @@ def verify_demo(folder, version, python, cache):
                 if k.split("}")[-1] == "href" and not v.startswith(("#", "data:")):
                     raise ValueError(f"样图包含外部资源引用：{v[:120]}")
         png = demo / "figure.png"
-        available = doctor.get("available", {})
-        if version == VERSION:
+        if version in CPU_VERSIONS:
             result["packages"] = {key: doctor.get("packages", {}).get(key) for key in PACKAGES}
             result["studio_cpu"] = "unavailable"
             if available.get("studio_cpu") is not True:
@@ -681,7 +789,9 @@ def verify_demo(folder, version, python, cache):
                 raise ValueError("保真标注样例未通过，检查原图保护区和 11 项图例")
             result.update(annotation=str(edit),outside_changed_pixels=0)
             print(f"保真样图：{edit / 'figure.png'}，11 项图例，保护区变化 0 像素。")
-        if auto_entry and available.get("compose_png"):
+        if draw and not qa:
+            raise ValueError("轻量包原图保真标注未通过，请检查 Pillow 和标注样例")
+        if not draw and auto_entry and available.get("compose_png"):
             fixture = run_dir/"new-stage"
             run = execute(entry+["auto","--job",folder/"examples/new-stage/draw.json","--no-blender",
                                  "--outdir",fixture],120,cwd=folder,env=env)
@@ -692,8 +802,9 @@ def verify_demo(folder, version, python, cache):
             routes["new_stage"] = route["route"]
             result["new_stage"]=str(fixture)
             print(f"新装置样图：{fixture / 'figure.png'}，已复用配套视图，无需 Blender。")
-        if version == VERSION and available.get("studio_cpu") is True:
+        if version in CPU_VERSIONS and available.get("studio_cpu") is True:
             studio = run_dir / "studio"
+            print("正在禁用 Blender，从示例蓝图新建网格并核对 GLB 和成图。", flush=True)
             triangles = verify_studio(entry, folder, studio, env)
             routes["studio_cpu"] = "studio_cpu"
             result.update(studio_cpu="verified", studio_demo=str(studio), studio_triangles=triangles)
@@ -732,7 +843,7 @@ def verify_demo(folder, version, python, cache):
         public = share_check(doctor, proofs, route, qa, version)
         if auto_entry:
             public["auto_routes"] = routes
-        for field in ("studio_cpu", "studio_triangles"):
+        for field in ("edition", "studio_cpu", "studio_triangles"):
             if field in result:
                 public[field] = result[field]
         save_json(summary, public)
@@ -757,7 +868,7 @@ def lock(state):
         path.rmdir()
 
 
-def activate(candidate, target, old_files, backup, version, python, cache):
+def activate(candidate, target, old_files, backup, version, python, cache, *, require_cpu=False):
     """Same-volume rename. Retain the old tree if verification or activation fails."""
     if old_files is not None:
         if inventory(target) != old_files:
@@ -771,7 +882,7 @@ def activate(candidate, target, old_files, backup, version, python, cache):
             raise ValueError(f"安装期间目标位置被占用：{target}")
         candidate.rename(target)
         try:
-            verify_demo(target, version, python, cache)
+            verify_demo(target, version, python, cache, require_cpu=require_cpu)
         except BaseException:
             target.rename(candidate)
             raise
@@ -791,8 +902,7 @@ def install(args):
         raise ValueError("技能源、缓存和安装目标不可相互覆盖")
     if is_link(target):
         raise ValueError(f"目标是链接，请核对实际目录：{target}")
-    # A sibling of the skills root keeps backups outside all client discovery paths.
-    state = target.parent.parent / f".{target.parent.name}-{NAME}"
+    state = install_state(target)
     target.parent.mkdir(parents=True, exist_ok=True)
     cache.mkdir(parents=True, exist_ok=True)
     serial = f"{time.time_ns()}-{uuid.uuid4().hex[:8]}"
@@ -809,20 +919,36 @@ def install(args):
             candidate = choices[-1]
             files = inventory(candidate)
             version = current_version(candidate, files)
-            check_library(candidate, files)
-            if version in (VERSION, "2.3.0"):
-                check_literature(candidate, files)
-            if version == VERSION:
-                check_studio(candidate, files)
+            draw = editions.MARKER in files
+            if draw:
+                check_draw(candidate, files)
+            else:
+                check_library(candidate, files)
+                if version in LIBRARY_VERSIONS:
+                    check_literature(candidate, files)
+            if version in CPU_VERSIONS:
+                check_studio(candidate, files, version)
             backup = state / "replaced" / serial
             count = check_renders(candidate, files)
             action = "已回滚"
         else:
             candidate = Path(stage) / NAME
             version = VERSION
-            files = inventory(SOURCE)
-            check_library(SOURCE, files)
-            check_literature(SOURCE, files)
+            source_draw = exists(SOURCE / editions.MARKER)
+            if source_draw and args.edition == "full":
+                raise ValueError("此 ZIP 仅含 draw。补齐离线库请下载 full 并用 --upgrade 安装")
+            draw = source_draw or args.edition == "draw"
+            if draw and args.renders_zip:
+                raise ValueError("draw 不接受 --renders-zip。补齐离线库请使用完整发布包 --upgrade")
+            if draw and old_files is not None and editions.MARKER not in old_files:
+                raise ValueError("已保护现有目录，禁止用 draw 覆盖完整版。升级请使用 full --upgrade")
+            project_draw = draw and not source_draw
+            files = inventory(SOURCE, project_draw=project_draw)
+            if draw:
+                check_draw(SOURCE, files)
+            else:
+                check_library(SOURCE, files)
+                check_literature(SOURCE, files)
             check_studio(SOURCE, files)
             if "scripts/figure.py" not in files:
                 raise ValueError("安装包缺少 scripts/figure.py")
@@ -844,25 +970,37 @@ def install(args):
                 elif not count and old_files != core:
                     raise ValueError("已安装完整预渲染资源，请使用完整发布包或 --renders-zip 升级")
                 else:
-                    action = f"已从 {current} 更新"
+                    old_kind = "draw" if editions.MARKER in old_files else "full"
+                    action = f"已从 {current} {old_kind} " + ("补齐为" if old_kind == "draw" and not draw else "更新为")
             if candidate is not None and not args.renders_zip:
-                prepare(candidate, files, None)
+                prepared, copies = prepare(candidate, files, None, project_draw=project_draw)
+                if (prepared, copies) != (key, count):
+                    raise ValueError("暂存副本与安装包文件清单不一致")
         python = runtime(args, cache, version)
         if candidate is None:
-            verify_demo(target, version, python, cache)
+            verify_demo(target, version, python, cache, require_cpu=args.require_cpu)
         else:
-            activate(candidate, target, old_files, backup, version, python, cache)
-    print(f"{action} {version}：{target}")
-    print(f"已核验 {count} 组预渲染资源。" if count else "未附高清预渲染资源，本次使用基础包。")
+            activate(candidate, target, old_files, backup, version, python, cache, require_cpu=args.require_cpu)
+    print(f"{action} {version} {'draw' if draw else 'full'}：{target}")
+    if draw:
+        print("轻量绘图版已验证 CPU 新建模型与原图标注。未附离线论文库、预渲染图库和部分对照视图。"
+              "如需补齐，请用完整版 --upgrade。")
+    else:
+        print(f"已核验 {count} 组预渲染资源。" if count else "未附高清预渲染资源，本次使用基础包。")
     print(f"Python：{python}\n运行记录：{cache / 'runtime.json'}")
     print("客户端加载状态未核验。请在当前客户端显式调用 paper-figure-reference 并核对实际路径。")
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="安装本地目录或已解压的科研绘图技能包，默认不联网。", allow_abbrev=False)
+    parser.add_argument("--version", action="version", version=f"{NAME} {VERSION}")
     parser.add_argument("--client", choices=("auto", "codex", "deepseek", "claude", "opencode"), default="auto")
     parser.add_argument("--dest", type=Path, help="指定技能父目录，例如 ~/.agents/skills")
     parser.add_argument("--cache-dir", type=Path, help="独立 Python 环境、检测记录和样图存放目录")
+    parser.add_argument("--edition", choices=("full", "draw"),
+                        help="默认与源包一致。可从完整包或源码单独安装 draw，轻量包不能补出 full")
+    parser.add_argument("--require-cpu", action="store_true",
+                        help="要求 CPU 三维实际出图和模型核验通过，否则取消安装。draw 始终要求")
     parser.add_argument("--renders-zip", type=Path, help="本地素材包，ZIP 内以 assets/renders/ 开头")
     net = parser.add_mutually_exclusive_group()
     net.add_argument("--online", action="store_true", help="授权从 PyPI 下载可选的 Pillow、resvg-py 和 wasmtime 二进制包")
@@ -872,13 +1010,15 @@ def main(argv=None):
     mode.add_argument("--upgrade", action="store_true", help="仅更新可验证且未被修改的副本，保留旧版本")
     mode.add_argument("--rollback", action="store_true", help="恢复最近一次升级前的备份")
     args = parser.parse_args(argv)
-    if args.rollback and args.renders_zip:
-        parser.error("--rollback 不接受 --renders-zip")
+    if args.rollback and (args.renders_zip or args.edition or args.require_cpu):
+        parser.error("--rollback 使用备份原有版本和包型，不接受 --renders-zip、--edition 或 --require-cpu")
     try:
         if sys.version_info < (3, 9):
             raise ValueError("需要 Python 3.9 或更高版本")
+        if BOOTSTRAP_VERSION != VERSION or (ROOT / "VERSION").read_text(encoding="ascii").strip() != VERSION:
+            raise ValueError("安装器和发布包版本不一致，请重新解压同一版本")
         install(args)
-    except (OSError, ValueError, KeyError, IndexError, TypeError, SyntaxError, ET.ParseError, zipfile.BadZipFile,
+    except (OSError, ValueError, KeyError, IndexError, TypeError, SyntaxError, struct.error, ET.ParseError, zipfile.BadZipFile,
             subprocess.TimeoutExpired) as exc:
         print(f"安装未完成：{exc}", file=sys.stderr)
         return 1

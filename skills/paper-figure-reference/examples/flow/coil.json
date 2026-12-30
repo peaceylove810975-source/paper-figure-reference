@@ -1,0 +1,259 @@
+{
+  "blueprint": 1,
+  "unit": "relative",
+  "language": "zh",
+  "evidence": "全新绘制的教学用盘管槽。槽前半剖开，端口 A 与 B 不指定流向。",
+  "assumptions": [
+    "几何比例和表面仅作示意。未填充液体，未标注流动方向或实验数据。"
+  ],
+  "view": {
+    "elevation": 19,
+    "azimuth": 24
+  },
+  "parts": [
+    {
+      "id": "shell",
+      "kind": "tank",
+      "center": [
+        0,
+        0,
+        2.28
+      ],
+      "size": [
+        5.6,
+        4.9,
+        4.1
+      ],
+      "wall": 0.245,
+      "floor": 0.24,
+      "cut_front": true,
+      "surfaces": {
+        "inner": {
+          "finish": "ceramic",
+          "color": "#dae5e6"
+        },
+        "cut": {
+          "finish": "steel",
+          "color": "#94a9b4"
+        },
+        "top": "silver"
+      },
+      "material": "enamel",
+      "label": {
+        "text": "槽体外壁",
+        "number": 4,
+        "side": "right",
+        "anchor": [
+          0.973,
+          0.51
+        ]
+      }
+    },
+    {
+      "id": "skid",
+      "kind": "box",
+      "center": [
+        0,
+        0,
+        0.115
+      ],
+      "size": [
+        5.78,
+        5.1,
+        0.23
+      ],
+      "bevel": 0.05,
+      "material": "navy",
+      "label": {
+        "text": "底板",
+        "number": 5,
+        "side": "right",
+        "anchor": [
+          0.29,
+          0.71
+        ]
+      }
+    },
+    {
+      "id": "winding",
+      "kind": "helix",
+      "xy": [
+        0,
+        0
+      ],
+      "z": [
+        0.88,
+        3.42
+      ],
+      "coil_radius": 1.37,
+      "radius": 0.118,
+      "inner": 0.078,
+      "turns": 4.5,
+      "start_angle": 0,
+      "segments": 24,
+      "steps_per_turn": 54,
+      "material": "copper",
+      "label": {
+        "text": "中空盘管",
+        "number": 3,
+        "side": "left",
+        "anchor": [
+          0.14,
+          0.57
+        ]
+      }
+    },
+    {
+      "id": "tubeA",
+      "kind": "pipe",
+      "radius": 0.118,
+      "inner": 0.078,
+      "bend": 0.41,
+      "segments": 28,
+      "points": [
+        [
+          1.37,
+          0,
+          0.88
+        ],
+        [
+          1.37,
+          -1.56,
+          0.7777
+        ],
+        [
+          1.37,
+          -1.56,
+          5.08
+        ]
+      ],
+      "material": "copper"
+    },
+    {
+      "id": "tubeB",
+      "kind": "pipe",
+      "radius": 0.118,
+      "inner": 0.078,
+      "bend": 0.41,
+      "segments": 28,
+      "points": [
+        [
+          -1.37,
+          0,
+          3.42
+        ],
+        [
+          -1.37,
+          -1.56,
+          3.5223
+        ],
+        [
+          -1.37,
+          -1.56,
+          5.08
+        ]
+      ],
+      "material": "copper"
+    },
+    {
+      "id": "joint0",
+      "kind": "tube",
+      "xy": [
+        -1.37,
+        -1.56
+      ],
+      "z": [
+        4.94,
+        5.08
+      ],
+      "radius": 0.23,
+      "inner": 0.119,
+      "material": "dark_metal"
+    },
+    {
+      "id": "port0",
+      "kind": "tube",
+      "xy": [
+        -1.37,
+        -1.56
+      ],
+      "z": [
+        5.08,
+        5.44
+      ],
+      "radius": 0.178,
+      "inner": 0.078,
+      "material": "brass",
+      "label": {
+        "text": "管口 B",
+        "number": 1,
+        "side": "left",
+        "anchor": [
+          0.5,
+          0.57
+        ]
+      }
+    },
+    {
+      "id": "joint1",
+      "kind": "tube",
+      "xy": [
+        1.37,
+        -1.56
+      ],
+      "z": [
+        4.94,
+        5.08
+      ],
+      "radius": 0.23,
+      "inner": 0.119,
+      "material": "dark_metal"
+    },
+    {
+      "id": "port1",
+      "kind": "tube",
+      "xy": [
+        1.37,
+        -1.56
+      ],
+      "z": [
+        5.08,
+        5.44
+      ],
+      "radius": 0.178,
+      "inner": 0.078,
+      "material": "brass",
+      "label": {
+        "text": "管口 A",
+        "number": 2,
+        "side": "right",
+        "anchor": [
+          0.5,
+          0.57
+        ]
+      }
+    }
+  ],
+  "relations": [
+    {
+      "a": "shell",
+      "b": "skid",
+      "rule": "rests_on"
+    },
+    {
+      "a": "port0",
+      "b": "port1",
+      "rule": "aligned_top"
+    },
+    {
+      "a": "port1",
+      "b": "joint1",
+      "rule": "rests_on"
+    },
+    {
+      "a": "port0",
+      "b": "joint0",
+      "rule": "rests_on"
+    }
+  ]
+}

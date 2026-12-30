@@ -97,11 +97,12 @@ static inline void raster(Tri *tris,int count,int w,int h,Pixel *pixels,
 /* Stratified texture-space area light. Bias varies with the light angle
    to avoid self-shadow acne on curved and chamfered surfaces. */
 static void illumination(Tri *tris,int count,Pixel *p,int w,int h,float *map,
-                         int side,int samples,float scale){
+                         int side,int samples,float scale,int mirror){
     float sx=1.f,sy=0.f;
     for(int s=0;s<samples;s++){
         float r=.58f*__builtin_sqrtf((s+.5f)/samples);
         V light=norm(v(-.46f+sx*r,-.76f,.48f+sy*r));
+        if(mirror)light.x=-light.x;
         float t=sx*(-.7373689f)-sy*.6754903f;
         sy=sx*.6754903f+sy*(-.7373689f); sx=t;
         V a=norm(v(light.z,0,-light.x)),b=cross(light,a);
@@ -184,7 +185,12 @@ static inline V shade(V pos,V n,Mat m,float key,float ao,float scale,
     }else if(family==4){
         float tex=texture*.086f+noise(u*780.f,(vv+.24f*pos.z/scale)*780.f)*.040f
                   +.011f*noise(u*310.f,y*.27f);
-        col=add(mul(albedo,wrap+.20f*key+.18f*nz+.03f*h),white(tex+.046f*spec+.072f*edge+.047f*sparkle+.032f*rim));
+        /* Inner wall, rim and cut plane should read as one material with
+           visibly different normals, even in a small printed figure. */
+        float face=m.surface==4.f?.060f:(m.surface==2.f?.028f:0.f);
+        float bounce=m.surface==1.f?.017f*sat(1.f-h):.0f;
+        col=add(mul(albedo,wrap+.21f*key+.20f*nz+.063f*h),
+                white(face+bounce+.71f*tex+.048f*spec+.076f*edge+.058f*sparkle+.042f*rim));
     }else if(family==5){
         /* Accumulated absorption through the section. Reflection strips
            are registered to the liquid axis, independent of camera framing.
@@ -203,15 +209,17 @@ static inline V shade(V pos,V n,Mat m,float key,float ao,float scale,
         body=mul(body,side*(.941f+.059f*ramp(h*8.f)));
         body=lerp(body,white(.94f),.022f*peak(h,.986f,.042f));
         float ripple=noise(u*800.f,vv*2500.f);
-        float window=band(x,-.57f,.266f,.047f)+.95f*band(x,.54f,.202f,.034f);
-        float reflected=t+.021f*x+.0024f*ripple;
-        float lightbar=band(reflected,-.081f,.066f,.045f)*window;
-        float bloom=peak(reflected,-.081f,.185f)*window;
+        /* A feathered area reflection. No sharp bars that might be
+           mistaken for a level mark, submerged wire or reference line. */
+        float reflected=t+.058f*x-.11f*sq(x)+.0018f*ripple;
+        float lightbar=peak(reflected,-.13f,.16f)*peak(x,-.54f,.31f)
+                      +.48f*peak(reflected,.08f,.24f)*peak(x,.55f,.31f);
+        float bloom=peak(reflected,-.10f,.4f)*(.6f+.4f*peak(x,-.3f,.65f));
         float wall=sat((rad-.78f)*4.4f);
-        float high=.424f+.08f*fill+.087f*key+.095f*t-.18f*wall;
+        float high=.343f+.084f*fill+.102f*key+.119f*t-.18f*wall;
         V surface=lerp(albedo,v(.92f,.997f,1.f),sat(high));
         surface=mul(surface,1.f-.056f*wall+.014f*ripple);
-        surface=lerp(surface,white(1.f),sat(.60f*lightbar+.14f*bloom+.15f*top
+        surface=lerp(surface,white(1.f),sat(.37f*lightbar+.082f*bloom+.12f*top
                     +.48f*edge+.18f*spec+.27f*peak(rad,.991f,.016f)));
         col=lerp(body,surface,ax);
         ao*=.44f;
@@ -324,8 +332,10 @@ static void edge_pass(Tri *tris,int count,int w,int h,Pixel *p,u8 *ids,
 
 /* Layout is explicitly mirrored in studio_cpu.py. The image and the object
    mask are contiguous, followed by scratch buffers. No host allocation. */
-int paint(int count,int w,int h,int side,int samples,float es,float ec,float bound){
+int paint(int count,int w,int h,int side,int samples,float es,float ec,float bound,
+          int mirror,float balance){
     if(count<1||count>220000||w<8||h<8||w>4096||h>4096||
+       (mirror!=0 && mirror!=1)||!(balance>=-.5f && balance<=.5f)||
        w*h>10000000||side<64||side>3072||samples<1||samples>64)return 1;
     Tri *t=(Tri*)start();
     Mat *m=(Mat*)(t+count);
@@ -339,7 +349,7 @@ int paint(int count,int w,int h,int side,int samples,float es,float ec,float bou
         pixels[k].z=-1.e16f;pixels[k].shade=0;ids[k]=0;
     }
     raster(t,count,w,h,pixels,ids,0,white(0),white(0),white(0));
-    illumination(t,count,pixels,w,h,map,side,samples,side*.985f/bound);
+    illumination(t,count,pixels,w,h,map,side,samples,side*.985f/bound,mirror);
     for(int i=0;i<size;i++){
         if(ids[i]){
             Pixel p=pixels[i];
@@ -349,7 +359,19 @@ int paint(int count,int w,int h,int side,int samples,float es,float ec,float bou
             float scale=max(w,h);
             V pos=v(x+.5f-w*.5f,y+.5f-h*.5f,p.z);
             float ao=contact(pixels,x,y,w,h,scale,rand((u32)i+10003u));
-            V color=shade(pos,p.normal,m[p.mat],p.shade,ao,scale,es,ec,grain);
+            /* Reflect the light rig only. The camera pass, face identity and
+               contact occlusion do not move. Keep liquid highlights registered
+               to each vessel's projected axis when reflecting the softboxes. */
+            V n=p.normal;
+            Mat mat=m[p.mat];
+            if(mirror){
+                n.x=-n.x;
+                pos.x=-pos.x;
+                mat.padding[0]=-mat.padding[0];
+            }
+            V color=shade(pos,n,mat,p.shade,ao,scale,es,ec,grain);
+            if(balance!=0.f && mat.family!=8.f)
+                color=mul(color,1.f+balance*p.normal.x);
             rgba[4*i]=(u8)(sat(color.x)*255+.5f);
             rgba[4*i+1]=(u8)(sat(color.y)*255+.5f);
             rgba[4*i+2]=(u8)(sat(color.z)*255+.5f);
